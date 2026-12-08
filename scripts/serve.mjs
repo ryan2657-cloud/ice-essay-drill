@@ -272,10 +272,52 @@ function createStaticServer(hotReload, enableReload) {
       return;
     }
 
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Accept-Ranges', 'bytes');
+
+    const stat = fs.statSync(filePath);
+    const totalSize = stat.size;
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const rangeHeader = req.headers.range;
+
+    if (rangeHeader && /^bytes=\d*-\d*$/i.test(rangeHeader.trim())) {
+      const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+      let start = match[1] ? Number.parseInt(match[1], 10) : 0;
+      let end = match[2] ? Number.parseInt(match[2], 10) : totalSize - 1;
+      if (!match[1] && match[2]) {
+        start = Math.max(0, totalSize - Number.parseInt(match[2], 10));
+        end = totalSize - 1;
+      }
+      if (start >= totalSize || end >= totalSize || start > end) {
+        res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
+        res.end();
+        return;
+      }
+      res.writeHead(206, {
+        'Content-Type': contentType,
+        'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+        'Content-Length': end - start + 1,
+        'Accept-Ranges': 'bytes',
+        'Cache-Control': 'no-store',
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
     res.writeHead(200, {
-      'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+      'Content-Type': contentType,
+      'Content-Length': totalSize,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': 'no-store',
     });
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
     fs.createReadStream(filePath).pipe(res);
   });
 }

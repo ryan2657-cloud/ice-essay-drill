@@ -249,8 +249,19 @@ body {
   cursor: zoom-in;
 }
 .exam-images-box.is-pinned .exam-image-stage img {
-  max-height: 36vh;
+  max-height: 32vh;
 }
+.graph-guide {
+  margin-top: 6px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.graph-guide strong { color: var(--text); }
 
 .subq-head {
   display: flex;
@@ -462,3 +473,98 @@ body {
 .modal-body { padding: 14px; max-height: 75vh; overflow-y: auto; }
 .lightbox-body { padding: 10px; text-align: center; background: #fff; }
 .lightbox-body img { max-width: 100%; max-height: 82vh; object-fit: contain; cursor: zoom-out; }
+
+.btn-lecture {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #ffffff;
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  text-decoration: none;
+}
+.btn-lecture:hover {
+  filter: brightness(1.08);
+}
+
+.principle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.principle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  line-height: 1.58;
+}
+.principle-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.principle-text {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.exam-step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 9px;
+}
+.exam-step-card {
+  padding: 11px 13px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+}
+.exam-step-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.kw-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.kw-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+.exam-step-body {
+  font-size: 0.91rem;
+  color: var(--text);
+  line-height: 1.68;
+}
+.exam-easy-note {
+  margin-top: 7px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: var(--primary-soft);
+  border-left: 3px solid var(--primary);
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.52;
+}

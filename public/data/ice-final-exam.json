@@ -42,11 +42,12 @@
       "page": "정규 p.198",
       "category": "diesel",
       "title": "John Dec 정상 연소 제트 도식 & 4단 시간 그래프",
-      "expectedQuestion": "John Dec 정상 제트와 우측 4단 그래프(온도/누적열방출·Soot·O2·NOx)를 연계해 농후 예혼합 반응대, Soot 생성·산화, 외곽 확산화염 NOx 생성을 서술하시오.",
+      "expectedQuestion": "John Dec 정상 제트 도식(좌)과 4단 시간 그래프(우)를 연계해 노즐 앞 빈 공간(Lift-off), Fuel-Rich Premixed Flame·Initial Soot Formation(no O2 inside the plume), 외곽 diffusion flame(Thermal NO Production Zone) 및 Soot Oxidation Zone을 서술하시오.",
       "keyRecallChips": [
-        "φ≈4 농후 예혼합(PAH)",
-        "플룸 내부 O2=0 → Soot 성장",
-        "외곽 확산화염 고온 → Thermal NOx"
+        "노즐 앞 빈 공간 = Lift-off (혼합·인젝터 보호)",
+        "하늘·회색(25~75, no O2) = PAH → Soot",
+        "초록 테두리(75~100 diffusion) = Thermal NO",
+        "주황 테두리 = Soot 산화(all soot consumed)"
       ],
       "linkedMajorId": "m2",
       "probTier": "S+",
@@ -449,41 +450,83 @@
           "type": "인과 장문 서술",
           "recommendedMinutes": 11,
           "points": 14,
-          "prompt": "John Dec의 정상 연소 제트 도식과 4단 시간 그래프(p.198) 및 HRR 선도(p.200)를 하나로 연결하여, ① Lift-off length, ② 농후 예혼합 반응대와 PAH→Soot 생성, ③ 가연범위가 위반된 확산 화염(Zone 2)과 외곽 Thermal NOx(Zone 1)의 발생 메커니즘을 장문으로 서술하시오.",
+          "prompt": "John Dec 정상 제트 도식과 4단 시간 그래프(p.198) 및 HRR 선도(p.200)를 연결하여, ① 노즐 앞 빈 공간(Lift-off length), ② 농후 예혼합(Fuel-Rich Premixed Flame)→PAH→Initial Soot Formation(no O2 inside the plume), ③ 가연범위가 위반된 확산 화염(diffusion flame)과 외곽 Thermal NO Production Zone·Soot Oxidation Zone의 메커니즘을 서술하시오.",
           "hintKeywords": [
-            "Lift-off length (φ>4~8, 인젝터 보호)",
-            "PAH(C4~C5) → Soot(플룸 내 O2=0)",
-            "Zone 1(φ=1~2, 고온 NOx)",
-            "Zone 2(φ=2~4, 가연범위 위반 확산화염)",
-            "Zone 3(후기산화)"
+            "노즐 앞 빈 공간 = Lift-off length (혼합·인젝터 보호)",
+            "하늘·회색(φ≈4, no O2) → PAH → Soot 성장",
+            "가연범위 위반(φ=2~4) 확산화염 (diffusion flame)",
+            "초록 테두리(φ≈1, 고온) = Thermal NO Production",
+            "주황 테두리(p.200 후연소) = Soot Oxidation"
           ],
-          "hintLogicFlow": "노즐 근방 Lift-off(가연범위 초과·혼합공간·인젝터 보호) → Rich premixed(φ≈4, T~1600K, PAH 형성) → 플룸 내부 O2=0 고온에서 PAH 응집 Soot 성장 → 외곽 정적/확산 경계(φ≈1, ~2400~2700K)에서 Zeldovich NOx 생성 → 후단 산화",
-          "modelAnswer": "1) **Lift-off length (노즐~화염 시작점):** 노즐 직후에는 연료 농도가 $\\phi > 4\\text{–}8$ 이상으로 가연 범위(Flammability limit)를 벗어나 착화되지 않는 빈 공간이 형성된다. 이 구간은 연료와 공기가 섞이는 **Air entrainment 혼합 공간**을 제공하고 인젝터 팁 열손상을 방지한다.\n2) **초기 예혼합 및 PAH → Soot 성장 (`p.198` 상·중단 그래프):** 혼합이 진행되어 선단 외곽이 가연 범위에 진입하면 `SOC`(MFB 10%) 시점에 **Zone 1(예혼합 연소)**이 급격히 타며 HRR 1차 피크를 만든다. 한편 제트 중심부의 $\\phi \\approx 4$ **농후 예혼합 반응대(Rich premixed zone, ~1600 K)**에서는 고분자 디젤($\\text{C}_{12}\\text{–C}_{17}$)이 열분해되어 $\\text{C}_4\\text{–C}_5$ 수준의 **PAH 전구체**가 형성된다. 이 전구체들은 플룸 내부에 산소($\\text{O}_2=0$)가 고갈된 상태에서 서로 응집·성장하여 다량의 **Soot(PM)**로 자란다.\n3) **가연범위 위반 확산 화염(Zone 2)과 외곽 $\\text{NO}_x$ (`p.198` 하단 그래프):** `SOC` 이후 계속 분사되는 연료는 $\\phi \\approx 2\\text{–}4$로 **정상 예혼합 가연 범위가 위반된 농후 상태임에도** 주변 고온 공기와 섞여 들어가며 **혼합 제어 확산 화염(Zone 2)**으로 연소한다(HRR 2차 완만한 구간). 이 확산 화염의 얇은 외곽 경계는 국부 당량비 $\\phi \\approx 1$에 가깝고 온도가 **2400~2700 K**까지 치솟아 고온·산소 과잉 조건에서 **Thermal $\\text{NO}_x$**가 급증하며, 이후 **Zone 3(후기 산화)**에서 잔존 Soot가 일부 산화된다.",
+          "hintLogicFlow": "노즐 앞 빈 공간(Lift-off, 0~25 fuel-air mixing) → 하늘·회색 농후 예혼합(φ≈4, 25~75 rich premixed)에서 PAH 형성·no O2 플룸 내 Soot 성장 → 가연범위 위반(φ=2~4) 확산화염(75~100 diffusion flame) → 초록 외곽(φ≈1, 고온) Thermal NOx 생성 & 주황 테두리 Soot 산화",
+          "modelAnswer": "1) **노즐 앞 빈 공간 — Lift-off length (`p.198` 좌측 끝단 · 우측 `0~25 fuel-air mixing`):** 그림의 노즐 직후 불꽃이 붙지 않은 빈 구간은 연료 농도가 $\\phi > 4\\text{–}8$ 이상으로 가연 범위를 넘어 착화되지 않는다. 여기서 공기가 빨려 들어가 초기 혼합이 이루어지고, 화염이 노즐에서 떨어져 인젝터 열손상을 막아준다.\n2) **농후 예혼합 & Soot 성장 (`Fuel-Rich Premixed Flame` 하늘색 · `Initial Soot Formation` 회색 / 우측 `25~75`):** `p.200`의 `점화지연` 이후 `실질적인 연소 시작(SOC)` 시점에 선단 혼합기가 급격히 타며 **예혼합연소 구간(1차 피크)**을 만든다. 한편 제트 안쪽 하늘·회색 영역($\\phi \\approx 4$, `rich premixed reaction zone`, `T ~ 1600 K`)에서는 디젤($\\text{C}_{12}\\text{–C}_{17}$)이 열분해되어 **PAH** 전구체가 생기고, 플룸 내부에 산소가 고갈(`no O2 inside the plume`)되어 있어 타지 못한 채 뭉쳐 **Soot**로 성장한다.\n3) **확산 화염, 외곽 NOx & 후기 산화 (우측 `75~100 diffusion flame` · `p.200` `확산화염/후연소 구간`):** 뒤이어 분사되는 연료는 $\\phi = 2\\text{–}4$로 **정상 예혼합 가연범위가 위반된 농후 상태임에도** 주변 공기와 섞여 들어가며 **확산 화염(`diffusion flame`)**으로 탄다. 이때 맨 바깥 **초록 테두리(`Thermal NO Production Zone`, $\\phi \\approx 1$, 고온)**에서 **Thermal $\\text{NO}_x$**(`NO formed in the diffusion flame / postflame NO`)가 집중 생성되고, 안쪽 **주황 테두리(`Soot Oxidation Zone`, `all soot consumed`)** 및 `p.200` `후연소 구간`에서 남은 Soot가 산화된다. *(※ 수업 중 교수님은 이 시간순 흐름을 각각 Zone 1(할아버지: 예혼합·NOx), Zone 2(아빠: 확산화염·Soot), Zone 3(아들: 후기산화)로 비유하셨습니다.)*",
           "rubric": [
             {
               "id": "r2-2-1",
-              "text": "Lift-off length의 가연범위 초과·혼합공간·인젝터 보호 역할 서술",
+              "text": "노즐 앞 빈 공간(Lift-off length)의 가연범위 초과·혼합공간·인젝터 보호 역할 서술",
               "isZeroRisk": false
             },
             {
               "id": "r2-2-2",
-              "text": "농후 예혼합(φ≈4) → PAH 열분해 → 산소 고갈(O2=0) 플룸 내 Soot 성장 인과 서술",
+              "text": "농후 예혼합(φ≈4) → PAH 열분해 → 산소 고갈(no O2 inside the plume) 플룸 내 Soot 성장 인과 서술",
               "isZeroRisk": true
             },
             {
               "id": "r2-2-3",
-              "text": "SOC 이후 연료가 '가연범위 위반(φ=2~4)' 상태에서도 섞여 들어가며 확산 화염으로 연소함을 명시",
+              "text": "SOC 이후 연료가 '가연범위 위반(φ=2~4)' 상태에서도 섞여 들어가며 확산 화염(diffusion flame)으로 연소함을 명시",
               "isZeroRisk": false
             },
             {
               "id": "r2-2-4",
-              "text": "외곽 확산 화염 경계(φ≈1, 초고온)에서 Thermal NOx 집중 생성 서술",
+              "text": "외곽 확산 화염 경계(Thermal NO Zone, φ≈1, 고온) NOx 생성 및 Soot 산화(Soot Oxidation Zone) 서술",
               "isZeroRisk": false
             }
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 판서1·기출",
-          "shortAnswer": "- [Lift-off] 노즐 직후 $\\phi > 4\\text{–}8$ 가연범위 초과 구간 → **Lift-off length**로 Air entrainment 혼합 공간 제공 및 인젝터 열손상 방지\n- [Soot 생성] 농후 예혼합($\\phi \\approx 4$) 열분해 → **PAH** 형성 → 플룸 내 $\\text{O}_2=0$ 고온에서 응집·Soot 성장(`p.198`)\n- [확산화염·NOx] `SOC` 전 = 예혼합(1차 피크) / `SOC` 이후 $\\phi=2\\text{–}4$ **가연범위 위반 확산 화염**(Zone 2, 2차 구간) → 외곽 경계($\\phi \\approx 1$, 초고온) Thermal $\\text{NO}_x$ 생성(Zone 1) 및 후기 산화(Zone 3)"
+          "shortAnswer": "- [Lift-off] 노즐~불꽃 시작 전 빈 공간(`0~25 fuel-air mixing`) → **Lift-off length**로 공기 혼합 공간 제공 및 인젝터 열손상 방지\n- [Soot 성장] 하늘·회색(`Fuel-Rich Premixed / Initial Soot`, $\\phi \\approx 4$) 열분해 → **PAH** 형성 → 플룸 내 `no O2` 고온(`25~75`)에서 Soot 성장(`p.198`)\n- [확산화염·NOx·산화] `p.200` 예혼합 피크 후 **가연범위 위반 확산 화염**(`75~100 diffusion flame`, $\\phi=2\\text{–}4$) → 초록 테두리(`Thermal NO Zone`) $\\text{NO}_x$ 생성 & 주황(`Soot Oxidation Zone`)·후연소 산화",
+          "primaryGraphId": "g06",
+          "graphGuide": "📍 **그림(`p.198`) 위치:** ① 왼쪽 노즐~불꽃 시작 전 빈 공간 = **Lift-off length**(우측 `0~25 fuel-air mixing`) · ② 하늘색(`Fuel-Rich Premixed Flame`)·회색(`Initial Soot Formation`)·우측 `25~75`(`no O2 inside the plume`) = 농후 예혼합→Soot · ③ 맨 바깥 초록 테두리(`Thermal NO Production Zone`)·주황(`Soot Oxidation Zone`)·우측 `75~100`(`diffusion flame`) = 외곽 확산화염 NOx 및 Soot 산화. *(※ 'Zone 1·2·3'은 그림에 적힌 라벨이 아니라 수업 중 교수님이 시간순으로 붙이신 비유입니다.)*",
+          "flowPoints": [
+            "노즐 앞 빈 공간 = **Lift-off length** → 너무 진해서 불이 안 붙고, 공기를 섞어주며 인젝터 보호",
+            "제트 안쪽 하늘·회색(`no O2`) → 열분해 **PAH** 생성 후 산소 고갈로 **Soot 성장**",
+            "뒤따르는 연료($\\phi = 2\\text{–}4$) → 가연범위 위반 **확산 화염** 연소 → 바깥 초록 **Thermal NO**, 주황 **Soot 산화**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 노즐 앞 빈 공간 — Lift-off length (`0~25`)",
+              "keywords": [
+                "Lift-off length",
+                "과농(φ > 4~8)",
+                "공기 혼합",
+                "인젝터 열손상 방지"
+              ],
+              "answerText": "노즐 직후는 연료 농도가 너무 진해($\\phi > 4\\text{–}8$) 불이 붙지 않고, 공기를 빨아들여 초기 혼합을 하며 화염이 노즐에 닿지 않게 보호함.",
+              "easyNote": "가스 토치 불꽃이 노즐 끝에서 살짝 떨어져 타는 것처럼, 인젝터가 녹지 않게 지켜주는 안전 거리입니다."
+            },
+            {
+              "title": "② 농후 예혼합 & 내부 Soot 성장 (`25~75` · `p.200` 1차 피크)",
+              "keywords": [
+                "증발 잠열(HRR<0)",
+                "예혼합연소 1차 피크",
+                "PAH",
+                "no O2 inside the plume"
+              ],
+              "answerText": "`p.200` 초기 음(-)의 HRR(증발 잠열) 이후 선단 혼합기가 급격히 타 **1차 예혼합 피크** 형성. 제트 내부($\\phi \\approx 4$)는 열분해로 **PAH** 생성 후 산소 고갈(`no O2`)로 **Soot**가 자람.",
+              "easyNote": "초기 HRR이 마이너스인 건 불이 꺼진 게 아니라 액체 디젤이 기화하며 열을 뺏기 때문이고, 제트 속은 산소가 없어 매연이 커집니다."
+            },
+            {
+              "title": "③ 가연범위 위반 확산 화염 & 외곽 NOx·Soot 산화 (`75~100`)",
+              "keywords": [
+                "가연범위 위반(φ=2~4)",
+                "diffusion flame",
+                "Thermal NO Zone",
+                "Soot Oxidation Zone"
+              ],
+              "answerText": "후속 연료는 정상 가연범위를 넘은 농후 상태인데도 공기와 만나 **확산 화염**으로 연소. 외곽 초록 경계($\\phi \\approx 1$, 고온)에서 **Thermal NO**, 주황 경계·후연소에서 **Soot 산화** 진행.",
+              "easyNote": "안쪽엔 그을음이 자라고, 공기와 딱 1대1로 만나는 맨 겉 초록 테두리가 제일 뜨거워서 질소산화물 NOx가 집중적으로 생깁니다."
+            }
+          ]
         },
         {
           "id": "m2-3",
@@ -525,7 +568,46 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 판서2·3·4",
-          "shortAnswer": "- [Dual Cycle] `SOC` 기점 2-3 정적 가열 = 예혼합 연소(1차 피크) / 3-4 정압 가열 = 확산 화염(2차 구간, `p.88`)\n- [고압분사·보울] **$P_{\\text{inj}} > 500\\text{ bar}$**($\\text{Max } 3,000\\text{ bar}$) → $\\dot{m}_f\\uparrow$, $\\text{Atomization}\\uparrow \\to \\text{Area}\\uparrow \\to \\dot{Q}\\uparrow \\to \\text{Evap}\\uparrow$ (`Mie`=액상, `Shadowgraphy`=기상 / Re-entrant bowl 관성으로 내부 농후화)\n- [SI vs CI 제어] SI = $\\lambda=1$·$m_f \\sim m_a$·`MBT`·스로틀(펌핑 손실 큼) / CI = **Unthrottled**(`lean`, 펌핑 손실 없음)·$m_f$ 및 분사 횟수·시기·압력 제어\n- [냉시동·재질] **글로우 플러그** = 점화원 X, 증발 보조 전기 히터(자발화) / 고압축비·$P_{\\max}$ 내구 위해 강철·주철 블록 사용"
+          "shortAnswer": "- [Dual Cycle] `SOC` 기점 2-3 정적 가열 = 예혼합 연소(1차 피크) / 3-4 정압 가열 = 확산 화염(2차 구간, `p.88`)\n- [고압분사·보울] **$P_{\\text{inj}} > 500\\text{ bar}$**($\\text{Max } 3,000\\text{ bar}$) → $\\dot{m}_f\\uparrow$, $\\text{Atomization}\\uparrow \\to \\text{Area}\\uparrow \\to \\dot{Q}\\uparrow \\to \\text{Evap}\\uparrow$ (`Mie`=액상, `Shadowgraphy`=기상 / Re-entrant bowl 관성으로 내부 농후화)\n- [SI vs CI 제어] SI = $\\lambda=1$·$m_f \\sim m_a$·`MBT`·스로틀(펌핑 손실 큼) / CI = **Unthrottled**(`lean`, 펌핑 손실 없음)·$m_f$ 및 분사 횟수·시기·압력 제어\n- [냉시동·재질] **글로우 플러그** = 점화원 X, 증발 보조 전기 히터(자발화) / 고압축비·$P_{\\max}$ 내구 위해 강철·주철 블록 사용",
+          "primaryGraphId": "g01",
+          "graphGuide": "📍 **그림(`p.88`) 위치:** 좌측 `<Dual cycle>` 파란 원(`2-3` 수직 정적) = 예혼합 연소, 빨간 원(`3-4` 수평 정압) = 확산 화염. 우측 상단 파란 원 = `AHRR` 초기 연소 전 구간.",
+          "flowPoints": [
+            "Dual Cycle(`p.88`): **2-3 정적**(수직 상승) = 예혼합 1차 피크 / **3-4 정압**(수평 유지) = 확산 화염 2차 구간",
+            "판서 2 고압 분사: $P_{\\text{inj}} > 500\\text{ bar}$ → 유량↑ & **미립화 → 표면적 → 열전달 → 증발** 촉진",
+            "SI vs CI: 가솔린(SI)은 스로틀로 공기를 막아 손실이 크고, 디젤(CI)은 **Unthrottled**로 공기 제한 없이 연료량만 조절"
+          ],
+          "answerSteps": [
+            {
+              "title": "① Dual Cycle ↔ HRR 매핑 (`p.88`, 판서 3)",
+              "keywords": [
+                "2-3 정적 = 예혼합(1차 피크)",
+                "3-4 정압 = 확산 화염(2차 구간)"
+              ],
+              "answerText": "`SOC` 기점 **2-3 정적 가열**(압력 수직 상승)은 점화지연 중 섞인 연료가 한꺼번에 타는 **예혼합 연소**, **3-4 정압 가열**은 분사되면서 타는 **확산 화염**에 대응함.",
+              "easyNote": "피스톤이 멈춰 있을 때 '펑' 터지는 게 2-3 정적 예혼합이고, 내려가면서 계속 쏴서 태우는 게 3-4 정압 확산 화염입니다."
+            },
+            {
+              "title": "② 고압 분사 연쇄(판서 2) & 피스톤 보울 보정",
+              "keywords": [
+                "P_inj > 500~3000 bar",
+                "Atomization→Area→Q̇→Evap↑",
+                "Re-entrant bowl 안쪽 농후"
+              ],
+              "answerText": "디젤은 휘발성이 낮아 $P_{\\text{inj}} > 500\\text{ bar}$(최대 $3,000\\text{ bar}$)로 분사 → 질량유량($\\dot{m}_f$) 증가 및 **미립화↑ → 표면적↑ → 열전달↑ → 증발↑** 촉진. **Re-entrant bowl**에선 관성으로 액적이 보울 안쪽에 몰림.",
+              "easyNote": "분무기 압력을 세게 줘야 물방울이 아주 잘게 쪼개져 공기 닿는 면적이 넓어지고, 열을 빨리 받아 금방 기체가 됩니다."
+            },
+            {
+              "title": "③ SI vs CI 부하 제어 · 글로우 플러그 · 블록 재질",
+              "keywords": [
+                "SI: λ=1·스로틀",
+                "CI: Unthrottled·분사 자유도",
+                "글로우 플러그 = 전기 히터",
+                "강철·주철 블록"
+              ],
+              "answerText": "SI는 $\\lambda=1$·스로틀 밸브로 공기량을 줄여 펌핑 손실 발생. CI는 **Unthrottled**(펌핑 손실 X)로 연료량($m_f$)·분사 자유도 제어. **글로우 플러그**는 점화원이 아닌 증발용 **전기 히터**(자발화)이며, 고압 내구 위해 **강철·주철 블록** 사용.",
+              "easyNote": "글로우 플러그는 불꽃을 튀기는 스파크가 아니라, 겨울철에 경유가 잘 기화되게 데워주는 핫팩 같은 전기 히터일 뿐입니다."
+            }
+          ]
         }
       ],
       "probTier": "S+",
@@ -578,7 +660,47 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 24 기출",
-          "shortAnswer": "- [RCCI 한계] MW급 대형 선박에서 LPDF(예혼합 정적연소) 시 대량 연료 동시다발 연소 → $P_{\\max}$ 급등으로 **엔진 파손** 위험\n- [사이클 역학] 내구성 위해 $P_{\\max}$ 제한 시 정적(Otto)보다 정압(Diesel) 가열의 $P\\text{-}V$ 면적 우세(**$W_{\\text{Diesel}} > W_{\\text{Otto}}$**, `p.89`)\n- [선박 DF 전략] **MP(Micro-Pilot, 1~5% HFO)** 선분사·연소(열원) → 저반응성 연료(LNG `BOG`·$\\text{NH}_3$) 고압 후분사(`HPI`) → 열 자발화 기반 Mixing-controlled 정압 연소"
+          "shortAnswer": "- [RCCI 한계] MW급 대형 선박에서 LPDF(예혼합 정적연소) 시 대량 연료 동시다발 연소 → $P_{\\max}$ 급등으로 **엔진 파손** 위험\n- [사이클 역학] 내구성 위해 $P_{\\max}$ 제한 시 정적(Otto)보다 정압(Diesel) 가열의 $P\\text{-}V$ 면적 우세(**$W_{\\text{Diesel}} > W_{\\text{Otto}}$**, `p.89`)\n- [선박 DF 전략] **MP(Micro-Pilot, 1~5% HFO)** 선분사·연소(열원) → 저반응성 연료(LNG `BOG`·$\\text{NH}_3$) 고압 후분사(`HPI`) → 열 자발화 기반 Mixing-controlled 정압 연소",
+          "primaryGraphId": "g02",
+          "graphGuide": "📍 **그림(`p.89`) 위치:** 우측 선도(`P_max` 고정)에서 정압(Diesel `2C-x-3-4-1`)이 정적(Otto `2A-3-4-1`)보다 P-V 면적(일)이 큼 → 대형 선박 DF가 HPI(정압)를 쓰는 근거.",
+          "flowPoints": [
+            "LPDF/RCCI 한계: 대형 선박 대량 연료를 미리 섞어 한 번에 태우면 $P_{\\max}$ 급등 → **엔진 파손**",
+            "사이클 역학(`p.89` 우측): $P_{\\max}$를 제한하면 정압(Diesel) 가열의 $P\\text{-}V$ 면적(일)이 정적(Otto)보다 큼(**$W_{\\text{Diesel}} > W_{\\text{Otto}}$**)",
+            "선박 해법: 값싼 중유 **MP(1~5%)**로 불씨를 만든 뒤, 메인가스(`BOG`·$\\text{NH}_3$)를 고압 직분(**HPI**)해 정압 연소"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 기계적 내구성 한계 — RCCI 동시다발 연소 시 엔진 파손",
+              "keywords": [
+                "예혼합 정적연소",
+                "P_max 53.85%↑",
+                "엔진 파손 위험"
+              ],
+              "answerText": "LPDF/RCCI는 연료를 미리 예혼합해 동시다발(정적형)로 태우므로 피크 압력($P_{\\max}$)이 급상승(논문 기준 53.85%↑). MW급 대형 선박에서는 허용 압력을 초과해 **엔진이 파손**됨.",
+              "easyNote": "승용차보다 연료를 수백 배 많이 쓰는 배에서 한 번에 '쾅' 터뜨리면 압력을 못 견뎌 실린더가 깨집니다."
+            },
+            {
+              "title": "② 사이클 역학적 근거 — $P_{\\max}$ 제한 시 $W_{\\text{Diesel}} > W_{\\text{Otto}}$ (`p.89`)",
+              "keywords": [
+                "최고 압력(P_max) 제한",
+                "정압 가열(Diesel)",
+                "P-V 선도 면적(일) 우세"
+              ],
+              "answerText": "내구성 위해 $P_{\\max}$를 고정 제한하면, 수직 상승(Otto)보다 피스톤 하강 중 압력을 유지하며 열을 넣는 **정압 가열(Diesel)**의 $P\\text{-}V$ 선도 면적(순일 $W$)이 더 큼.",
+              "easyNote": "압력 천장(P_max)이 정해져 있을 땐, 뾰족하게 한 번 치고 끝나는 것보다 천장을 타고 옆으로 길게 미는 쪽이 일을 훨씬 많이 합니다."
+            },
+            {
+              "title": "③ 선박 DF(HPDF) 구현 — MP(1~5% HFO) + HPI 정압 연소",
+              "keywords": [
+                "MP(1~5% HFO)",
+                "LNG BOG·NH3",
+                "HPI(~1000 bar)",
+                "Mixing-controlled 정압 연소"
+              ],
+              "answerText": "착화용 **마이크로 파일럿(MP, 실선박 1~5% HFO)**을 먼저 태워 고온 열원(수천 K)을 만든 뒤, 저반응성 연료(`BOG`·$\\text{NH}_3$)를 고압 직분(**HPI**)해 **열 자발화·Mixing-controlled 정압 연소** 수행.",
+              "easyNote": "먼저 작은 중유 불씨(MP)를 켜 둔 다음, 주연료를 고압으로 서서히 쏴서 불씨 열로 천천히 정압 연소시키는 전략입니다."
+            }
+          ]
         },
         {
           "id": "m5-2",
@@ -614,7 +736,47 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 논문 Fig.3",
-          "shortAnswer": "- [HRR 파형] LPDF = 흡기포트 $\\text{NH}_3$ 예혼합 + MP 착화 → **단일 피크(Single-peak)** / HPDF = MP 예혼합(1차) → 액상 $\\text{NH}_3$ 잠열 흡수 후 열 자발화 확산 주연소(2차) → **이중 피크(Double-peak)**\n- [실험 비율] 논문 단기통 실험 디젤 비율 = **15.6~19.6%**(`AER 80.4~84.4%`, 실선박 일반 MP `1~5%`와 구분 필요)\n- [ID 민감도] LPDF = 전역 안정(`COV ~2%`) / HPDF = MP 연소·$\\text{NH}_3$ 분사 중첩도 의존 → ID 변화에 민감(`COV` 최대 7.7%)"
+          "shortAnswer": "- [HRR 파형] LPDF = 흡기포트 $\\text{NH}_3$ 예혼합 + MP 착화 → **단일 피크(Single-peak)** / HPDF = MP 예혼합(1차) → 액상 $\\text{NH}_3$ 잠열 흡수 후 열 자발화 확산 주연소(2차) → **이중 피크(Double-peak)**\n- [실험 비율] 논문 단기통 실험 디젤 비율 = **15.6~19.6%**(`AER 80.4~84.4%`, 실선박 일반 MP `1~5%`와 구분 필요)\n- [ID 민감도] LPDF = 전역 안정(`COV ~2%`) / HPDF = MP 연소·$\\text{NH}_3$ 분사 중첩도 의존 → ID 변화에 민감(`COV` 최대 7.7%)",
+          "primaryGraphId": "g15",
+          "graphGuide": "📍 **그림(`Fig. 3`) 위치:** 주황 단일 피크 = `LPDF`(`NH3` 포트 예혼합 후 동시 연소), 파란 이중 피크 = `HPDF`(`Burning of MP` 1차 + `NH3 direct injection` 후 `Burning of NH3` 2차).",
+          "flowPoints": [
+            "**LPDF(주황, 단일 피크):** 포트에 $\\text{NH}_3$ 미리 혼합 + 파일럿 착화 → 한 번에 타는 **Single-peak**",
+            "**HPDF(파랑, 이중 피크):** 파일럿 1차 피크 → 액상 $\\text{NH}_3$ 직분(잠열 냉각 하강) → 열 자발화 주연소 **2차 피크**",
+            "**민감도 차이:** 논문 조건(디젤 `15.6~19.6%`)에서 LPDF는 안정(`COV ~2%`), HPDF는 중첩도 때문에 **ID 변화에 매우 민감**(`COV` 최대 7.7%)"
+          ],
+          "answerSteps": [
+            {
+              "title": "① LPDF(주황, 단일 피크) vs HPDF(파랑, 이중 피크) 원리",
+              "keywords": [
+                "LPDF: 단일 피크",
+                "HPDF: 이중 피크",
+                "액상 NH3 증발 잠열 흡수",
+                "열 자발화 확산 2차 피크"
+              ],
+              "answerText": "LPDF는 흡기 포트에 기체 $\\text{NH}_3$를 미리 섞어 MP 착화 시 한꺼번에 타 **단일 피크** 형성. HPDF는 MP 예혼합(**1차**) 후 액상 $\\text{NH}_3$ 직분(증발 잠열로 HRR 일시 하강)을 거쳐 디젤 열로 자발화하는 주연소(**2차**)로 **이중 피크** 형성.",
+              "easyNote": "HPDF 그래프에서 두 봉우리 사이가 푹 꺼지는 건 불이 꺼진 게 아니라, 차가운 액체 암모니아가 기화하며 열을 뺏기 때문입니다."
+            },
+            {
+              "title": "② 논문 단기통 실험 조건 (`Fig. 3` · 실선박과 비율 구분)",
+              "keywords": [
+                "KIMM 900 rpm · 50% load",
+                "AER 80.4~84.4%",
+                "디젤 비율 15.6~19.6%"
+              ],
+              "answerText": "KIMM 단기통 마린 발전 엔진(`900 rpm, 50% load`, MP `100 MPa`)에서 `AER 80.40~84.43%`, 즉 **디젤 에너지 비율 15.6~19.6%** 조건으로 실험(실선박 MP `1~5%`와 구분 필요).",
+              "easyNote": "2-1번 실제 배는 파일럿 디젤을 1~5%만 쓰지만, 이 논문 단기통 실험에선 약 16~20% 비율로 실험했다는 숫자를 꼭 구분해야 합니다."
+            },
+            {
+              "title": "③ 점화지연(ID) 변화에 따른 연소 안정성(COV) 차이",
+              "keywords": [
+                "LPDF 안정(COV ~2%)",
+                "HPDF ID 민감(COV 7.7%)",
+                "MP-NH3 시공간 중첩도"
+              ],
+              "answerText": "MP 분사시기로 ID를 바꿀 때 LPDF는 전역 `COV ~2%`로 안정적이나, **HPDF는 MP 연소와 $\\text{NH}_3$ 분사의 시공간적 중첩도에 크게 의존해 ID 변화에 매우 민감**(`COV` 최대 7.7%까지 불안정).",
+              "easyNote": "LPDF는 방 안에 가스를 미리 채워 라이터만 켜면 되니 안정적이지만, HPDF는 파일럿 불꽃과 암모니아 분사 타이밍이 딱 겹쳐야 해서 예민합니다."
+            }
+          ]
         },
         {
           "id": "m5-3",
@@ -650,7 +812,47 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 논문 Fig.14",
-          "shortAnswer": "- [성능·압력] ITE 유사(`1.16` vs `1.15`) / LPDF = 급격한 예혼합 연소 → **$P_{\\max}$ 53.85% 상승**으로 고부하 확장 불리(HPDF 고부하 유리)\n- [NOx 역전] HPDF = 액상 $\\text{NH}_3$ **증발 잠열(1371 kJ/kg) 냉각** + TDC 이후 연소 지각 → 평균 온도 하강 → $\\text{NO}_x$ 74.53% 저감\n- [GWP 역전] 암모니아 GWP는 $\\text{N}_2\\text{O}$ 지배 → LPDF = 고온 연소로 **$\text{N}_2\\text{O}$ 열적 분해 촉진** → GWP 20.53% 저감"
+          "shortAnswer": "- [성능·압력] ITE 유사(`1.16` vs `1.15`) / LPDF = 급격한 예혼합 연소 → **$P_{\\max}$ 53.85% 상승**으로 고부하 확장 불리(HPDF 고부하 유리)\n- [NOx 역전] HPDF = 액상 $\\text{NH}_3$ **증발 잠열(1371 kJ/kg) 냉각** + TDC 이후 연소 지각 → 평균 온도 하강 → $\\text{NO}_x$ 74.53% 저감\n- [GWP 역전] 암모니아 GWP는 $\\text{N}_2\\text{O}$ 지배 → LPDF = 고온 연소로 **$\text{N}_2\\text{O}$ 열적 분해 촉진** → GWP 20.53% 저감",
+          "primaryGraphId": "g16",
+          "graphGuide": "📍 **그림(`Fig. 14`) 위치:** 4축 레이더 차트에서 `ITE`(1.16 vs 1.15)는 유사하나, `Pmax`(LPDF 1.54↑), `NOx`(HPDF 0.26↓), `GWP`(LPDF 0.66↓) 역전 확인.",
+          "flowPoints": [
+            "**ITE 유사(`1.16` vs `1.15`):** 효율은 비슷하나 **P_max(LPDF 53.85%↑)** 때문에 고부하는 HPDF가 유리",
+            "**NOx(HPDF 74.53%↓):** 액상 $\\text{NH}_3$ 증발 잠열 냉각 + 연소 지각 → **온도가 낮아서** 녹스 급감",
+            "**GWP(LPDF 20.53%↓):** 온실가스 주범인 **$\\text{N}_2\\text{O}$는 고온에서 깨지므로** 온도가 높은 LPDF가 오히려 유리"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 성능·압력 트레이드오프 (ITE 유사 · LPDF $P_{\\max}$ 53.85%↑)",
+              "keywords": [
+                "ITE 유사(1.16 vs 1.15)",
+                "LPDF P_max 53.85%↑",
+                "HPDF 고부하 유리"
+              ],
+              "answerText": "두 전략의 도시열효율(ITE)은 비슷(`1.16` vs `1.15`)하나, LPDF는 급격한 예혼합 연소로 **$P_{\\max}$가 HPDF보다 53.85% 높아** 고부하 확장에 불리하고, **HPDF**는 고부하 운전에 유리함.",
+              "easyNote": "효율은 둘 다 비슷한데, LPDF는 압력 바늘이 너무 높게 튀어서 큰 부하를 못 올린다는 뜻입니다."
+            },
+            {
+              "title": "② NOx 역전 — HPDF **74.53% 저감** 원인",
+              "keywords": [
+                "액상 NH3 증발 잠열(1371 kJ/kg)",
+                "실린더 냉각",
+                "TDC 이후 연소 지각",
+                "평균 온도↓"
+              ],
+              "answerText": "HPDF는 직분사된 **액상 $\\text{NH}_3$의 높은 증발 잠열(`1371 kJ/kg`)에 의한 냉각 효과**와 TDC 이후로 **지각된 연소 위상** 때문에 평균 연소 온도가 낮아져 $\\text{NO}_x$가 대폭 감소.",
+              "easyNote": "실린더에 찬 액체를 직접 쏘고 연소 타이밍도 늦춰서 엔진 내부가 상대적으로 시원하니 녹스가 4분의 1 수준으로 뚝 떨어집니다."
+            },
+            {
+              "title": "③ GWP 역전 — LPDF **20.53% 저감** 원인 (아산화질소 $\\text{N}_2\\text{O}$)",
+              "keywords": [
+                "아산화질소(N2O) 지배",
+                "고온 열적 분해",
+                "LPDF GWP 20.53%↓"
+              ],
+              "answerText": "암모니아 엔진 총 GWP는 $\\text{CO}_2$보다 온난화 효과가 매우 큰 **$\\text{N}_2\\text{O}$(아산화질소)**가 지배. LPDF는 상대적으로 고온이어서 **생성된 $\\text{N}_2\\text{O}$의 열적 분해가 촉진**돼 GWP가 낮아짐.",
+              "easyNote": "이산화탄소 대신 나오는 아산화질소(N2O)는 온도가 뜨거워야 깨집니다. 그래서 뜨거운 LPDF에선 N2O가 분해돼 GWP가 더 낮게 나옵니다."
+            }
+          ]
         }
       ],
       "probTier": "S+",
@@ -706,7 +908,50 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 25 기출",
-          "shortAnswer": "- [연소·채택 이유] 연소 최악(MIE `8 mJ`, `7 cm/s`→`3000 RPM` 한계, LHV `18.6 MJ/kg`, **Fuel-bound $\\text{NO}_x$** 8000~9000 ppm, 독성 `5000 ppm`) ↔ 극성 분자(`10 bar`/`-33°C` 액화, `HFO` 2.7배)·벙커링 인프라로 채택\n- [연소 해법] 부분 크래킹($2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$) + **수소 5% 혼소**(`p.368`) → BTE↑·CoV↓·MFB10-90↓·미연 $\\text{NH}_3$↓ 및 `8~10 bar` 한계 돌파(전 영역 운전 확장)\n- [안전·후처리] 내식성 이중관 + 물 99.9% 용해 기반 **워터 커튼** 적용 / 배기 미연 $\\text{NH}_3$의 SCR 환원제 역할 → 추가 요소수 불필요"
+          "shortAnswer": "- [연소·채택 이유] 연소 최악(MIE `8 mJ`, `7 cm/s`→`3000 RPM` 한계, LHV `18.6 MJ/kg`, **Fuel-bound $\\text{NO}_x$** 8000~9000 ppm, 독성 `5000 ppm`) ↔ 극성 분자(`10 bar`/`-33°C` 액화, `HFO` 2.7배)·벙커링 인프라로 채택\n- [연소 해법] 부분 크래킹($2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$) + **수소 5% 혼소**(`p.368`) → BTE↑·CoV↓·MFB10-90↓·미연 $\\text{NH}_3$↓ 및 `8~10 bar` 한계 돌파(전 영역 운전 확장)\n- [안전·후처리] 내식성 이중관 + 물 99.9% 용해 기반 **워터 커튼** 적용 / 배기 미연 $\\text{NH}_3$의 SCR 환원제 역할 → 추가 요소수 불필요",
+          "primaryGraphId": "g18",
+          "graphGuide": "📍 **그림(`p.368`) 위치:** 상단 막대 = `BTE`(35.89→37.58↑)·`CoV`(2.59→1.33↓)·`MFB10-90`(42.16→37.37↓)·`NH3`(8378→6467↓), 하단 곡선 = 수소 5% 첨가 시 전 부하(`BMEP`) 영역 운전 확장.",
+          "flowPoints": [
+            "**연소 최악:** 점화에너지 큼(`8 mJ`), 느린 화염(`7 cm/s`), 낮은 발열량(`18.6 MJ/kg`), **Fuel-bound NOx**(`8000~9000 ppm`), 독성",
+            "**저장 최강:** **극성 분자** → 상온 `10 bar` / `-33°C` 액화, HFO 대비 부피 2.7배, 기존 비료 벙커링 인프라 활용",
+            "**해법(`p.368`+세미나):** 부분 크래킹으로 **수소 5%** 첨가(거북이+토끼) → 전 영역 운전 확장 / **워터커튼** & **SCR 요소수 대체**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 연소 측면 최악의 4대 결함",
+              "keywords": [
+                "MIE 8 mJ",
+                "7 cm/s(3000 RPM 한계)",
+                "LHV 18.6 MJ/kg",
+                "Fuel-bound NOx 8000~9000 ppm",
+                "독성"
+              ],
+              "answerText": "최소점화에너지 **8 mJ**(수소 400배), 화염속도 **7 cm/s**(고RPM 불가 → 발전·선박 `3,000 RPM` 적합), LHV `18.6 MJ/kg`. 분자 내 N으로 **Fuel-bound NOx(`8000~9000 ppm`)**·$\\text{N}_2\\text{O}$ 다량 발생 및 독성(`5000 ppm` 치사) 존재.",
+              "easyNote": "불은 안 붙고 타는 속도도 거북이 같으며, 질소가 들어있어 태우면 질소산화물과 독가스 위험까지 있습니다."
+            },
+            {
+              "title": "② 그럼에도 각광받는 이유 — 저장·운반 압도적 우위",
+              "keywords": [
+                "극성 분자",
+                "10 bar / -33°C 액화",
+                "HFO 2.7배(수소 4배)",
+                "비료 벙커링 인프라"
+              ],
+              "answerText": "비공유전자쌍 **극성 분자**라 LPG처럼 상온 **10 bar 또는 -33°C**에서 쉽게 액화됨. 중유(HFO) 대비 부피 증가가 `2.7배`(수소 4배)에 그쳐 기존 비료 항만 인프라를 쓰는 최적의 **수소 운반체**.",
+              "easyNote": "수소는 영하 253도가 필요해 배에 싣기 너무 힘든데, 암모니아는 적당히 누르기만 해도 액체가 돼 항구 탱크를 그대로 쓸 수 있습니다."
+            },
+            {
+              "title": "③ 공학적 해법 (`p.368` 수소 5% + 세미나 안전·후처리)",
+              "keywords": [
+                "크래킹(2NH3→N2+3H2)",
+                "H2 5% 혼소 전영역 확장",
+                "이중관·워터커튼(99.9%)",
+                "SCR 요소수 불필요"
+              ],
+              "answerText": "부분 크래킹($2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$)으로 **수소 5%** 첨가 시 **BTE↑·CoV↓·미연 NH3↓** 및 `8~10 bar` 한계 돌파(전 부하 확장). 안전은 내식성 이중관·물 `99.9%` 용해 **워터커튼**, 배기 미연 $\\text{NH}_3$는 **SCR 환원제**로 재활용해 요소수 불필요.",
+              "easyNote": "느린 거북이 암모니아를 살짝 분해해 빠른 토끼 수소를 5%만 섞어 불을 잘 붙게 하고, 새면 물 커튼으로 가라앉히고, 남은 건 SCR 촉매에 바로 씁니다."
+            }
+          ]
         },
         {
           "id": "m6-1",
@@ -741,7 +986,50 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 24 기출",
-          "shortAnswer": "- [연소 강점] 초저 점화에너지(`MIE 0.02 mJ`)·빠른 화염(`~3 m/s`)·초희박($\\lambda \\le 4$)·짧은 소염거리(`0.64 mm`) → 고압축비 시 ITE `48~50%` 달성\n- [저장 한계] **무극성 대칭 분자** → 가압 액화 불가(`700 bar` 기체 압축 또는 `-253°C` 극저온 탱크 필요) 및 상온 체적 에너지 밀도 가솔린의 `1/10000`\n- [엔진 4대 난제] ① **PFI 체적 30%(29.6%) 점유** → 출력 반감(DI 필수) ② 초소형 분자·$\\sqrt{8}$배 확산 → DI 누설 ③ MIE `0.02 mJ` → **조기점화(Pre-ignition, ~300 bar)**·역화(Backfire) ④ 고부하 $\\text{NO}_x$(`4000~5000 ppm`)"
+          "shortAnswer": "- [연소 강점] 초저 점화에너지(`MIE 0.02 mJ`)·빠른 화염(`~3 m/s`)·초희박($\\lambda \\le 4$)·짧은 소염거리(`0.64 mm`) → 고압축비 시 ITE `48~50%` 달성\n- [저장 한계] **무극성 대칭 분자** → 가압 액화 불가(`700 bar` 기체 압축 또는 `-253°C` 극저온 탱크 필요) 및 상온 체적 에너지 밀도 가솔린의 `1/10000`\n- [엔진 4대 난제] ① **PFI 체적 30%(29.6%) 점유** → 출력 반감(DI 필수) ② 초소형 분자·$\\sqrt{8}$배 확산 → DI 누설 ③ MIE `0.02 mJ` → **조기점화(Pre-ignition, ~300 bar)**·역화(Backfire) ④ 고부하 $\\text{NO}_x$(`4000~5000 ppm`)",
+          "primaryGraphId": "g17",
+          "graphGuide": "📍 **그림(`p.351`) 위치:** 상단 빨간 삼각형 = `H2`(최대 ~280–300 cm/s), 중간 = 탄화수소(`C2H4·C3H8·CH4`), 맨 아래 바닥 = `NH3`(<10 cm/s).",
+          "flowPoints": [
+            "**연소 최강(`p.351`):** 초저 점화에너지(`0.02 mJ`), 초고속 화염(`~3 m/s`), 초희박($\\lambda \\le 4$), 짧은 소염거리 → ITE **48~50%**",
+            "**저장 난제:** **무극성 $\\text{H-H}$ 대칭 분자**라 눌러도 액화 안 됨(`-253°C` 극저온 또는 `700 bar`), 기체 부피 밀도 `1/10000`",
+            "**엔진 4대 난제:** ① PFI 체적 `30%` 점유(출력 반감) ② DI 누설(`√8`) ③ 조기점화(`300 bar`)·역화 ④ 고부하 **NOx**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 연소 측면의 이상적 강점 (`p.351`)",
+              "keywords": [
+                "MIE 0.02 mJ",
+                "~3 m/s",
+                "초희박(λ≤4)",
+                "소염거리 0.64 mm",
+                "ITE 48~50%"
+              ],
+              "answerText": "최소점화에너지(`0.02 mJ`)가 극히 작고 화염속도(`~3 m/s`)가 빠르며 초희박($\\lambda \\le 4$) 연소 가능. 소염거리 `0.64 mm`로 연소효율 99% 이상, 고압축비 운전 시 **ITE 48~50%** 달성.",
+              "easyNote": "불도 잘 붙고, 벽면 가까이 틈새까지 다 태워버리고, 아주 희박한 공기 상태에서도 타니까 효율이 최고입니다."
+            },
+            {
+              "title": "② 저장·운반의 역설 (왜 액화가 어려운가)",
+              "keywords": [
+                "무극성 대칭(H-H)",
+                "가압 액화 불가",
+                "-253°C 극저온 / 700 bar",
+                "체적밀도 1/10000"
+              ],
+              "answerText": "질량당 LHV(`120 MJ/kg`)는 최고이나 상온 체적밀도는 가솔린의 `1/10000`. 특히 **H-H 대칭 무극성 분자**라 가압만으로 액화가 안 되어 **700 bar 압축** 또는 **-253°C 극저온 탱크** 필요.",
+              "easyNote": "분자 모양이 좌우 대칭이라 서로 끌어당기는 힘이 거의 없어, 상온에서는 아무리 강하게 눌러도 액체가 되지 않습니다."
+            },
+            {
+              "title": "③ 실제 엔진 적용 시 4대 난제 (노킹과 조기점화 구분 필수)",
+              "keywords": [
+                "PFI 30% 출력 반감",
+                "DI 누설(√8)",
+                "조기점화 300 bar·역화",
+                "고부하 NOx 4000~5000 ppm"
+              ],
+              "answerText": "① **PFI 체적 30% 점유**로 출력 반감(DI 필수) ② 초소형·$\\sqrt{8}$배 빠른 확산으로 **DI 인젝터 누설** ③ MIE `0.02 mJ` 때문에 점화 전 100% 자발화(**조기점화, ~300 bar 파손**)·흡기 역화 ④ 고부하 이론공연비 시 **NOx(`4000~5000 ppm`)** 배출.",
+              "easyNote": "조기점화는 스파크 튀기기 전에 뜨거운 곳에 닿아 100% 먼저 터져버려 300바 보온병처럼 엔진이 깨지는 무서운 현상입니다."
+            }
+          ]
         }
       ],
       "probTier": "S+",
@@ -794,7 +1082,46 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 판서 5",
-          "shortAnswer": "- [기본 작용] 냉각 배기 재순환 → **Inert gas(비반응성 기체)** 역할 → 흡기 산소 농도 **$[\\text{O}_2]_{\\text{int}}$ 희석**(신기 21% + 배기 ~10%)\n- [경로 1(NVH)] $[\\text{O}_2]_{\\text{int}}\\downarrow \\to \\tau_{\\text{id}}\\uparrow$(점화지연 연장) → 혼합시간 확보·Premixed↑ → 거친 확산착화 억제 및 부드러운 연소 → **NVH 저감**\n- [경로 2(NOx)] 산소 희석·열용량 증가 → 단열화염온도($T_{\\text{ad}}$) 하강 → 고온 Thermal $\\text{NO}_x$ 대폭 저감"
+          "shortAnswer": "- [기본 작용] 냉각 배기 재순환 → **Inert gas(비반응성 기체)** 역할 → 흡기 산소 농도 **$[\\text{O}_2]_{\\text{int}}$ 희석**(신기 21% + 배기 ~10%)\n- [경로 1(NVH)] $[\\text{O}_2]_{\\text{int}}\\downarrow \\to \\tau_{\\text{id}}\\uparrow$(점화지연 연장) → 혼합시간 확보·Premixed↑ → 거친 확산착화 억제 및 부드러운 연소 → **NVH 저감**\n- [경로 2(NOx)] 산소 희석·열용량 증가 → 단열화염온도($T_{\\text{ad}}$) 하강 → 고온 Thermal $\\text{NO}_x$ 대폭 저감",
+          "primaryGraphId": "g09",
+          "graphGuide": "📍 **참고:** EGR 인과 고리(`O2 희석 → τ_id↑·T_ad↓`)는 칠판 판서 5 핵심 서술 문제이며, 상단 그림(`p.201`/`p.202`)은 배관 구조 참고용입니다.",
+          "flowPoints": [
+            "**출발점:** 식힌 배기가스 = **Inert gas(비반응성 기체)** → 흡기 산소 농도 **$[\\text{O}_2]_{\\text{int}}$ 희석**",
+            "**갈래 1(NVH↓):** 산소↓ → **점화지연($\\tau_{\\text{id}}$)↑** → 섞일 시간 증가·Premixed↑ → 거친 착화 억제 → **NVH 저감**",
+            "**갈래 2(NOx↓):** 산소 희석 + 열용량↑ → **단열화염온도($T_{\\text{ad}}$)↓** → 고온 **Thermal NOx 급감**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 출발점 — Inert gas 투입으로 흡기 산소 농도($[\\text{O}_2]_{\\text{int}}$) 희석",
+              "keywords": [
+                "Inert gas(비반응성 기체)",
+                "[O2]_int 희석(21%→~10%)"
+              ],
+              "answerText": "배기가스 일부를 냉각해 흡기로 되돌리면 연소에 참여하지 않는 **비반응성 기체(Inert gas)**로 작용해 흡기 중 **산소 농도($[\\text{O}_2]_{\\text{int}}$)**가 묽어짐.",
+              "easyNote": "맑은 공기(산소 21%)에 이미 탄 배기가스(산소 약 10%)를 섞어 산소를 묽게 만드는 게 출발점입니다."
+            },
+            {
+              "title": "② 경로 1 — $\\tau_{\\text{id}}\\uparrow$ → 혼합시간 확보·부드러운 연소 → **NVH 저감**",
+              "keywords": [
+                "점화지연 τ_id↑",
+                "Premixed↑",
+                "거친 확산착화 억제",
+                "NVH↓"
+              ],
+              "answerText": "산소 농도↓ → 산화 지연으로 **점화지연($\\tau_{\\text{id}}$) 연장** → 혼합시간 확보·**예혼합(Premixed) 증가** → 딱딱거리는 거친 확산착화 억제 → **NVH 저감** *(단, 과도 폭압 시 소음 증가 가능)*.",
+              "easyNote": "불이 조금 늦게 붙는 덕분에 연료와 공기가 충분히 섞여 '딱딱딱' 망치 때리던 소리가 부드러워집니다."
+            },
+            {
+              "title": "③ 경로 2 — $T_{\\text{ad}}\\downarrow$ → 고온 **Thermal $\\text{NO}_x$ 저감**",
+              "keywords": [
+                "배기가스 열용량↑",
+                "단열화염온도 T_ad↓",
+                "Thermal NOx↓"
+              ],
+              "answerText": "산소 희석과 배기가스 열용량(비열) 증가로 연소 시 **단열화염온도($T_{\\text{ad}}$)가 하강**하며, 고온·산소 과잉 조건이 억제돼 **Thermal $\\text{NO}_x$**가 대폭 감소함.",
+              "easyNote": "물이나 배기가스처럼 반응 안 하는 기체가 열을 같이 흡수해 버리니 최고 온도가 뚝 떨어져 녹스가 안 생깁니다."
+            }
+          ]
         },
         {
           "id": "m3-3",
@@ -829,7 +1156,48 @@
           ],
           "probTier": "S",
           "probLabel": "🔴 매우 높음 S · 판서 4",
-          "shortAnswer": "- [HP-EGR(`p.201`)] 터빈 전단 → 쿨러 → 흡기 / 장점: 짧은 경로로 빠른 응답·HC/CO↓ / 단점: **터빈 워크 감소**, 미여과 매연 유입으로 **Intake fouling**·실린더 편차↑\n- [LP-EGR(`p.202`)] DPF 후단 → 컴프레서 전단 / 장점: 균일 혼합(편차↓)·카본 흡착 억제·터보 효율↑ / 단점: **배압 밸브** 필요·수증기 응결 부식·느린 응답으로 승용 폐기(선박 공간 여유로 가능)"
+          "shortAnswer": "- [HP-EGR(`p.201`)] 터빈 전단 → 쿨러 → 흡기 / 장점: 짧은 경로로 빠른 응답·HC/CO↓ / 단점: **터빈 워크 감소**, 미여과 매연 유입으로 **Intake fouling**·실린더 편차↑\n- [LP-EGR(`p.202`)] DPF 후단 → 컴프레서 전단 / 장점: 균일 혼합(편차↓)·카본 흡착 억제·터보 효율↑ / 단점: **배압 밸브** 필요·수증기 응결 부식·느린 응답으로 승용 폐기(선박 공간 여유로 가능)",
+          "primaryGraphId": "g09",
+          "graphGuide": "📍 **그림(`p.201`/`p.202`) 비교:** `p.201` HP-EGR = `Turbine` 앞 추출 → `Intake`, `p.202` LP-EGR = `DPF` 뒤(`Exhaust Pressure Valve` 앞) 추출 → `Comp` 앞 합류(탭 `1·2`로 전환).",
+          "flowPoints": [
+            "**HP-EGR(`p.201`):** **터빈 앞**에서 뽑아 흡기로 바로 투입 → 빠르지만 터빈 힘 뺏고 매연 유입(`Intake fouling`)",
+            "**LP-EGR(`p.202`):** **DPF 뒤** 깨끗한 배기를 **컴프레서 앞**으로 → 골고루 섞이지만 **배압밸브·응결 부식·느림**",
+            "**결론:** LP-EGR은 복잡하고 부식돼 승용차에선 폐기됐지만, 공간이 큰 선박에선 적용 가능"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 고압 EGR (`p.201` · 터빈 전단 → 쿨러 → 흡기 매니폴드)",
+              "keywords": [
+                "터빈 전단 추출",
+                "빠른 응답·HC/CO↓",
+                "터빈 워크 감소",
+                "Intake fouling(카본 퇴적)"
+              ],
+              "answerText": "장점: 짧은 경로로 **응답 빠름**, HC/CO↓. 단점: 터빈으로 갈 유량을 뺏어 **터빈 워크 감소**, 필터링 전 매연 유입으로 **Intake fouling(카본 퇴적)**·실린더 편차·PM 증가.",
+              "easyNote": "지름길이라 빠르긴 한데, 터빈 돌릴 바람을 뺏고 필터 안 거친 시커먼 연기가 흡기 관에 그대로 들어가 더러워집니다."
+            },
+            {
+              "title": "② 저압 EGR (`p.202` · DPF 후단 → 쿨러 → 컴프레서 전단)",
+              "keywords": [
+                "DPF 후단 → 컴프레서 전단",
+                "균일 혼합(편차↓)",
+                "Smoke 흡착 X·터보 효율↑"
+              ],
+              "answerText": "DPF를 지난 깨끗하고 식은 배기를 컴프레서 전단으로 보내 신기와 함께 압축 → 컴프레서 통과 중 완전 혼합돼 **실린더 편차 감소**, 카본 흡착 없고 **터보 효율 상승**.",
+              "easyNote": "미세먼지 필터(DPF)를 지난 깨끗한 바람을 터보 압축기(컴프레서) 앞에 넣으니 깨끗하고 골고루 잘 섞입니다."
+            },
+            {
+              "title": "③ LP-EGR 승용차 폐기 이유 vs 선박 적용 가능성",
+              "keywords": [
+                "배압 밸브 추가",
+                "수증기 응결 부식",
+                "느린 응답·HC/CO↑",
+                "p.202 원본 오타 주의"
+              ],
+              "answerText": "배압이 낮아 **배압 밸브** 필수(복잡), 쿨러 후 **수증기 응결로 컴프레서 부식**, 긴 경로로 **응답 느림** → 승용차 폐기. 선박은 공간 여유로 적용 가능. *(※ `p.202` 하단 '고압-EGR'은 원본 오타)*",
+              "easyNote": "길이 너무 멀고 물방울이 맺혀 터보 날개가 녹슬어서 자동차에선 안 쓰지만, 기관실이 넓은 배에선 넣을 수 있습니다."
+            }
+          ]
         },
         {
           "id": "m3-1",
@@ -866,7 +1234,47 @@
           ],
           "probTier": "S",
           "probLabel": "🔴 매우 높음 S · 판서 4",
-          "shortAnswer": "- [ID 연장(경로 1)] $\\text{ID-ID} = \\text{SOC} - \\text{EOI} > 0$ 위해 ① $[\\text{O}_2]\\downarrow$(EGR) ② Early Inj.(부작용: **Wall wetting / Pool fire**) ③ PFI 저반응성 연료(점화원 필요)\n- [분사기간 단축(경로 2)] ① $P_{\\text{inj}}\\uparrow$(부작용: **Fuel pump work↑ → BMEP↓**) ② Split Inj. ③ PFI + 점화원(직분 분사기간 제약 해방)\n- [고부하 한계·RDE] 고부하(`16 bar`) 연료량 증가 ↔ 크랭크각당 고정 시간(~1 ms) 한계 → ID < Injection period 전환(양산 `8 bar` 이하만 가능) → **RDE(실도로 시험)** 도입 후 후처리 촉매(DPF·LNT·SCR) 의존"
+          "shortAnswer": "- [ID 연장(경로 1)] $\\text{ID-ID} = \\text{SOC} - \\text{EOI} > 0$ 위해 ① $[\\text{O}_2]\\downarrow$(EGR) ② Early Inj.(부작용: **Wall wetting / Pool fire**) ③ PFI 저반응성 연료(점화원 필요)\n- [분사기간 단축(경로 2)] ① $P_{\\text{inj}}\\uparrow$(부작용: **Fuel pump work↑ → BMEP↓**) ② Split Inj. ③ PFI + 점화원(직분 분사기간 제약 해방)\n- [고부하 한계·RDE] 고부하(`16 bar`) 연료량 증가 ↔ 크랭크각당 고정 시간(~1 ms) 한계 → ID < Injection period 전환(양산 `8 bar` 이하만 가능) → **RDE(실도로 시험)** 도입 후 후처리 촉매(DPF·LNT·SCR) 의존",
+          "primaryGraphId": "g08",
+          "graphGuide": "📍 **그림(`p.260`) 위치:** 좌측 맵 빨간 영역(`≤8 bar`) = `Ignition Delay > Injection period`(표기상 `period` = `Duration`), 파란 영역(`>8 bar`, `16 bar` 파형) = 분사 중 착화.",
+          "flowPoints": [
+            "**ID-ID > 0 (`SOC - EOI > 0`):** 분사가 다 끝난 다음에 불이 붙게 만들어 매연 없이 태우는 전략",
+            "**2대 경로 6전략(판서 4):** 점화지연 늘리기 3개 + 분사기간 줄이기 3개 (**부작용 2개 필수 동반**)",
+            "**고부하(`16 bar`) 한계:** 연료량은 늘어나는데 시간(`~1 ms`)은 고정돼 `8 bar` 이하만 가능 → **RDE·후처리 촉매**로 전환"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 경로 1 — 점화지연(ID) 연장 3가지 (부작용 포함)",
+              "keywords": [
+                "[O2]↓(EGR)",
+                "Early Inj.(Wall wetting/Pool fire)",
+                "PFI(점화원 필요)"
+              ],
+              "answerText": "$\\text{ID-ID} = \\text{SOC} - \\text{EOI} > 0$ 위해 ① $[\\text{O}_2]\\downarrow$(EGR) ② **Early Inj.**(조기분사, 단 압력 낮아 벽면 **Wall wetting/Pool fire** 발생) ③ **PFI 저반응성 연료**(자발화 불가라 소량 디젤 점화원 필요).",
+              "easyNote": "불이 늦게 붙게 시간을 버는 3가지인데, 너무 일찍 쏘면 피스톤 벽에 기름이 묻어 불이 웅덩이처럼 타는 부작용이 생깁니다."
+            },
+            {
+              "title": "② 경로 2 — 분사기간(Duration) 단축 3가지 (부작용 포함)",
+              "keywords": [
+                "P_inj↑(펌프일↑→BMEP↓)",
+                "Split Inj.",
+                "PFI + 점화원"
+              ],
+              "answerText": "① **초고압 분사($P_{\\text{inj}}\\uparrow$)**(단 크랭크축 구동 펌프 일 증가로 **BMEP 감소**) ② **분할 분사(Split Inj.)** ③ **PFI + 점화원**(메인 연료를 포트에 미리 넣어 직분사 분사기간 제약 해방).",
+              "easyNote": "빨리 쏴서 끝내는 3가지인데, 압력을 무작정 높이면 고압 펌프가 엔진 힘을 뺏어 먹어 출력(BMEP)이 떨어집니다."
+            },
+            {
+              "title": "③ `p.260` 고부하(`16 bar`) 한계 & **RDE** 후처리 전환",
+              "keywords": [
+                "고부하 연료량↑",
+                "~1 ms 물리시간 고정",
+                "양산 8 bar 이하 한계",
+                "RDE → DPF·LNT·SCR"
+              ],
+              "answerText": "저부하(`4 bar`)는 분사 후 착화 가능하나, 고부하(`16 bar`)는 연료량 증가 ↔ 고정 시간(`~1 ms`) 한계로 **ID < Inj. period** 불가피(`8 bar` 이하만 가능). 이후 **RDE(실도로 시험)** 도입으로 **후처리 촉매(DPF·LNT·SCR)** 의존 전환.",
+              "easyNote": "액셀을 세게 밟으면 기름 양은 늘어나는데 주어진 시간(약 1ms)은 똑같아서 다 쏘기 전에 불이 붙어 버립니다. 그래서 결국 배기통 촉매로 해결하게 됐습니다."
+            }
+          ]
         },
         {
           "id": "m3-4",
@@ -903,7 +1311,46 @@
           ],
           "probTier": "A",
           "probLabel": "🟠 높음 A · Φ-T",
-          "shortAnswer": "- [Φ-T 차트(`p.264`)] X축 $T_{\\text{ad}}$, Y축 당량비 $\\Phi$ / **Soot 아일랜드**($\\Phi>2$, 1600~2400 K) vs **$\text{NO}_x$ 아일랜드**($\\Phi\\approx 1$, $T>2200\\text{ K}$) → 기존 디젤 양쪽 관통 Trade-off 발생\n- [LTC·PCCI] LTC(MK) = 대량 EGR($T_{\\text{ad}}\\downarrow$)·고스월 → CO/HC↑·부하 한계(1/3~1/4) / PCCI = 조기분사($\\Phi\\downarrow$) → Wall wetting 발생 → **NADI(협각 60°)**·분할분사 대응\n- [HCCI·RCCI] HCCI = 균질 희박 최고효율이나 착화 제어 불가·고부하 폭압('유니콘 연소') / RCCI = 저반응성 PFI + 디젤 직분 반응성 제어로 부하 확장 가능(승용 2탱크 한계)"
+          "shortAnswer": "- [Φ-T 차트(`p.264`)] X축 $T_{\\text{ad}}$, Y축 당량비 $\\Phi$ / **Soot 아일랜드**($\\Phi>2$, 1600~2400 K) vs **$\text{NO}_x$ 아일랜드**($\\Phi\\approx 1$, $T>2200\\text{ K}$) → 기존 디젤 양쪽 관통 Trade-off 발생\n- [LTC·PCCI] LTC(MK) = 대량 EGR($T_{\\text{ad}}\\downarrow$)·고스월 → CO/HC↑·부하 한계(1/3~1/4) / PCCI = 조기분사($\\Phi\\downarrow$) → Wall wetting 발생 → **NADI(협각 60°)**·분할분사 대응\n- [HCCI·RCCI] HCCI = 균질 희박 최고효율이나 착화 제어 불가·고부하 폭압('유니콘 연소') / RCCI = 저반응성 PFI + 디젤 직분 반응성 제어로 부하 확장 가능(승용 2탱크 한계)",
+          "primaryGraphId": "g11",
+          "graphGuide": "📍 **그림(`p.264`) 위치:** 상단 회색 등고선 = `Soot`(Φ>2), 우하단 검은 영역 = `NOx`(T>2200K). 하단 범례의 파랑/주황/회색/초록 = `Diesel / MK(LTC) / PCCI / HCCI` *(※ RCCI 곡선은 그림에 없음)*.",
+          "flowPoints": [
+            "**$\\Phi\\text{-}T$ 차트 축(`p.264`):** 가로축 온도($T_{\\text{ad}}$), 세로축 당량비($\\Phi$) → 기존 디젤은 **Soot**와 **NOx** 섬을 모두 관통",
+            "**LTC(MK):** 대량 EGR로 온도를 낮춰 NOx 회피 + 고스월로 Soot 억제 → 단 산소 부족으로 **CO/HC↑·부하 한계(1/4)**",
+            "**PCCI:** 조기분사로 희박화($\\Phi\\downarrow$)해 회피 → 벽면 묻음(Wall wetting) 대응 위해 **NADI(협각 60°)**·분할분사",
+            "**HCCI vs RCCI:** HCCI는 균질 희박 최고효율이나 제어 불가('유니콘') / RCCI는 반응성 제어로 **고부하 확장 가능**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① $\\Phi\\text{-}T$ 차트(`p.264`) 위 Soot · NOx 생성 영역",
+              "keywords": [
+                "Soot: Φ > 2, 1600~2400 K",
+                "NOx: Φ ≈ 1, T > 2200 K",
+                "기존 디젤 Trade-off"
+              ],
+              "answerText": "가로축 단열화염온도($T_{\\text{ad}}$), 세로축 당량비($\\Phi$) 그래프에서 **Soot 섬**($\\Phi > 2$, `1600~2400 K`)과 **NOx 섬**($\\Phi \\approx 1$, `T > 2200 K`)이 분리돼 있으나, 기존 디젤은 두 섬을 모두 관통해 Trade-off 발생.",
+              "easyNote": "진하고 미지근한 구역에선 매연(Soot)이, 공기와 딱 맞고 아주 뜨거운 구역에선 질소산화물(NOx)이 생긴다는 지도입니다."
+            },
+            {
+              "title": "② LTC(MK) & PCCI의 회피 원리와 한계",
+              "keywords": [
+                "LTC: 대량 EGR(T↓)·CO/HC↑",
+                "PCCI: 조기분사(Φ↓)·NADI(60°)"
+              ],
+              "answerText": "**LTC(MK):** 대량 EGR로 질식시켜 $T_{\\text{ad}} < 2000\\text{ K}$로 NOx 회피, 고스월로 Soot 억제(단 **CO/HC 급증·1/4 부하 한계**). **PCCI:** 조기분사로 $\\Phi$를 희박하게 낮춰 회피하며, Wall wetting 방지를 위해 **협각 분사(NADI ~60°)** 적용.",
+              "easyNote": "LTC는 배기가스를 잔뜩 넣어 온도를 식히고, PCCI는 연료를 일찍 쏴서 묽게 섞는 대신 벽에 안 묻게 좁은 각도로 쏩니다."
+            },
+            {
+              "title": "③ HCCI('유니콘') vs RCCI(반응성 제어·부하 확장)",
+              "keywords": [
+                "HCCI: 제어 불가·폭압",
+                "RCCI: PFI+디젤 반응성 제어",
+                "부하 확장·2탱크 한계"
+              ],
+              "answerText": "**HCCI:** 균질·희박 동시다발 자발화로 효율 최고·무공해이나 **착화 제어 불가·고부하 폭압**. **RCCI:** 저반응성 PFI + 고반응성 디젤 직분으로 반응성 구배를 만들어 착화 제어 및 **부하 확장** 달성(승용 2탱크 한계).",
+              "easyNote": "HCCI는 완벽하지만 제어가 안 돼 꿈의 동물 '유니콘'이라 부르고, RCCI는 두 연료를 섞어 착화 시점을 조절한 현실적 해법입니다."
+            }
+          ]
         }
       ],
       "probTier": "S",
@@ -955,7 +1402,45 @@
           ],
           "probTier": "S+",
           "probLabel": "🔥 최상 S+ · 24 기출",
-          "shortAnswer": "- [반응식·AFR] $\\text{H}_2 + 0.5(\\text{O}_2+3.76\\text{N}_2) \\to \\text{H}_2\\text{O}+1.88\\text{N}_2$(**AFR ≈ 34.2**) / $\\text{NH}_3 + 0.75(\\text{O}_2+3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O}+3.32\\text{N}_2$(**AFR ≈ 6.05**)\n- [발열량(LHV)] 수소 = H-H 본딩에너지(`240 kJ/mol`) ÷ 분자량(`2 g/mol`) = **120 MJ/kg**(질량당 최고) / 암모니아 = `18.6 MJ/kg`\n- [PFI 체적·확산비] 수소 몰분율 $1/(1+0.5+1.88) \\approx 29.6\\%$ 공기 체적 점유 → PFI 출력 반감 / 확산속도비 $v_{\\text{H}_2}/v_{\\text{CH}_4} = \\sqrt{M_{\\text{CH}_4}/M_{\\text{H}_2}} = \\sqrt{16/2} = \\sqrt{8}$"
+          "shortAnswer": "- [반응식·AFR] $\\text{H}_2 + 0.5(\\text{O}_2+3.76\\text{N}_2) \\to \\text{H}_2\\text{O}+1.88\\text{N}_2$(**AFR ≈ 34.2**) / $\\text{NH}_3 + 0.75(\\text{O}_2+3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O}+3.32\\text{N}_2$(**AFR ≈ 6.05**)\n- [발열량(LHV)] 수소 = H-H 본딩에너지(`240 kJ/mol`) ÷ 분자량(`2 g/mol`) = **120 MJ/kg**(질량당 최고) / 암모니아 = `18.6 MJ/kg`\n- [PFI 체적·확산비] 수소 몰분율 $1/(1+0.5+1.88) \\approx 29.6\\%$ 공기 체적 점유 → PFI 출력 반감 / 확산속도비 $v_{\\text{H}_2}/v_{\\text{CH}_4} = \\sqrt{M_{\\text{CH}_4}/M_{\\text{H}_2}} = \\sqrt{16/2} = \\sqrt{8}$",
+          "primaryGraphId": "g17",
+          "graphGuide": "📍 **참고:** 화학양론 반응식·AFR·본딩에너지(`240÷2`) 계산 중심 문항입니다(상단 `p.351`은 연료별 화염속도 참고용).",
+          "flowPoints": [
+            "**반응식 & AFR:** 수소 `0.5 O2` → **AFR 34.2** / 암모니아 `0.75 O2` → **AFR 6.05**",
+            "**발열량(수업 계산):** 수소 = 본딩에너지 `240 kJ/mol ÷ 2 g/mol` = **120 MJ/kg** / 암모니아 = **18.6 MJ/kg**",
+            "**PFI 손실 & 확산비:** 수소 몰분율 `1/3.38 ≈ 29.6%` 공기 밀어내 출력 반감 / 확산속도비 **$\\sqrt{16/2} = \\sqrt{8}$**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 완전연소 화학양론 반응식 및 이론공연비(AFR)",
+              "keywords": [
+                "H2 + 0.5(O2+3.76N2) → AFR 34.2",
+                "NH3 + 0.75(O2+3.76N2) → AFR 6.05"
+              ],
+              "answerText": "$\\text{H}_2 + 0.5(\\text{O}_2+3.76\\text{N}_2) \\to \\text{H}_2\\text{O} + 1.88\\text{N}_2 \\implies \\text{AFR} = \\frac{0.5(32+3.76\\times 28)}{2.016} \\approx$ **34.2**\n$\\text{NH}_3 + 0.75(\\text{O}_2+3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O} + 3.32\\text{N}_2 \\implies \\text{AFR} \\approx$ **6.05**",
+              "easyNote": "분자량(수소 약 2, 암모니아 17, 공기 1몰 산소 기준 137.3)을 반응 계수대로 나누기만 하면 됩니다."
+            },
+            {
+              "title": "② 수업 기반 저위발열량(LHV) 계산",
+              "keywords": [
+                "H-H 본딩에너지 240 kJ/mol",
+                "÷ 2 g/mol = 120 MJ/kg",
+                "NH3 = 18.6 MJ/kg"
+              ],
+              "answerText": "수소 = H-H **본딩에너지(240 kJ/mol)** ÷ 분자량(2 g/mol) = **120 MJ/kg**(질량당 최고). 암모니아 = **18.6 MJ/kg**(알코올보다 낮음).",
+              "easyNote": "수소는 질량이 2g밖에 안 될 만큼 엄청 가벼워서, 1kg당 에너지를 재면 휘발유보다 약 3배나 높게 나옵니다."
+            },
+            {
+              "title": "③ 수소 PFI 체적효율 저하(`29.6%`) & 확산속도비(`√8`)",
+              "keywords": [
+                "몰분율 1/3.38 ≈ 29.6%(~30%)",
+                "출력 반감",
+                "√(M_CH4/M_H2) = √8"
+              ],
+              "answerText": "수소 혼합기 총 몰수(`1+0.5+1.88=3.38`) 중 수소 비율 $1/3.38 \\approx$ **29.6%** → 포트분사 시 흡기 공기 약 30% 밀어내 출력 반감. 기체 분자 운동론($E_k \\propto T$)으로 $v_{\\text{H}_2}/v_{\\text{CH}_4} = \\sqrt{16/2} = \\sqrt{8}$배 확산(DI 누설 원인).",
+              "easyNote": "가벼운 수소가 입구(포트)에서 부피의 30%나 자리를 차지해 공기가 못 들어와서 힘이 반으로 줄고, 너무 빨라서 인젝터 틈새로 잘 샙니다."
+            }
+          ]
         },
         {
           "id": "m1-2",
@@ -991,7 +1476,44 @@
           ],
           "probTier": "S",
           "probLabel": "🔴 매우 높음 S · 선박 직결",
-          "shortAnswer": "- [이상 열효율 식] **$\\eta_{\\text{Otto}} = 1 - \\frac{1}{R_c^{k-1}}$**, $\\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$ (단절비 $\\beta = V_3/V_2 > 1$, 지수 $k-1$ 필수)\n- [동일 압축비($R_c$)] $\\beta > 1 \\implies$ 대괄호 $> 1 \\implies$ **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$** (예혼합↑ 시 Otto 근접 → 효율↑)\n- [최고 압력($P_{\\max}$) 제한] Otto = 정적 상승으로 즉시 $P_{\\max}$ 상한 도달 ↔ Diesel = 피스톤 하강 중 정압 가열($P=P_{\\max}$)로 면적 극대화 → **$W_{\\text{Diesel}} > W_{\\text{Dual}} > W_{\\text{Otto}}$**"
+          "shortAnswer": "- [이상 열효율 식] **$\\eta_{\\text{Otto}} = 1 - \\frac{1}{R_c^{k-1}}$**, $\\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$ (단절비 $\\beta = V_3/V_2 > 1$, 지수 $k-1$ 필수)\n- [동일 압축비($R_c$)] $\\beta > 1 \\implies$ 대괄호 $> 1 \\implies$ **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$** (예혼합↑ 시 Otto 근접 → 효율↑)\n- [최고 압력($P_{\\max}$) 제한] Otto = 정적 상승으로 즉시 $P_{\\max}$ 상한 도달 ↔ Diesel = 피스톤 하강 중 정압 가열($P=P_{\\max}$)로 면적 극대화 → **$W_{\\text{Diesel}} > W_{\\text{Dual}} > W_{\\text{Otto}}$**",
+          "primaryGraphId": "g02",
+          "graphGuide": "📍 **그림(`p.89`) 위치:** 좌측 = 동일 압축비(Otto `3A` 최고), 우측 = 동일 `Pmax` 제한(Diesel `2C-x-3-4-1` 면적 최대).",
+          "flowPoints": [
+            "**효율식:** 두 식 모두 분모 압축비 지수는 반드시 **$(k-1)$** (단, Diesel엔 단절비 $\\beta = V_3/V_2$ 항 추가)",
+            "**동일 압축비($R_c$):** $\\beta > 1$이므로 **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$** (예혼합↑ 시 효율↑)",
+            "**동일 $P_{\\max}$ 제한:** 정압 가열 면적이 더 커 **$\\text{W}_{\\text{Diesel}} > \\text{W}_{\\text{Dual}} > \\text{W}_{\\text{Otto}}$**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 이상 열효율 식 (지수 $k-1$ 엄수!)",
+              "keywords": [
+                "지수 (k-1) 필수",
+                "단절비 β=V3/V2 > 1"
+              ],
+              "answerText": "$\\eta_{\\text{Otto}} = 1 - \\frac{1}{R_c^{k-1}}$, $\\qquad \\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$ (압축비 $R_c=V_1/V_2$, 단절비 $\\beta=V_3/V_2>1$)",
+              "easyNote": "오토 식에 디젤은 [ ] 대괄호 항 하나가 더 붙고, 압축비 지수는 k가 아니라 반드시 (k-1)이라는 점이 가장 중요합니다."
+            },
+            {
+              "title": "② 좌측: 동일 압축비($R_c$) 조건 → **Otto 우세**",
+              "keywords": [
+                "β > 1 → 대괄호 > 1",
+                "η_Otto > η_Dual > η_Diesel"
+              ],
+              "answerText": "$\\beta > 1$일 때 대괄호 항이 `1`보다 크므로 **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$**. (디젤에서 예혼합 비율↑ 시 Otto에 근접해 열효율 상승).",
+              "easyNote": "압축비가 똑같다면, 피스톤이 가장 위에 모여 있을 때 한 방에 열을 다 넣는 정적(Otto) 방식이 팽창 효율이 제일 좋습니다."
+            },
+            {
+              "title": "③ 우측: 최고 압력($P_{\\max}$) 제한 조건 → **Diesel 면적(일) 우세**",
+              "keywords": [
+                "Otto 즉시 P_max 상한 도달",
+                "Diesel 정압 가열",
+                "P-V 선도 면적(순일) 우세"
+              ],
+              "answerText": "$P_{\\max}$ 고정 시 Otto는 정적 상승하다 즉시 $P_{\\max}$ 상한에 막혀 열공급 제약. Diesel은 피스톤 하강 중 **정압 가열($P=P_{\\max}$)**로 추가 열을 공급해 **$P\\text{-}V$ 선도 면적(순일)이 더 큼**($W_{\\text{Diesel}} > W_{\\text{Otto}}$).",
+              "easyNote": "최대 압력 제한선이 그어져 있을 땐, 정압으로 천장을 쭉 긁고 가는 디젤 그래프 안쪽 넓이가 오토보다 훨씬 넓습니다."
+            }
+          ]
         },
         {
           "id": "m1-3",
@@ -1023,7 +1545,36 @@
           ],
           "probTier": "A",
           "probLabel": "🟠 높음 A · 판서 4",
-          "shortAnswer": "- [시간 환산(`1500 rpm`)] $f = 1500/60 = 25\\text{ rev/s} \\implies 25 \\times 360^\\circ =$ **9000 CA/s** $\\implies \\Delta t = 10/9000 \\approx$ **1.11 ms**(~1 ms 내 분사·증발·혼합·자발화 완결 필요)\n- [스월 급상승(`p.195`)] 마찰 무시 시 각운동량 보존 **$L = I\\omega \\propto m r^2 \\omega = \\text{const}$** → TDC 직전 좁은 피스톤 보울 진입으로 반경 $r$ 절반 감소 → 각속도 $\\omega \\propto 1/r^2$ 급증"
+          "shortAnswer": "- [시간 환산(`1500 rpm`)] $f = 1500/60 = 25\\text{ rev/s} \\implies 25 \\times 360^\\circ =$ **9000 CA/s** $\\implies \\Delta t = 10/9000 \\approx$ **1.11 ms**(~1 ms 내 분사·증발·혼합·자발화 완결 필요)\n- [스월 급상승(`p.195`)] 마찰 무시 시 각운동량 보존 **$L = I\\omega \\propto m r^2 \\omega = \\text{const}$** → TDC 직전 좁은 피스톤 보울 진입으로 반경 $r$ 절반 감소 → 각속도 $\\omega \\propto 1/r^2$ 급증",
+          "primaryGraphId": "g05",
+          "graphGuide": "📍 **그림(`p.195`) 위치:** 우측 상단 `<크랭크각도 별 스월강도>`에서 `650~720°`(`Injection start` 직전) 급상승 피크 및 좌측 피스톤 보울 유동 확인.",
+          "flowPoints": [
+            "**시간 환산(`1500 rpm`):** 초당 `25 회전` × `360°` = **9000 CA/s** → 10° 회전 시간은 약 **1.11 ms**(~1 ms)",
+            "**스월 증폭 원리(`p.195`):** 마찰 무시 시 각운동량 보존(**$L = I\\omega \\propto m r^2 \\omega = \\text{const}$**) 성립",
+            "**보울 진입 효과:** TDC 직전 좁은 피스톤 보울로 공기가 몰려 반경 $r$ 절반 감소 → 각속도 $\\omega$ **급상승**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 1500 rpm 기준 10° CA 물리 시간 계산",
+              "keywords": [
+                "25 rev/s",
+                "9000 CA/s",
+                "Δt ≈ 1.11 ms (~1 ms)"
+              ],
+              "answerText": "$1500\\text{ rpm} = 1500/60 = 25\\text{ rev/s}$이고 1회전이 $360^\\circ$이므로 각속도는 $25 \\times 360 = $ **9000 CA/s**. 따라서 $\\Delta\\theta = 10^\\circ$에 걸리는 시간은 $10/9000 \\approx$ **1.11 ms**(~1 ms).",
+              "easyNote": "눈 깜짝할 시간(약 100ms)의 100분의 1인 단 1ms 안에 분사·증발·혼합·착화가 다 끝나야 하므로 강한 소용돌이가 필수입니다."
+            },
+            {
+              "title": "② `p.195` 상사점 직전(`650~720°`) 스월 강도 급상승 원인",
+              "keywords": [
+                "L = Iω ∝ mr²ω = const",
+                "보울 진입(r↓)",
+                "ω 급증(∝ 1/r²)"
+              ],
+              "answerText": "각운동량 보존 법칙($L = I\\omega \\propto m r^2 \\omega = \\text{const}$)에 의해, TDC 직전 공기가 실린더 보어에서 직경 약 절반인 **피스톤 보울(Re-entrant bowl)**로 몰리면 반경 $r$이 줄어 각속도 $\\omega \\propto 1/r^2$가 급증함.",
+              "easyNote": "피겨 스케이팅 선수가 팔을 안쪽으로 오므리면(반경 r 감소) 회전 속도가 확 빨라지는 것과 똑같은 각운동량 보존 원리입니다."
+            }
+          ]
         }
       ],
       "probTier": "S",
@@ -1076,7 +1627,35 @@
           ],
           "probTier": "A",
           "probLabel": "🟠 높음 A · 고부하 핵심",
-          "shortAnswer": "- [고부하 한계·해법(`p.293`)] 고부하(`14 bar`) Single 모드 동시다발 연소 시 **$\\text{PRR}_{\\max}$ 23.5 bar/deg** 폭압 → Split(Mode 2) 전환으로 **6.5 bar/deg** 저감\n- [Mode 2 메커니즘] 외곽 디젤 1차 연소 열·압력 상승 → 팽창 초기 **연소실 중앙(Center) 가솔린** 혼합기 벌키(Bulky) 2차 자발화\n- [운전 전략·한계] 부분부하 = Single(효율 극대화) / 고부하 = Split(최고압력·PRR 억제) / 승용차는 2탱크·소모 불균형 한계 존재"
+          "shortAnswer": "- [고부하 한계·해법(`p.293`)] 고부하(`14 bar`) Single 모드 동시다발 연소 시 **$\\text{PRR}_{\\max}$ 23.5 bar/deg** 폭압 → Split(Mode 2) 전환으로 **6.5 bar/deg** 저감\n- [Mode 2 메커니즘] 외곽 디젤 1차 연소 열·압력 상승 → 팽창 초기 **연소실 중앙(Center) 가솔린** 혼합기 벌키(Bulky) 2차 자발화\n- [운전 전략·한계] 부분부하 = Single(효율 극대화) / 고부하 = Split(최고압력·PRR 억제) / 승용차는 2탱크·소모 불균형 한계 존재",
+          "primaryGraphId": "g14",
+          "graphGuide": "📍 **그림(`p.293`) 위치:** 위 빨간 압력곡선(`PRRmax 23.5 → 6.5 bar/deg`), 아래 파랑 = `Single`, 초록+주황 이중 피크 = `Split (Mode 2)`(주황 `48%`가 연소실 중앙 가솔린 2차 자발화).",
+          "flowPoints": [
+            "**고부하(`14 bar`) Single 문제:** 연료를 한꺼번에 태우면 **PRRmax 23.5 bar/deg**까지 폭압 발생(파손 위험)",
+            "**Split(Mode 2) 해법:** 연소를 두 번으로 나누어 **6.5 bar/deg**로 완화 → 외곽 디젤 연소 후 **중앙(Center) 가솔린**이 2차 벌키 자발화",
+            "**운전 전략 & 한계:** **부분부하 = Single**(효율 극대화) / **고부하 = Split**(압력 제어) / 승용 2탱크 한계"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 고부하 14 bar Single 모드 문제점 & Split 해법 (`p.293`)",
+              "keywords": [
+                "Single: PRRmax 23.5 bar/deg",
+                "Split(Mode 2): 6.5 bar/deg"
+              ],
+              "answerText": "부분부하에선 Single이 최고 효율이지만, 고부하(`14 bar`) 동시다발 연소 시 최대 압력상승률($\\text{PRR}_{\\max}$)이 **23.5 bar/deg**까지 치솟아 폭압·파손 위험. 분사 시기를 나눠 **Split(Mode 2)** 적용 시 **6.5 bar/deg**로 저감.",
+              "easyNote": "큰 부하에서 연료를 한꺼번에 터뜨리면 망치로 치듯 압력이 급등하므로, 두 번에 나눠 태워 충격을 4분의 1로 줄입니다."
+            },
+            {
+              "title": "② Mode 2 2차 자발화 위치(연소실 중앙) & 종합 전략",
+              "keywords": [
+                "외곽 디젤 1차 연소",
+                "중앙(Center) 가솔린 벌키 2차 자발화",
+                "부분부하=Single / 고부하=Split"
+              ],
+              "answerText": "외곽 디젤이 먼저 1차 연소하면, 그 열·압력으로 팽창 초기에 **연소실 중앙(Center) 가솔린 혼합기**가 벌키(Bulky)하게 2차 자발화함. 따라서 **부분부하=Single**, **고부하=Split**으로 운용(단 승용차는 2탱크·소모 불균형 한계).",
+              "easyNote": "일반 노킹은 실린더 끝 벽면에서 나지만, Split 모드는 바깥 디젤이 먼저 탄 뒤 가운데 가솔린이 덩어리째 부드럽게 점화됩니다."
+            }
+          ]
         },
         {
           "id": "m4-2",
@@ -1107,7 +1686,36 @@
           ],
           "probTier": "A",
           "probLabel": "🟠 높음 A · 조기분사",
-          "shortAnswer": "- [디젤 100% 결함(`p.285`)] 대폭 조기 분사 시 고반응성으로 압축 행정 중 조기 연소 완료(`7.5 deg`) → **피스톤 상승 저항(음의 일)** 및 벽면 **열손실 급증**\n- [Dual-fuel 원리] 저반응성 가솔린 혼입 → **EGR 없이도 자발화 지연** → 팽창 초기 단일 샤프 피크로 Ideal Otto 근접(열·연소손실 감소, 효율 `42%→47%` 상승)"
+          "shortAnswer": "- [디젤 100% 결함(`p.285`)] 대폭 조기 분사 시 고반응성으로 압축 행정 중 조기 연소 완료(`7.5 deg`) → **피스톤 상승 저항(음의 일)** 및 벽면 **열손실 급증**\n- [Dual-fuel 원리] 저반응성 가솔린 혼입 → **EGR 없이도 자발화 지연** → 팽창 초기 단일 샤프 피크로 Ideal Otto 근접(열·연소손실 감소, 효율 `42%→47%` 상승)",
+          "primaryGraphId": "g13",
+          "graphGuide": "📍 **그림(`p.285`) 위치:** 좌측 파란 피크(`345~350°`, `Θ10-90: 7.5 deg`) = 디젤 100% 압축 중 조기연소, 우측 주황 피크(`360~380°`, `23.1 deg`) = Dual-fuel 팽창초 단일 피크.",
+          "flowPoints": [
+            "**디젤 100% 조기분사 결함(`p.285`):** 반응성이 너무 커 피스톤이 올라오는 **압축 행정 중** 타버림(`7.5 deg`) → 음의 일 & 열손실",
+            "**Dual-fuel(RCCI Mode 3) 해법:** 저반응성 가솔린 덕분에 **EGR 없이도** 착화가 늦춰져 **팽창 초기에 단일 샤프 피크** 형성",
+            "**효율 극대화:** 연소기간 단축으로 이상 오토 사이클에 근접 → 열·연소손실 감소(**42% → 47%**)"
+          ],
+          "answerSteps": [
+            {
+              "title": "① 대폭 조기분사 시 디젤 100% 연소의 치명적 결함 (`p.285`)",
+              "keywords": [
+                "압축 행정 중 조기 연소",
+                "7.5 deg",
+                "피스톤 저항·벽면 열손실"
+              ],
+              "answerText": "디젤 100%를 `46° BTDC`에 조기 분사하면 자발화가 너무 빨라 피스톤이 상승 중인 **압축 행정 중에 연소가 완료**(`7.5 deg`)됨 → 피스톤 상승을 방해(음의 일)하고 벽면 열손실 급증.",
+              "easyNote": "피스톤이 아직 꼭대기까지 올라오기도 전에 폭발해 버리니, 올라오는 힘을 거꾸로 막고 열만 벽으로 다 빼앗깁니다."
+            },
+            {
+              "title": "② Dual-fuel의 EGR 없는 지연 & 이상 오토 사이클 근접",
+              "keywords": [
+                "가솔린 저반응성",
+                "EGR 없이 팽창초 단일 피크",
+                "열효율 42%→47%"
+              ],
+              "answerText": "가솔린의 낮은 반응성 덕분에 **EGR 없이도 자발화가 지연**돼 최적 시점인 **팽창 초기(360~380°)에 단일 샤프 피크**로 연소. 이상 오토 사이클(정적)에 가까워져 열효율이 `42%→47%`로 상승.",
+              "easyNote": "잘 안 타는 가솔린을 섞어 놓은 덕분에, 굳이 EGR로 김을 빼지 않아도 피스톤 꼭대기 지난 직후에 깔끔하게 한 번에 터집니다."
+            }
+          ]
         },
         {
           "id": "m4-1",
@@ -1137,7 +1745,36 @@
           ],
           "probTier": "A",
           "probLabel": "🟠 높음 A · 기본 비교",
-          "shortAnswer": "- [SOC 지연] 저반응성 **가솔린 70% 혼입** → 전체 혼합기 반응성 저하 → 점화지연(ID) 연장 및 착화 지연\n- [1차 피크 감소(`-45 J`)] 선행 예혼합 착화를 주도하는 **디젤 비율 100%→30% 감소** 기인\n- [후연소 증가(`+40 J`)] 초반 미연소 잔존 가솔린이 **팽창 행정 후반까지 지속 연소** → 후연소 열방출 증가"
+          "shortAnswer": "- [SOC 지연] 저반응성 **가솔린 70% 혼입** → 전체 혼합기 반응성 저하 → 점화지연(ID) 연장 및 착화 지연\n- [1차 피크 감소(`-45 J`)] 선행 예혼합 착화를 주도하는 **디젤 비율 100%→30% 감소** 기인\n- [후연소 증가(`+40 J`)] 초반 미연소 잔존 가솔린이 **팽창 행정 후반까지 지속 연소** → 후연소 열방출 증가",
+          "primaryGraphId": "g12",
+          "graphGuide": "📍 **그림(`p.283`) 위치:** 파란 실선 = `Neat Diesel`, 주황 실선 = `Dual-fuel (D30:G70)`. 파란 음영 `-45 J`(1차 피크 감소) → 주황 음영 `+40 J`(후연소 증가).",
+          "flowPoints": [
+            "**① SOC 지연(착화 늦어짐):** 저반응성 **가솔린 70%** 혼입으로 혼합기 전체 반응성이 떨어져 점화지연↑",
+            "**② 1차 피크 감소(`-45 J`):** 선두 착화를 주도하는 고반응성 **디젤 비율이 30%**로 줄어 초반 피크 하락",
+            "**③ 후연소 증가(`+40 J`):** 초반에 덜 탄 잔존 가솔린이 **팽창 행정 후반까지 길게 연소**"
+          ],
+          "answerSteps": [
+            {
+              "title": "① SOC 지연 & 1차 피크 감소(`-45 J`) 원인 (`p.283`)",
+              "keywords": [
+                "저반응성 가솔린 70%",
+                "화학 반응성↓ → ID↑",
+                "디젤 비율 30% 감소"
+              ],
+              "answerText": "같은 시기에 분사해도 자발화가 잘 안 되는 **저반응성 가솔린 70% 혼입**으로 반응성이 낮아져 착화(SOC)가 지연됨. 선두 연소를 이끄는 **디젤량이 100%→30%로 줄어 1차 피크가 감소(`-45 J`)**.",
+              "easyNote": "불이 잘 붙는 디젤을 30%만 넣고 불이 잘 안 붙는 가솔린을 70% 넣었으니, 불이 늦게 붙고 첫 폭발 크기도 작아집니다."
+            },
+            {
+              "title": "② 후연소 증가(`+40 J`) 원인",
+              "keywords": [
+                "잔존 가솔린",
+                "팽창 후반 지속 연소",
+                "연소기간 연장"
+              ],
+              "answerText": "초반 예혼합 구간에서 적게 탄 대신 남은 잔존 가솔린이 연소실에 많이 남아 **팽창 행정 후반까지 길게 연소**하므로, 뒤쪽 후연소 열방출(`+40 J`)이 증가함.",
+              "easyNote": "앞에서 덜 탄 나머지 가솔린 연료가 피스톤 내려가는 뒤쪽까지 계속 타면서 꼬리 부분이 두툼하게 올라옵니다."
+            }
+          ]
         }
       ],
       "probTier": "A",

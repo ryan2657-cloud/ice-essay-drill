@@ -1,0 +1,1155 @@
+{
+  "schemaVersion": 2,
+  "title": "내연기관 기말 S+~S 핵심 AI 인강",
+  "voice": "ko-KR-SunHiNeural",
+  "voiceLabel": "SunHi AI 강사 (Neural)",
+  "edgeRate": "+0%",
+  "lectures": [
+    {
+      "id": "lec-m2-2",
+      "subQuestionId": "m2-2",
+      "majorId": "m2",
+      "majorTitle": "대문항 1. 디젤 연소 종합",
+      "label": "1-1",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 판서1·기출",
+      "title": "John Dec 정상 제트(p.198) ↔ HRR(p.200) 종합",
+      "graphIds": ["g06", "g07"],
+      "flowPoints": [
+        "노즐 앞 빈 공간 = **Lift-off length** → 너무 진해서 불이 안 붙고, 공기를 섞어주며 인젝터 보호",
+        "제트 안쪽 하늘·회색(`no O2`) → 열분해 **PAH** 생성 후 산소 고갈로 **Soot 성장**",
+        "뒤따르는 연료($\\phi = 2\\text{–}4$) → 가연범위 위반 **확산 화염** 연소 → 바깥 초록 **Thermal NO**, 주황 **Soot 산화**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 노즐 앞 빈 공간 — Lift-off length (`0~25`)",
+          "keywords": ["Lift-off length", "과농(φ > 4~8)", "공기 혼합", "인젝터 열손상 방지"],
+          "answerText": "노즐 직후는 연료 농도가 너무 진해($\\phi > 4\\text{–}8$) 불이 붙지 않고, 공기를 빨아들여 초기 혼합을 하며 화염이 노즐에 닿지 않게 보호함.",
+          "easyNote": "가스 토치 불꽃이 노즐 끝에서 살짝 떨어져 타는 것처럼, 인젝터가 녹지 않게 지켜주는 안전 거리입니다."
+        },
+        {
+          "title": "② 농후 예혼합 & 내부 Soot 성장 (`25~75` · `p.200` 1차 피크)",
+          "keywords": ["증발 잠열(HRR<0)", "예혼합연소 1차 피크", "PAH", "no O2 inside the plume"],
+          "answerText": "`p.200` 초기 음(-)의 HRR(증발 잠열) 이후 선단 혼합기가 급격히 타 **1차 예혼합 피크** 형성. 제트 내부($\\phi \\approx 4$)는 열분해로 **PAH** 생성 후 산소 고갈(`no O2`)로 **Soot**가 자람.",
+          "easyNote": "초기 HRR이 마이너스인 건 불이 꺼진 게 아니라 액체 디젤이 기화하며 열을 뺏기 때문이고, 제트 속은 산소가 없어 매연이 커집니다."
+        },
+        {
+          "title": "③ 가연범위 위반 확산 화염 & 외곽 NOx·Soot 산화 (`75~100`)",
+          "keywords": ["가연범위 위반(φ=2~4)", "diffusion flame", "Thermal NO Zone", "Soot Oxidation Zone"],
+          "answerText": "후속 연료는 정상 가연범위를 넘은 농후 상태인데도 공기와 만나 **확산 화염**으로 연소. 외곽 초록 경계($\\phi \\approx 1$, 고온)에서 **Thermal NO**, 주황 경계·후연소에서 **Soot 산화** 진행.",
+          "easyNote": "안쪽엔 그을음이 자라고, 공기와 딱 1대1로 만나는 맨 겉 초록 테두리가 제일 뜨거워서 질소산화물 NOx가 집중적으로 생깁니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m2-2-b1",
+          "focus": "prompt",
+          "graphId": "g06",
+          "boardNote": "John Dec(p.198) 도식 ↔ HRR(p.200) 연결",
+          "marks": [],
+          "speech": "자, 기말고사 출제 1순위. 존 덱 디젤 화염 그림과 열방출률 그래프를 연결하는 문제입니다. 그림을 보면 왼쪽에 불꽃 제트 그림이 있고, 오른쪽에 0부터 100까지 시간 흐름 그래프가 있죠. 시험에서는 노즐 앞에서부터 꼬리 끝까지 순서대로 무슨 일이 일어나는지 묻습니다.",
+          "audio": "./audio/lecture/lec-m2-2-b1.mp3"
+        },
+        {
+          "id": "lec-m2-2-b2",
+          "focus": "flow",
+          "graphId": "g06",
+          "boardNote": "큰 흐름: 빈 공간(혼합) → 안쪽(매연) → 겉(NOx) → 꼬리(산화)",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "공기를 섞어주며 인젝터 보호" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "산소 고갈로" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "확산 화염" }
+          ],
+          "speech": "전체 그림을 딱 한 번에 잡읍시다. 노즐 바로 앞 빈 공간에서 공기를 먼저 섞습니다. 그다음 불이 붙으면, 화염 속은 산소가 없어서 그을음인 수트가 자랍니다. 반대로 화염 맨 겉면은 공기와 만나 엄청 뜨거워서 녹스가 생기고, 마지막 꼬리에서 그을음이 타서 없어집니다.",
+          "audio": "./audio/lecture/lec-m2-2-b2.mp3"
+        },
+        {
+          "id": "lec-m2-2-b3",
+          "focus": "step-0",
+          "graphId": "g06",
+          "boardNote": "① Lift-off length: 너무 진해서 미착화 · 인젝터 보호",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "불이 붙지 않고" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "화염이 노즐에 닿지 않게 보호함" }
+          ],
+          "speech": "만점 답안 첫 번째 포인트, 리프트 오프 길이입니다. 노즐 바로 앞은 연료가 너무 진해서 불이 안 붙습니다. 대신 그 빈 공간으로 공기가 빨려 들어가 연료와 섞이고, 불꽃이 노즐에서 떨어져 있어서 인젝터가 열에 손상되는 걸 막아줍니다.",
+          "audio": "./audio/lecture/lec-m2-2-b3.mp3"
+        },
+        {
+          "id": "lec-m2-2-b4",
+          "focus": "step-1",
+          "graphId": "g07",
+          "boardNote": "② HRR<0(증발 잠열) → 1차 피크 & no O2 내부 Soot",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "초기 음(-)의 HRR(증발 잠열)" },
+            { "scope": "step", "index": 1, "type": "check", "target": "산소 고갈(" }
+          ],
+          "speech": "두 번째 포인트는 p.200 열방출률 그래프와 연결됩니다. 그래프 시작할 때 선이 0 아래로 잠깐 내려가죠? 이건 불이 꺼진 게 아니라, 디젤이 기화하면서 열을 뺏어가는 증발 잠열 구간입니다. 이어서 1차 예혼합 피크가 터질 때, 하늘색과 회색 제트 안쪽에서는 열분해로 피에이치가 생기고, 플룸 안에 산소가 없어서 그을음 수트로 자랍니다.",
+          "audio": "./audio/lecture/lec-m2-2-b4.mp3"
+        },
+        {
+          "id": "lec-m2-2-b5",
+          "focus": "step-2",
+          "graphId": "g06",
+          "boardNote": "③ 가연범위 위반 확산 화염 · 초록 Thermal NO · 주황 Soot 산화",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "underline", "target": "정상 가연범위를 넘은 농후 상태인데도" },
+            { "scope": "step", "index": 2, "type": "highlight", "target": "외곽 초록 경계" }
+          ],
+          "speech": "세 번째 포인트, 확산 화염과 외곽 영역입니다. 뒤따라 뿜어지는 연료는 원래 불이 붙을 수 없는 가연범위 밖의 진한 상태입니다. 그런데도 주변 공기와 계속 만나면서 확산 화염으로 타 들어갑니다. 이때 가장 뜨거운 초록 테두리에서 써멀 녹스가 생기고, 주황 테두리와 후연소 구간에서 남은 수트가 산화된다고 적으면 만점입니다.",
+          "audio": "./audio/lecture/lec-m2-2-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m2-3",
+      "subQuestionId": "m2-3",
+      "majorId": "m2",
+      "majorTitle": "대문항 1. 디젤 연소 종합",
+      "label": "1-2",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 판서2·3·4",
+      "title": "Dual Cycle(p.88) · 고압분사(판서 2) · SI vs CI",
+      "graphIds": ["g01"],
+      "flowPoints": [
+        "Dual Cycle(`p.88`): **2-3 정적**(수직 상승) = 예혼합 1차 피크 / **3-4 정압**(수평 유지) = 확산 화염 2차 구간",
+        "판서 2 고압 분사: $P_{\\text{inj}} > 500\\text{ bar}$ → 유량↑ & **미립화 → 표면적 → 열전달 → 증발** 촉진",
+        "SI vs CI: 가솔린(SI)은 스로틀로 공기를 막아 손실이 크고, 디젤(CI)은 **Unthrottled**로 공기 제한 없이 연료량만 조절"
+      ],
+      "answerSteps": [
+        {
+          "title": "① Dual Cycle ↔ HRR 매핑 (`p.88`, 판서 3)",
+          "keywords": ["2-3 정적 = 예혼합(1차 피크)", "3-4 정압 = 확산 화염(2차 구간)"],
+          "answerText": "`SOC` 기점 **2-3 정적 가열**(압력 수직 상승)은 점화지연 중 섞인 연료가 한꺼번에 타는 **예혼합 연소**, **3-4 정압 가열**은 분사되면서 타는 **확산 화염**에 대응함.",
+          "easyNote": "피스톤이 멈춰 있을 때 '펑' 터지는 게 2-3 정적 예혼합이고, 내려가면서 계속 쏴서 태우는 게 3-4 정압 확산 화염입니다."
+        },
+        {
+          "title": "② 고압 분사 연쇄(판서 2) & 피스톤 보울 보정",
+          "keywords": ["P_inj > 500~3000 bar", "Atomization→Area→Q̇→Evap↑", "Re-entrant bowl 안쪽 농후"],
+          "answerText": "디젤은 휘발성이 낮아 $P_{\\text{inj}} > 500\\text{ bar}$(최대 $3,000\\text{ bar}$)로 분사 → 질량유량($\\dot{m}_f$) 증가 및 **미립화↑ → 표면적↑ → 열전달↑ → 증발↑** 촉진. **Re-entrant bowl**에선 관성으로 액적이 보울 안쪽에 몰림.",
+          "easyNote": "분무기 압력을 세게 줘야 물방울이 아주 잘게 쪼개져 공기 닿는 면적이 넓어지고, 열을 빨리 받아 금방 기체가 됩니다."
+        },
+        {
+          "title": "③ SI vs CI 부하 제어 · 글로우 플러그 · 블록 재질",
+          "keywords": ["SI: λ=1·스로틀", "CI: Unthrottled·분사 자유도", "글로우 플러그 = 전기 히터", "강철·주철 블록"],
+          "answerText": "SI는 $\\lambda=1$·스로틀 밸브로 공기량을 줄여 펌핑 손실 발생. CI는 **Unthrottled**(펌핑 손실 X)로 연료량($m_f$)·분사 자유도 제어. **글로우 플러그**는 점화원이 아닌 증발용 **전기 히터**(자발화)이며, 고압 내구 위해 **강철·주철 블록** 사용.",
+          "easyNote": "글로우 플러그는 불꽃을 튀기는 스파크가 아니라, 겨울철에 경유가 잘 기화되게 데워주는 핫팩 같은 전기 히터일 뿐입니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m2-3-b1",
+          "focus": "prompt",
+          "graphId": "g01",
+          "boardNote": "Dual Cycle(p.88) + 판서 2 고압분사 + SI vs CI 차이",
+          "marks": [],
+          "speech": "1-2번은 칠판 판서 2번, 3번, 4번이 모인 문제입니다. 왼쪽 듀얼 사이클의 파란 원 2-3 구간과 빨간 원 3-4 구간을 오른쪽 열방출률 그래프와 연결하고, 디젤 분사 압력과 가솔린과의 차이를 정리하는 문제입니다.",
+          "audio": "./audio/lecture/lec-m2-3-b1.mp3"
+        },
+        {
+          "id": "lec-m2-3-b2",
+          "focus": "flow",
+          "graphId": "g01",
+          "boardNote": "정적=예혼합 / 정압=확산 · 500bar 미립화 연쇄 · Unthrottled",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "예혼합 1차 피크" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "미립화 → 표면적 → 열전달 → 증발" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "공기 제한 없이 연료량만 조절" }
+          ],
+          "speech": "전체 뼈대 세 가지만 먼저 보세요. 첫째, 2-3 수직선은 예혼합, 3-4 수평선은 확산 화염입니다. 둘째, 디젤은 잘 안 날아가니 500바 이상 초고압으로 쏴서 입자를 잘게 부숴야 증발합니다. 셋째, 디젤은 스로틀 밸브로 숨구멍을 막지 않고 연료량만으로 출력을 조절합니다.",
+          "audio": "./audio/lecture/lec-m2-3-b2.mp3"
+        },
+        {
+          "id": "lec-m2-3-b3",
+          "focus": "step-0",
+          "graphId": "g01",
+          "boardNote": "① 2-3 정적(한 번에 펑!) vs 3-4 정압(쏘면서 연소)",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "압력 수직 상승" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "분사되면서 타는" }
+          ],
+          "speech": "만점 답안 첫 번째, 듀얼 사이클 매핑입니다. 왼쪽 그래프에서 2에서 3으로 압력이 수직으로 확 치솟는 건, 점화지연 동안 미리 섞여 있던 연료가 한 번에 펑 하고 타는 예혼합 연소 1차 피크입니다. 반대로 3에서 4로 압력이 평평하게 유지되는 건, 연료가 분사되면서 천천히 타는 확산 화염 2차 구간에 해당합니다.",
+          "audio": "./audio/lecture/lec-m2-3-b3.mp3"
+        },
+        {
+          "id": "lec-m2-3-b4",
+          "focus": "step-1",
+          "graphId": "g01",
+          "boardNote": "② 판서 2: 500~3000 bar → 미립화 → 표면적 → 열전달 → 증발",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "미립화↑ → 표면적↑ → 열전달↑ → 증발↑" },
+            { "scope": "step", "index": 1, "type": "underline", "target": "관성으로 액적이 보울 안쪽에 몰림" }
+          ],
+          "speech": "두 번째, 판서 2번 고압 분사 원리입니다. 디젤은 휘발성이 낮아 500바 이상, 최대 3000바의 초고압으로 쏩니다. 압력이 높아지면 연료 유량도 늘고, 입자가 잘게 쪼개져 미립화가 되니 표면적이 커지고, 열을 빨리 받아 증발이 확 빨라집니다. 참고로 실제 오목한 피스톤 보울에서는 관성 때문에 액적이 보울 안쪽에 몰린다는 점도 짚어 주세요.",
+          "audio": "./audio/lecture/lec-m2-3-b4.mp3"
+        },
+        {
+          "id": "lec-m2-3-b5",
+          "focus": "step-2",
+          "graphId": "g01",
+          "boardNote": "③ SI(스로틀) vs CI(Unthrottled) · 글로우플러그 = 전기히터",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "check", "target": "펌핑 손실 X" },
+            { "scope": "step", "index": 2, "type": "highlight", "target": "점화원이 아닌 증발용" }
+          ],
+          "speech": "세 번째, 가솔린과 디젤의 구조 차이입니다. 가솔린 엔진은 이론공연비를 맞추려 스로틀 밸브로 공기를 막아 펌핑 손실이 큽니다. 반면 디젤은 스로틀이 없는 언스로틀드 방식이라 공기를 마음껏 들이마시고 연료량과 분사 횟수, 시기, 압력으로 출력을 조절합니다. 마지막으로 글로우 플러그는 불을 붙이는 점화원이 아니라 겨울철 증발을 돕는 전기 히터이고, 높은 압력을 버티기 위해 알루미늄 대신 강철이나 주철 블록을 씁니다.",
+          "audio": "./audio/lecture/lec-m2-3-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m5-1",
+      "subQuestionId": "m5-1",
+      "majorId": "m5",
+      "majorTitle": "대문항 2. 선박 DF 논문(ATE 2026)",
+      "label": "2-1",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 24 기출",
+      "title": "대형 선박 DF가 RCCI 대신 MP + HPI를 쓰는 이유",
+      "graphIds": ["g02"],
+      "flowPoints": [
+        "LPDF/RCCI 한계: 대형 선박 대량 연료를 미리 섞어 한 번에 태우면 $P_{\\max}$ 급등 → **엔진 파손**",
+        "사이클 역학(`p.89` 우측): $P_{\\max}$를 제한하면 정압(Diesel) 가열의 $P\\text{-}V$ 면적(일)이 정적(Otto)보다 큼(**$W_{\\text{Diesel}} > W_{\\text{Otto}}$**)",
+        "선박 해법: 값싼 중유 **MP(1~5%)**로 불씨를 만든 뒤, 메인가스(`BOG`·$\\text{NH}_3$)를 고압 직분(**HPI**)해 정압 연소"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 기계적 내구성 한계 — RCCI 동시다발 연소 시 엔진 파손",
+          "keywords": ["예혼합 정적연소", "P_max 53.85%↑", "엔진 파손 위험"],
+          "answerText": "LPDF/RCCI는 연료를 미리 예혼합해 동시다발(정적형)로 태우므로 피크 압력($P_{\\max}$)이 급상승(논문 기준 53.85%↑). MW급 대형 선박에서는 허용 압력을 초과해 **엔진이 파손**됨.",
+          "easyNote": "승용차보다 연료를 수백 배 많이 쓰는 배에서 한 번에 '쾅' 터뜨리면 압력을 못 견뎌 실린더가 깨집니다."
+        },
+        {
+          "title": "② 사이클 역학적 근거 — $P_{\\max}$ 제한 시 $W_{\\text{Diesel}} > W_{\\text{Otto}}$ (`p.89`)",
+          "keywords": ["최고 압력(P_max) 제한", "정압 가열(Diesel)", "P-V 선도 면적(일) 우세"],
+          "answerText": "내구성 위해 $P_{\\max}$를 고정 제한하면, 수직 상승(Otto)보다 피스톤 하강 중 압력을 유지하며 열을 넣는 **정압 가열(Diesel)**의 $P\\text{-}V$ 선도 면적(순일 $W$)이 더 큼.",
+          "easyNote": "압력 천장(P_max)이 정해져 있을 땐, 뾰족하게 한 번 치고 끝나는 것보다 천장을 타고 옆으로 길게 미는 쪽이 일을 훨씬 많이 합니다."
+        },
+        {
+          "title": "③ 선박 DF(HPDF) 구현 — MP(1~5% HFO) + HPI 정압 연소",
+          "keywords": ["MP(1~5% HFO)", "LNG BOG·NH3", "HPI(~1000 bar)", "Mixing-controlled 정압 연소"],
+          "answerText": "착화용 **마이크로 파일럿(MP, 실선박 1~5% HFO)**을 먼저 태워 고온 열원(수천 K)을 만든 뒤, 저반응성 연료(`BOG`·$\\text{NH}_3$)를 고압 직분(**HPI**)해 **열 자발화·Mixing-controlled 정압 연소** 수행.",
+          "easyNote": "먼저 작은 중유 불씨(MP)를 켜 둔 다음, 주연료를 고압으로 서서히 쏴서 불씨 열로 천천히 정압 연소시키는 전략입니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m5-1-b1",
+          "focus": "prompt",
+          "graphId": "g02",
+          "boardNote": "24 기말 기출 · 왜 대형 선박은 RCCI 대신 HPI를 쓰나?",
+          "marks": [],
+          "speech": "2-1번은 2024년 기말 기출이자 선박 논문 강의의 핵심입니다. 왜 자동차에서 좋다는 예혼합 RCCI 방식을 큰 선박에는 쓰지 못하고, 파일럿 연료 뒤에 고압으로 쏘는 HPI 방식을 쓰는지 묻는 문제입니다. 위쪽 p.89 오른쪽 그래프의 가로 점선, 피맥스 제한이 핵심입니다.",
+          "audio": "./audio/lecture/lec-m5-1-b1.mp3"
+        },
+        {
+          "id": "lec-m5-1-b2",
+          "focus": "flow",
+          "graphId": "g02",
+          "boardNote": "핵심 논리: 동시폭발(파손) → P_max 제한 → 정압 연소가 유리",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "highlight", "target": "엔진 파손" },
+            { "scope": "flow", "index": 1, "type": "check", "target": "면적(일)이 정적(Otto)보다 큼" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "불씨를 만든 뒤" }
+          ],
+          "speech": "논리는 딱 세 줄로 이어집니다. 배에서는 연료를 한꺼번에 섞어 터뜨리면 엔진이 깨집니다. 그래서 최대 압력 피맥스에 상한선을 딱 걸어놓습니다. 천장이 막힌 상태에서는 한 방에 터지는 정적 연소보다, 밀면서 태우는 정압 연소가 일을 훨씬 많이 하기 때문에 선박은 HPI 정압 연소를 씁니다.",
+          "audio": "./audio/lecture/lec-m5-1-b2.mp3"
+        },
+        {
+          "id": "lec-m5-1-b3",
+          "focus": "step-0",
+          "graphId": "g02",
+          "boardNote": "① RCCI 한계: P_max 53.85% 급등 → 대형 엔진 파손",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "피크 압력(" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "허용 압력을 초과해" }
+          ],
+          "speech": "만점 답안 첫째는 기계적 한계입니다. RCCI 같은 저압 예혼합 방식은 실린더에 연료를 다 퍼뜨려 놓고 한꺼번에 착화시키므로 피크 압력이 치솟습니다. 실제로 논문에서도 LPDF가 HPDF보다 피맥스가 53.85퍼센트나 높게 나왔습니다. 메가와트급 대형 선박에서 이 방식을 쓰면 허용 압력을 넘어 엔진이 파손됩니다.",
+          "audio": "./audio/lecture/lec-m5-1-b3.mp3"
+        },
+        {
+          "id": "lec-m5-1-b4",
+          "focus": "step-1",
+          "graphId": "g02",
+          "boardNote": "② p.89 우측: P_max 제한 시 정압(Diesel) 면적 > 정적(Otto)",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "고정 제한하면" },
+            { "scope": "step", "index": 1, "type": "check", "target": "선도 면적(순일" }
+          ],
+          "speech": "둘째는 사이클 역학 근거입니다. 반드시 최고 압력 피맥스 제한 조건에서 라는 말을 써야 합니다. 오른쪽 p.89 그래프를 보세요. 천장이 막혀 있을 때, 오토 사이클은 압력이 수직으로 올라가다 금방 천장에 막힙니다. 반면 디젤 사이클은 피스톤이 내려가는 동안 정압으로 열을 계속 넣으니까 피브이 선도 면적, 즉 출력과 부하 확장성이 훨씬 큽니다.",
+          "audio": "./audio/lecture/lec-m5-1-b4.mp3"
+        },
+        {
+          "id": "lec-m5-1-b5",
+          "focus": "step-2",
+          "graphId": "g02",
+          "boardNote": "③ 구현: MP(1~5% HFO) 선분사 → HPI 열 자발화 정압 연소",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "실선박 1~5% HFO" },
+            { "scope": "step", "index": 2, "type": "underline", "target": "고온 열원(수천 K)을 만든 뒤" }
+          ],
+          "speech": "셋째는 실제 선박에서의 구현 방법입니다. 실선박에서는 단가가 싼 중유를 전체 에너지의 1에서 5퍼센트만 마이크로 파일럿으로 먼저 분사해 수천 켈빈의 뜨거운 불씨를 만듭니다. 그다음 엘엔지 보일오프 가스나 암모니아를 약 1000바 고압으로 직분사해, 불씨의 열로 자발화시키며 믹싱 컨트롤드 정압 연소로 안전하게 출력을 뽑아냅니다.",
+          "audio": "./audio/lecture/lec-m5-1-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m5-2",
+      "subQuestionId": "m5-2",
+      "majorId": "m5",
+      "majorTitle": "대문항 2. 선박 DF 논문(ATE 2026)",
+      "label": "2-2",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 논문 Fig.3",
+      "title": "논문 Fig. 3: HPDF(이중피크) vs LPDF(단일피크) HRR",
+      "graphIds": ["g15"],
+      "flowPoints": [
+        "**LPDF(주황, 단일 피크):** 포트에 $\\text{NH}_3$ 미리 혼합 + 파일럿 착화 → 한 번에 타는 **Single-peak**",
+        "**HPDF(파랑, 이중 피크):** 파일럿 1차 피크 → 액상 $\\text{NH}_3$ 직분(잠열 냉각 하강) → 열 자발화 주연소 **2차 피크**",
+        "**민감도 차이:** 논문 조건(디젤 `15.6~19.6%`)에서 LPDF는 안정(`COV ~2%`), HPDF는 중첩도 때문에 **ID 변화에 매우 민감**(`COV` 최대 7.7%)"
+      ],
+      "answerSteps": [
+        {
+          "title": "① LPDF(주황, 단일 피크) vs HPDF(파랑, 이중 피크) 원리",
+          "keywords": ["LPDF: 단일 피크", "HPDF: 이중 피크", "액상 NH3 증발 잠열 흡수", "열 자발화 확산 2차 피크"],
+          "answerText": "LPDF는 흡기 포트에 기체 $\\text{NH}_3$를 미리 섞어 MP 착화 시 한꺼번에 타 **단일 피크** 형성. HPDF는 MP 예혼합(**1차**) 후 액상 $\\text{NH}_3$ 직분(증발 잠열로 HRR 일시 하강)을 거쳐 디젤 열로 자발화하는 주연소(**2차**)로 **이중 피크** 형성.",
+          "easyNote": "HPDF 그래프에서 두 봉우리 사이가 푹 꺼지는 건 불이 꺼진 게 아니라, 차가운 액체 암모니아가 기화하며 열을 뺏기 때문입니다."
+        },
+        {
+          "title": "② 논문 단기통 실험 조건 (`Fig. 3` · 실선박과 비율 구분)",
+          "keywords": ["KIMM 900 rpm · 50% load", "AER 80.4~84.4%", "디젤 비율 15.6~19.6%"],
+          "answerText": "KIMM 단기통 마린 발전 엔진(`900 rpm, 50% load`, MP `100 MPa`)에서 `AER 80.40~84.43%`, 즉 **디젤 에너지 비율 15.6~19.6%** 조건으로 실험(실선박 MP `1~5%`와 구분 필요).",
+          "easyNote": "2-1번 실제 배는 파일럿 디젤을 1~5%만 쓰지만, 이 논문 단기통 실험에선 약 16~20% 비율로 실험했다는 숫자를 꼭 구분해야 합니다."
+        },
+        {
+          "title": "③ 점화지연(ID) 변화에 따른 연소 안정성(COV) 차이",
+          "keywords": ["LPDF 안정(COV ~2%)", "HPDF ID 민감(COV 7.7%)", "MP-NH3 시공간 중첩도"],
+          "answerText": "MP 분사시기로 ID를 바꿀 때 LPDF는 전역 `COV ~2%`로 안정적이나, **HPDF는 MP 연소와 $\\text{NH}_3$ 분사의 시공간적 중첩도에 크게 의존해 ID 변화에 매우 민감**(`COV` 최대 7.7%까지 불안정).",
+          "easyNote": "LPDF는 방 안에 가스를 미리 채워 라이터만 켜면 되니 안정적이지만, HPDF는 파일럿 불꽃과 암모니아 분사 타이밍이 딱 겹쳐야 해서 예민합니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m5-2-b1",
+          "focus": "prompt",
+          "graphId": "g15",
+          "boardNote": "논문 Fig. 3 · 주황 단일피크 vs 파랑 이중피크",
+          "marks": [],
+          "speech": "2-2번은 논문 피규어 3번 그래프 해석입니다. 주황색 선은 봉우리가 한 개, 파란색 선은 봉우리가 두 개입니다. 왜 파란색만 두 번 솟구치는지, 그리고 분사 타이밍이 바뀔 때 누가 더 흔들리는지 물어봅니다.",
+          "audio": "./audio/lecture/lec-m5-2-b1.mp3"
+        },
+        {
+          "id": "lec-m5-2-b2",
+          "focus": "flow",
+          "graphId": "g15",
+          "boardNote": "큰 틀: 예혼합 1봉우리 vs 후분사(잠열 골짜기) 2봉우리",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "한 번에 타는" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "잠열 냉각 하강" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "ID 변화에 매우 민감" }
+          ],
+          "speech": "원리는 아주 직관적입니다. 주황색은 미리 섞어놓고 불만 붙이니 한 번에 다 타서 봉우리가 하나입니다. 파란색은 디젤이 먼저 타고, 그다음 찬 액체 암모니아를 쏴서 온도가 잠깐 내려갔다가 다시 타니까 봉우리가 두 개로 갈라집니다.",
+          "audio": "./audio/lecture/lec-m5-2-b2.mp3"
+        },
+        {
+          "id": "lec-m5-2-b3",
+          "focus": "step-0",
+          "graphId": "g15",
+          "boardNote": "① HPDF 이중 피크 사이 골짜기 = 액상 NH3 증발 잠열 흡수",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "단일 피크" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "증발 잠열로 HRR 일시 하강" }
+          ],
+          "speech": "만점 답안 첫 번째, 파형 차이입니다. 주황색 LPDF는 흡기 포트에 기체 암모니아를 미리 섞어두고 파일럿으로 착화하니 단일 피크가 나옵니다. 반면 파란색 HPDF는 파일럿 디젤이 먼저 타며 1차 피크를 만든 뒤, 액상 암모니아를 실린더 안에 직접 분사합니다. 이때 액체가 증발하면서 주변 열을 빼앗아 열방출률이 0이나 마이너스로 잠깐 내려갔다가, 디젤 불꽃 열을 받아 암모니아가 타며 2차 피크가 생깁니다.",
+          "audio": "./audio/lecture/lec-m5-2-b3.mp3"
+        },
+        {
+          "id": "lec-m5-2-b4",
+          "focus": "step-1",
+          "graphId": "g15",
+          "boardNote": "② 논문 실험 디젤 비율 15.6~19.6% (실선박 1~5%와 구분!)",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "디젤 에너지 비율 15.6~19.6%" }
+          ],
+          "speech": "두 번째는 실험 조건 숫자입니다. 이 논문은 단기통 마린 발전 엔진에서 900알피엠, 50퍼센트 부하로 돌렸고, 암모니아 에너지 비율이 80.4에서 84.4퍼센트, 즉 디젤 파일럿 비율이 15.6에서 19.6퍼센트였습니다. 앞 문제 실선박의 1에서 5퍼센트와 절대 헷갈리지 마세요.",
+          "audio": "./audio/lecture/lec-m5-2-b4.mp3"
+        },
+        {
+          "id": "lec-m5-2-b5",
+          "focus": "step-2",
+          "graphId": "g15",
+          "boardNote": "③ HPDF는 MP 연소-NH3 분사 중첩도 때문에 ID 변화에 민감(COV 7.7%)",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "check", "target": "전역" },
+            { "scope": "step", "index": 2, "type": "highlight", "target": "시공간적 중첩도에 크게 의존해 ID 변화에 매우 민감" }
+          ],
+          "speech": "세 번째는 점화지연 민감도입니다. LPDF는 이미 방에 연료가 고르게 퍼져 있어 점화지연을 바꿔도 변동계수 씨오브이가 약 2퍼센트로 아주 안정적입니다. 반대로 HPDF는 파일럿 디젤의 뜨거운 불꽃 영역과 암모니아 분사가 시간적, 공간적으로 딱 겹쳐야 불이 붙습니다. 그래서 점화지연이 너무 짧거나 길면 불이 잘 안 붙어 씨오브이가 7.7퍼센트까지 흔들린다고 적으면 완벽합니다.",
+          "audio": "./audio/lecture/lec-m5-2-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m5-3",
+      "subQuestionId": "m5-3",
+      "majorId": "m5",
+      "majorTitle": "대문항 2. 선박 DF 논문(ATE 2026)",
+      "label": "2-3",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 논문 Fig.14",
+      "title": "논문 Fig. 14 레이더 차트: P_max · NOx · GWP 역전",
+      "graphIds": ["g16"],
+      "flowPoints": [
+        "**ITE 유사(`1.16` vs `1.15`):** 효율은 비슷하나 **P_max(LPDF 53.85%↑)** 때문에 고부하는 HPDF가 유리",
+        "**NOx(HPDF 74.53%↓):** 액상 $\\text{NH}_3$ 증발 잠열 냉각 + 연소 지각 → **온도가 낮아서** 녹스 급감",
+        "**GWP(LPDF 20.53%↓):** 온실가스 주범인 **$\\text{N}_2\\text{O}$는 고온에서 깨지므로** 온도가 높은 LPDF가 오히려 유리"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 성능·압력 트레이드오프 (ITE 유사 · LPDF $P_{\\max}$ 53.85%↑)",
+          "keywords": ["ITE 유사(1.16 vs 1.15)", "LPDF P_max 53.85%↑", "HPDF 고부하 유리"],
+          "answerText": "두 전략의 도시열효율(ITE)은 비슷(`1.16` vs `1.15`)하나, LPDF는 급격한 예혼합 연소로 **$P_{\\max}$가 HPDF보다 53.85% 높아** 고부하 확장에 불리하고, **HPDF**는 고부하 운전에 유리함.",
+          "easyNote": "효율은 둘 다 비슷한데, LPDF는 압력 바늘이 너무 높게 튀어서 큰 부하를 못 올린다는 뜻입니다."
+        },
+        {
+          "title": "② NOx 역전 — HPDF **74.53% 저감** 원인",
+          "keywords": ["액상 NH3 증발 잠열(1371 kJ/kg)", "실린더 냉각", "TDC 이후 연소 지각", "평균 온도↓"],
+          "answerText": "HPDF는 직분사된 **액상 $\\text{NH}_3$의 높은 증발 잠열(`1371 kJ/kg`)에 의한 냉각 효과**와 TDC 이후로 **지각된 연소 위상** 때문에 평균 연소 온도가 낮아져 $\\text{NO}_x$가 대폭 감소.",
+          "easyNote": "실린더에 찬 액체를 직접 쏘고 연소 타이밍도 늦춰서 엔진 내부가 상대적으로 시원하니 녹스가 4분의 1 수준으로 뚝 떨어집니다."
+        },
+        {
+          "title": "③ GWP 역전 — LPDF **20.53% 저감** 원인 (아산화질소 $\\text{N}_2\\text{O}$)",
+          "keywords": ["아산화질소(N2O) 지배", "고온 열적 분해", "LPDF GWP 20.53%↓"],
+          "answerText": "암모니아 엔진 총 GWP는 $\\text{CO}_2$보다 온난화 효과가 매우 큰 **$\\text{N}_2\\text{O}$(아산화질소)**가 지배. LPDF는 상대적으로 고온이어서 **생성된 $\\text{N}_2\\text{O}$의 열적 분해가 촉진**돼 GWP가 낮아짐.",
+          "easyNote": "이산화탄소 대신 나오는 아산화질소(N2O)는 온도가 뜨거워야 깨집니다. 그래서 뜨거운 LPDF에선 N2O가 분해돼 GWP가 더 낮게 나옵니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m5-3-b1",
+          "focus": "prompt",
+          "graphId": "g16",
+          "boardNote": "논문 Fig. 14 · NOx(HPDF 유리) vs GWP(LPDF 유리) 역전",
+          "marks": [],
+          "speech": "2-3번은 논문 피규어 14번 레이더 차트 문제입니다. 네 가지 지표 중에 효율은 비슷한데, 왜 HPDF는 녹스를 확 줄였으면서 지구온난화지수 지더블유피는 오히려 LPDF보다 나쁘게 나왔는지, 그 물리적 원인을 설명하는 킬러 문항입니다.",
+          "audio": "./audio/lecture/lec-m5-3-b1.mp3"
+        },
+        {
+          "id": "lec-m5-3-b2",
+          "focus": "flow",
+          "graphId": "g16",
+          "boardNote": "결국 온도 차이 하나! 시원한 HPDF(NOx↓) vs 뜨거운 LPDF(N2O 분해→GWP↓)",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "고부하는 HPDF가 유리" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "온도가 낮아서" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "고온에서 깨지므로" }
+          ],
+          "speech": "핵심은 딱 하나, 연소 온도 차이입니다. HPDF는 액체를 직접 쏴서 시원하기 때문에 고온에서 생기는 녹스는 줄지만, 뜨거운 열에 깨져야 할 온실가스 아산화질소는 그대로 살아남아 GWP가 높아집니다.",
+          "audio": "./audio/lecture/lec-m5-3-b2.mp3"
+        },
+        {
+          "id": "lec-m5-3-b3",
+          "focus": "step-0",
+          "graphId": "g16",
+          "boardNote": "① ITE(1.16 vs 1.15) 유사, LPDF P_max 53.85%↑ → 고부하 불리",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "고부하 확장에 불리하고" }
+          ],
+          "speech": "만점 답안 첫째는 효율과 압력입니다. 레이더 차트 위쪽의 도시열효율 아이티이는 1.16 대 1.15로 둘 다 거의 같습니다. 하지만 왼쪽 피맥스 축을 보면 LPDF가 급격한 예혼합 연소 때문에 HPDF보다 53.85퍼센트나 높게 튀어나와 있어, 대형 선박의 고부하 운전에 불리합니다.",
+          "audio": "./audio/lecture/lec-m5-3-b3.mp3"
+        },
+        {
+          "id": "lec-m5-3-b4",
+          "focus": "step-1",
+          "graphId": "g16",
+          "boardNote": "② NOx 74.53%↓ = 액상 NH3 잠열 냉각(1371 kJ/kg) + 연소 지각",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "냉각 효과" },
+            { "scope": "step", "index": 1, "type": "underline", "target": "지각된 연소 위상" }
+          ],
+          "speech": "둘째는 HPDF의 녹스 74.53퍼센트 저감 이유입니다. 두 가지 키워드를 꼭 쓰세요. 액상 암모니아를 직접 분사할 때 증발 잠열 1371킬로줄 퍼 킬로그램만큼 열을 빼앗는 실린더 내 냉각 효과, 그리고 상사점 이후로 연소를 늦춘 지각 효과 때문에 평균 온도가 낮아져 녹스가 크게 줍니다.",
+          "audio": "./audio/lecture/lec-m5-3-b4.mp3"
+        },
+        {
+          "id": "lec-m5-3-b5",
+          "focus": "step-2",
+          "graphId": "g16",
+          "boardNote": "③ GWP 20.53%↓ = 고온에서 N2O(아산화질소) 열적 분해 촉진",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "(아산화질소)" },
+            { "scope": "step", "index": 2, "type": "check", "target": "열적 분해가 촉진" }
+          ],
+          "speech": "셋째, GWP 역전 원인입니다. 암모니아는 탄소가 없으므로 온실가스의 주범은 이산화탄소가 아니라 온난화 지수가 약 300배 큰 아산화질소, N2O입니다. LPDF는 연소 온도가 상대적으로 높기 때문에 생성된 아산화질소가 열분해로 빠르게 깨져, 결국 전체 GWP는 LPDF가 20.53퍼센트 더 낮게 나옵니다.",
+          "audio": "./audio/lecture/lec-m5-3-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m6-2",
+      "subQuestionId": "m6-2",
+      "majorId": "m6",
+      "majorTitle": "대문항 3. 암모니아 · 수소 무탄소 연료",
+      "label": "3-1",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 25 기출",
+      "title": "암모니아 역설 & 수소 5% 첨가(p.368) · 세미나 해법",
+      "graphIds": ["g18"],
+      "flowPoints": [
+        "**연소 최악:** 점화에너지 큼(`8 mJ`), 느린 화염(`7 cm/s`), 낮은 발열량(`18.6 MJ/kg`), **Fuel-bound NOx**(`8000~9000 ppm`), 독성",
+        "**저장 최강:** **극성 분자** → 상온 `10 bar` / `-33°C` 액화, HFO 대비 부피 2.7배, 기존 비료 벙커링 인프라 활용",
+        "**해법(`p.368`+세미나):** 부분 크래킹으로 **수소 5%** 첨가(거북이+토끼) → 전 영역 운전 확장 / **워터커튼** & **SCR 요소수 대체**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 연소 측면 최악의 4대 결함",
+          "keywords": ["MIE 8 mJ", "7 cm/s(3000 RPM 한계)", "LHV 18.6 MJ/kg", "Fuel-bound NOx 8000~9000 ppm", "독성"],
+          "answerText": "최소점화에너지 **8 mJ**(수소 400배), 화염속도 **7 cm/s**(고RPM 불가 → 발전·선박 `3,000 RPM` 적합), LHV `18.6 MJ/kg`. 분자 내 N으로 **Fuel-bound NOx(`8000~9000 ppm`)**·$\\text{N}_2\\text{O}$ 다량 발생 및 독성(`5000 ppm` 치사) 존재.",
+          "easyNote": "불은 안 붙고 타는 속도도 거북이 같으며, 질소가 들어있어 태우면 질소산화물과 독가스 위험까지 있습니다."
+        },
+        {
+          "title": "② 그럼에도 각광받는 이유 — 저장·운반 압도적 우위",
+          "keywords": ["극성 분자", "10 bar / -33°C 액화", "HFO 2.7배(수소 4배)", "비료 벙커링 인프라"],
+          "answerText": "비공유전자쌍 **극성 분자**라 LPG처럼 상온 **10 bar 또는 -33°C**에서 쉽게 액화됨. 중유(HFO) 대비 부피 증가가 `2.7배`(수소 4배)에 그쳐 기존 비료 항만 인프라를 쓰는 최적의 **수소 운반체**.",
+          "easyNote": "수소는 영하 253도가 필요해 배에 싣기 너무 힘든데, 암모니아는 적당히 누르기만 해도 액체가 돼 항구 탱크를 그대로 쓸 수 있습니다."
+        },
+        {
+          "title": "③ 공학적 해법 (`p.368` 수소 5% + 세미나 안전·후처리)",
+          "keywords": ["크래킹(2NH3→N2+3H2)", "H2 5% 혼소 전영역 확장", "이중관·워터커튼(99.9%)", "SCR 요소수 불필요"],
+          "answerText": "부분 크래킹($2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$)으로 **수소 5%** 첨가 시 **BTE↑·CoV↓·미연 NH3↓** 및 `8~10 bar` 한계 돌파(전 부하 확장). 안전은 내식성 이중관·물 `99.9%` 용해 **워터커튼**, 배기 미연 $\\text{NH}_3$는 **SCR 환원제**로 재활용해 요소수 불필요.",
+          "easyNote": "느린 거북이 암모니아를 살짝 분해해 빠른 토끼 수소를 5%만 섞어 불을 잘 붙게 하고, 새면 물 커튼으로 가라앉히고, 남은 건 SCR 촉매에 바로 씁니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m6-2-b1",
+          "focus": "prompt",
+          "graphId": "g18",
+          "boardNote": "25 기말 기출 · 암모니아 역설 + p.368 수소 5% 첨가",
+          "marks": [],
+          "speech": "3-1번은 2025년 기말고사 기출입니다. 암모니아는 연소 성질만 보면 최악인데 왜 차세대 선박 연료로 쓰려는지, 그리고 어떻게 공학적으로 해결하는지를 묻습니다. 위쪽 p.368 그래프에서 수소 5퍼센트를 넣었을 때 전 부하 영역이 열리는 모습을 함께 기억하세요.",
+          "audio": "./audio/lecture/lec-m6-2-b1.mp3"
+        },
+        {
+          "id": "lec-m6-2-b2",
+          "focus": "flow",
+          "graphId": "g18",
+          "boardNote": "연소 최악 ↔ 저장 최강 → 해법: 토끼 수소 5% + 워터커튼 + SCR",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "highlight", "target": "Fuel-bound NOx" },
+            { "scope": "flow", "index": 1, "type": "check", "target": "기존 비료 벙커링 인프라 활용" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "전 영역 운전 확장" }
+          ],
+          "speech": "구조는 아주 간단합니다. 암모니아는 불이 안 붙는 거북이 연료지만, 저장과 운반이 압도적으로 쉬워서 씁니다. 해결책은 거북이한테 토끼 같은 수소를 5퍼센트만 섞고, 물에 잘 녹는 성질로 안전을 지키는 겁니다.",
+          "audio": "./audio/lecture/lec-m6-2-b2.mp3"
+        },
+        {
+          "id": "lec-m6-2-b3",
+          "focus": "step-0",
+          "graphId": "g18",
+          "boardNote": "① 연소 최악: MIE 8 mJ · 7 cm/s(3000 RPM) · Fuel-bound NOx",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "고RPM 불가" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "분자 내 N으로" }
+          ],
+          "speech": "만점 답안 첫째, 연소가 나쁜 이유 네 가지입니다. 점화에너지는 8밀리줄로 높고, 화염 속도는 초속 7센티미터로 너무 느려서 3000알피엠 이상 못 돌아 발전기나 선박용에만 맞습니다. 발열량도 18.6으로 낮고, 특히 분자 안에 질소가 박혀 있어 태우면 퓨얼 바운드 녹스가 8000에서 9000피피엠이나 나온다는 걸 꼭 쓰세요.",
+          "audio": "./audio/lecture/lec-m6-2-b3.mp3"
+        },
+        {
+          "id": "lec-m6-2-b4",
+          "focus": "step-1",
+          "graphId": "g18",
+          "boardNote": "② 쓰는 이유: 극성 분자(10 bar / -33°C 액화) · 비료 벙커링",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "쉽게 액화됨" },
+            { "scope": "step", "index": 1, "type": "check", "target": "기존 비료 항만 인프라를 쓰는 최적의" }
+          ],
+          "speech": "둘째, 그럼에도 쓰는 이유는 저장과 운반 때문입니다. 암모니아는 비공유전자쌍을 가진 극성 분자라서, 엘피지처럼 상온 10바나 영하 33도만 돼도 쉽게 액체가 됩니다. 중유 대비 탱크 부피도 2.7배만 키우면 되고, 전 세계 항구에 이미 깔린 비료 벙커링 인프라를 그대로 쓸 수 있는 최고의 수소 운반체입니다.",
+          "audio": "./audio/lecture/lec-m6-2-b4.mp3"
+        },
+        {
+          "id": "lec-m6-2-b5",
+          "focus": "step-2",
+          "graphId": "g18",
+          "boardNote": "③ 해법: 크래킹·수소 5%(전영역 확장) · 워터커튼 · SCR 요소수 대체",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "한계 돌파(전 부하 확장)" },
+            { "scope": "step", "index": 2, "type": "underline", "target": "요소수 불필요" }
+          ],
+          "speech": "셋째는 공학적 해법입니다. 암모니아를 일부 분해하는 크래킹으로 수소 5퍼센트만 섞어줘도 p.368 그래프처럼 열효율은 오르고 변동계수와 미연 암모니아는 확 줄며, 8에서 10바에 갇혀 있던 운전 영역이 전 구간으로 뚫립니다. 안전은 내식성 이중관과 물에 99.9퍼센트 녹는 성질을 이용한 워터커튼으로 잡고, 배기로 새는 암모니아는 디젤 SCR 촉매의 환원제로 바로 써서 요소수가 따로 필요 없습니다.",
+          "audio": "./audio/lecture/lec-m6-2-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m6-1",
+      "subQuestionId": "m6-1",
+      "majorId": "m6",
+      "majorTitle": "대문항 3. 암모니아 · 수소 무탄소 연료",
+      "label": "3-2",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 24 기출",
+      "title": "수소 역설 & 엔진 4대 난제 (p.351 화염속도)",
+      "graphIds": ["g17"],
+      "flowPoints": [
+        "**연소 최강(`p.351`):** 초저 점화에너지(`0.02 mJ`), 초고속 화염(`~3 m/s`), 초희박($\\lambda \\le 4$), 짧은 소염거리 → ITE **48~50%**",
+        "**저장 난제:** **무극성 $\\text{H-H}$ 대칭 분자**라 눌러도 액화 안 됨(`-253°C` 극저온 또는 `700 bar`), 기체 부피 밀도 `1/10000`",
+        "**엔진 4대 난제:** ① PFI 체적 `30%` 점유(출력 반감) ② DI 누설(`√8`) ③ 조기점화(`300 bar`)·역화 ④ 고부하 **NOx**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 연소 측면의 이상적 강점 (`p.351`)",
+          "keywords": ["MIE 0.02 mJ", "~3 m/s", "초희박(λ≤4)", "소염거리 0.64 mm", "ITE 48~50%"],
+          "answerText": "최소점화에너지(`0.02 mJ`)가 극히 작고 화염속도(`~3 m/s`)가 빠르며 초희박($\\lambda \\le 4$) 연소 가능. 소염거리 `0.64 mm`로 연소효율 99% 이상, 고압축비 운전 시 **ITE 48~50%** 달성.",
+          "easyNote": "불도 잘 붙고, 벽면 가까이 틈새까지 다 태워버리고, 아주 희박한 공기 상태에서도 타니까 효율이 최고입니다."
+        },
+        {
+          "title": "② 저장·운반의 역설 (왜 액화가 어려운가)",
+          "keywords": ["무극성 대칭(H-H)", "가압 액화 불가", "-253°C 극저온 / 700 bar", "체적밀도 1/10000"],
+          "answerText": "질량당 LHV(`120 MJ/kg`)는 최고이나 상온 체적밀도는 가솔린의 `1/10000`. 특히 **H-H 대칭 무극성 분자**라 가압만으로 액화가 안 되어 **700 bar 압축** 또는 **-253°C 극저온 탱크** 필요.",
+          "easyNote": "분자 모양이 좌우 대칭이라 서로 끌어당기는 힘이 거의 없어, 상온에서는 아무리 강하게 눌러도 액체가 되지 않습니다."
+        },
+        {
+          "title": "③ 실제 엔진 적용 시 4대 난제 (노킹과 조기점화 구분 필수)",
+          "keywords": ["PFI 30% 출력 반감", "DI 누설(√8)", "조기점화 300 bar·역화", "고부하 NOx 4000~5000 ppm"],
+          "answerText": "① **PFI 체적 30% 점유**로 출력 반감(DI 필수) ② 초소형·$\\sqrt{8}$배 빠른 확산으로 **DI 인젝터 누설** ③ MIE `0.02 mJ` 때문에 점화 전 100% 자발화(**조기점화, ~300 bar 파손**)·흡기 역화 ④ 고부하 이론공연비 시 **NOx(`4000~5000 ppm`)** 배출.",
+          "easyNote": "조기점화는 스파크 튀기기 전에 뜨거운 곳에 닿아 100% 먼저 터져버려 300바 보온병처럼 엔진이 깨지는 무서운 현상입니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m6-1-b1",
+          "focus": "prompt",
+          "graphId": "g17",
+          "boardNote": "24 기말 기출 · p.351 화염속도 & 수소 4대 난제",
+          "marks": [],
+          "speech": "3-2번은 2024년 기출, 수소의 역설입니다. 위쪽 p.351 그래프 맨 위 빨간 삼각형을 보면 수소가 압도적으로 빠르게 탑니다. 그런데 왜 실제 엔진과 탱크에 넣기 힘든지 네 가지 난제를 정확히 설명해야 합니다.",
+          "audio": "./audio/lecture/lec-m6-1-b1.mp3"
+        },
+        {
+          "id": "lec-m6-1-b2",
+          "focus": "flow",
+          "graphId": "g17",
+          "boardNote": "불은 최고 → 무극성이라 저장 최악 → 엔진 넣으면 4가지 말썽",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "짧은 소염거리" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "눌러도 액화 안 됨" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "고부하" }
+          ],
+          "speech": "수소는 암모니아와 정반대입니다. 연소 자체는 효율 50퍼센트 가까이 나올 정도로 완벽한데, 무극성 분자라 저장이 끔찍하고 엔진에 넣으면 너무 잘 터지고 잘 새서 네 가지 문제가 생깁니다.",
+          "audio": "./audio/lecture/lec-m6-1-b2.mp3"
+        },
+        {
+          "id": "lec-m6-1-b3",
+          "focus": "step-0",
+          "graphId": "g17",
+          "boardNote": "① 연소 강점: 0.02 mJ · 3 m/s · 초희박 λ≤4 · ITE 48~50%",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "연소효율 99% 이상" }
+          ],
+          "speech": "만점 답안 첫째는 연소 강점입니다. 점화에너지 0.02밀리줄로 정전기만 있어도 불이 붙고, 화염 속도도 초속 3미터로 빠릅니다. 게다가 람다 4 이하의 아주 희박한 상태에서도 타며, 소염거리가 0.64밀리미터로 짧아 벽면까지 다 태워 효율이 48에서 50퍼센트에 달합니다.",
+          "audio": "./audio/lecture/lec-m6-1-b3.mp3"
+        },
+        {
+          "id": "lec-m6-1-b4",
+          "focus": "step-1",
+          "graphId": "g17",
+          "boardNote": "② 저장 역설: H-H 대칭 무극성 → 가압 액화 불가(-253°C)",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "가압만으로 액화가 안 되어" }
+          ],
+          "speech": "둘째는 저장의 역설입니다. 1킬로그램당 열량은 120메가줄로 최고지만, 부피 밀도는 가솔린의 만 분의 1밖에 안 됩니다. 특히 에이치-에이치 대칭 무극성 분자라서 압력만 높여서는 절대 액체가 안 됩니다. 그래서 700바 고압 압축이나 영하 253도 극저온 탱크가 필요한 겁니다.",
+          "audio": "./audio/lecture/lec-m6-1-b4.mp3"
+        },
+        {
+          "id": "lec-m6-1-b5",
+          "focus": "step-2",
+          "graphId": "g17",
+          "boardNote": "③ 4대 난제: PFI 30% · DI 누설(√8) · 조기점화(300bar) · NOx",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "출력 반감" },
+            { "scope": "step", "index": 2, "type": "underline", "target": "점화 전 100% 자발화" }
+          ],
+          "speech": "셋째, 엔진 4대 난제는 번호 매겨 외우세요. 1번, 포트분사 PFI를 하면 수소가 공기 자리의 30퍼센트를 차지해 출력이 반 토막 납니다. 2번, 직분사로 바꾸면 분자가 너무 작고 메탄보다 루트 8배 빠르게 새어 나와 인젝터 누설이 생깁니다. 3번, 점화에너지가 너무 작아 스파크 전에 연료 전체가 먼저 터지는 조기점화가 일어나 300바까지 치솟고, 흡기로 불이 넘어가는 역화도 생깁니다. 여기서 노킹과 조기점화를 구분하는 게 핵심입니다. 4번, 고부하 이론공연비로 쓰면 공기 중 질소가 타서 녹스가 5000피피엠까지 나옵니다.",
+          "audio": "./audio/lecture/lec-m6-1-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m3-2",
+      "subQuestionId": "m3-2",
+      "majorId": "m3",
+      "majorTitle": "대문항 4. EGR · ID-ID · Φ-T 차트",
+      "label": "4-1",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 판서 5",
+      "title": "EGR 인과 2갈래: [O2]_int↓ → NVH↓ & NOx↓",
+      "graphIds": ["g09"],
+      "flowPoints": [
+        "**출발점:** 식힌 배기가스 = **Inert gas(비반응성 기체)** → 흡기 산소 농도 **$[\\text{O}_2]_{\\text{int}}$ 희석**",
+        "**갈래 1(NVH↓):** 산소↓ → **점화지연($\\tau_{\\text{id}}$)↑** → 섞일 시간 증가·Premixed↑ → 거친 착화 억제 → **NVH 저감**",
+        "**갈래 2(NOx↓):** 산소 희석 + 열용량↑ → **단열화염온도($T_{\\text{ad}}$)↓** → 고온 **Thermal NOx 급감**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 출발점 — Inert gas 투입으로 흡기 산소 농도($[\\text{O}_2]_{\\text{int}}$) 희석",
+          "keywords": ["Inert gas(비반응성 기체)", "[O2]_int 희석(21%→~10%)"],
+          "answerText": "배기가스 일부를 냉각해 흡기로 되돌리면 연소에 참여하지 않는 **비반응성 기체(Inert gas)**로 작용해 흡기 중 **산소 농도($[\\text{O}_2]_{\\text{int}}$)**가 묽어짐.",
+          "easyNote": "맑은 공기(산소 21%)에 이미 탄 배기가스(산소 약 10%)를 섞어 산소를 묽게 만드는 게 출발점입니다."
+        },
+        {
+          "title": "② 경로 1 — $\\tau_{\\text{id}}\\uparrow$ → 혼합시간 확보·부드러운 연소 → **NVH 저감**",
+          "keywords": ["점화지연 τ_id↑", "Premixed↑", "거친 확산착화 억제", "NVH↓"],
+          "answerText": "산소 농도↓ → 산화 지연으로 **점화지연($\\tau_{\\text{id}}$) 연장** → 혼합시간 확보·**예혼합(Premixed) 증가** → 딱딱거리는 거친 확산착화 억제 → **NVH 저감** *(단, 과도 폭압 시 소음 증가 가능)*.",
+          "easyNote": "불이 조금 늦게 붙는 덕분에 연료와 공기가 충분히 섞여 '딱딱딱' 망치 때리던 소리가 부드러워집니다."
+        },
+        {
+          "title": "③ 경로 2 — $T_{\\text{ad}}\\downarrow$ → 고온 **Thermal $\\text{NO}_x$ 저감**",
+          "keywords": ["배기가스 열용량↑", "단열화염온도 T_ad↓", "Thermal NOx↓"],
+          "answerText": "산소 희석과 배기가스 열용량(비열) 증가로 연소 시 **단열화염온도($T_{\\text{ad}}$)가 하강**하며, 고온·산소 과잉 조건이 억제돼 **Thermal $\\text{NO}_x$**가 대폭 감소함.",
+          "easyNote": "물이나 배기가스처럼 반응 안 하는 기체가 열을 같이 흡수해 버리니 최고 온도가 뚝 떨어져 녹스가 안 생깁니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m3-2-b1",
+          "focus": "prompt",
+          "graphId": "g09",
+          "boardNote": "판서 5 직결 · 국사 인과관계 2갈래 서술",
+          "marks": [],
+          "speech": "4-1번은 칠판 판서 5번에서 그대로 출제되는 EGR 인과관계 2갈래입니다. 교수님이 국사 시험처럼 원인에서 결과까지 중간 고리가 끊기면 안 된다고 강조하신 문제입니다. 그림은 배관 참고용이고, 핵심은 두 갈래 화살표입니다.",
+          "audio": "./audio/lecture/lec-m3-2-b1.mp3"
+        },
+        {
+          "id": "lec-m3-2-b2",
+          "focus": "flow",
+          "graphId": "g09",
+          "boardNote": "O2 희석 → ① 불 늦게 붙어(NVH↓)  ② 온도 내려가(NOx↓)",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "희석" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "거친 착화 억제" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "고온" }
+          ],
+          "speech": "산소를 묽게 만들면 딱 두 가지 좋은 일이 생깁니다. 하나는 불이 늦게 붙어 연소가 부드러워지고, 다른 하나는 온도가 떨어져 녹스가 줄어듭니다. 절대 중간 단계를 건너뛰면 안 됩니다.",
+          "audio": "./audio/lecture/lec-m3-2-b2.mp3"
+        },
+        {
+          "id": "lec-m3-2-b3",
+          "focus": "step-0",
+          "graphId": "g09",
+          "boardNote": "① 출발: Inert gas(비반응성 기체) → 흡기 [O2]_int 희석",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "비반응성 기체(Inert gas)" }
+          ],
+          "speech": "만점 답안 첫 문장입니다. 식힌 배기가스를 흡기로 돌려보내면 반응하지 않는 기체, 즉 이너트 가스로 작동해서 흡기 산소 농도가 낮아집니다. 여기서부터 두 갈래로 뻗어 나갑니다.",
+          "audio": "./audio/lecture/lec-m3-2-b3.mp3"
+        },
+        {
+          "id": "lec-m3-2-b4",
+          "focus": "step-1",
+          "graphId": "g09",
+          "boardNote": "② 경로 1: [O2]↓ → τ_id↑ → 혼합시간↑ → NVH↓",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "혼합시간 확보·" },
+            { "scope": "step", "index": 1, "type": "underline", "target": "딱딱거리는 거친 확산착화 억제" }
+          ],
+          "speech": "첫 번째 갈래, 소음 진동 NVH 경로입니다. 산소가 묽어지면 반응이 느려져 점화지연 타우 아이디가 길어집니다. 그러면 연료와 공기가 섞일 시간이 늘어나 예혼합 비율이 커지고, 디젤 특유의 딱딱딱 못 박는 거친 확산 착화가 부드러워져 NVH가 줄어듭니다.",
+          "audio": "./audio/lecture/lec-m3-2-b4.mp3"
+        },
+        {
+          "id": "lec-m3-2-b5",
+          "focus": "step-2",
+          "graphId": "g09",
+          "boardNote": "③ 경로 2: 열용량↑ · [O2]↓ → T_ad↓ → Thermal NOx↓",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "열용량(비열) 증가로 연소 시" },
+            { "scope": "step", "index": 2, "type": "check", "target": "고온·산소 과잉 조건이 억제돼" }
+          ],
+          "speech": "두 번째 갈래, 녹스 저감 경로입니다. 산소가 묽어진 데다 배기가스 열용량이 열을 흡수하니까 단열화염온도 티에이디가 뚝 떨어집니다. 고온과 산소 과잉이 모두 없어지므로 써멀 녹스가 대폭 줄어든다, 이렇게 이어주면 100점입니다.",
+          "audio": "./audio/lecture/lec-m3-2-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m3-3",
+      "subQuestionId": "m3-3",
+      "majorId": "m3",
+      "majorTitle": "대문항 4. EGR · ID-ID · Φ-T 차트",
+      "label": "4-2",
+      "probTier": "S",
+      "probLabel": "🔴 매우 높음 S · 판서 4",
+      "title": "HP-EGR(p.201) vs LP-EGR(p.202) 배관도 비교",
+      "graphIds": ["g09", "g10"],
+      "flowPoints": [
+        "**HP-EGR(`p.201`):** **터빈 앞**에서 뽑아 흡기로 바로 투입 → 빠르지만 터빈 힘 뺏고 매연 유입(`Intake fouling`)",
+        "**LP-EGR(`p.202`):** **DPF 뒤** 깨끗한 배기를 **컴프레서 앞**으로 → 골고루 섞이지만 **배압밸브·응결 부식·느림**",
+        "**결론:** LP-EGR은 복잡하고 부식돼 승용차에선 폐기됐지만, 공간이 큰 선박에선 적용 가능"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 고압 EGR (`p.201` · 터빈 전단 → 쿨러 → 흡기 매니폴드)",
+          "keywords": ["터빈 전단 추출", "빠른 응답·HC/CO↓", "터빈 워크 감소", "Intake fouling(카본 퇴적)"],
+          "answerText": "장점: 짧은 경로로 **응답 빠름**, HC/CO↓. 단점: 터빈으로 갈 유량을 뺏어 **터빈 워크 감소**, 필터링 전 매연 유입으로 **Intake fouling(카본 퇴적)**·실린더 편차·PM 증가.",
+          "easyNote": "지름길이라 빠르긴 한데, 터빈 돌릴 바람을 뺏고 필터 안 거친 시커먼 연기가 흡기 관에 그대로 들어가 더러워집니다."
+        },
+        {
+          "title": "② 저압 EGR (`p.202` · DPF 후단 → 쿨러 → 컴프레서 전단)",
+          "keywords": ["DPF 후단 → 컴프레서 전단", "균일 혼합(편차↓)", "Smoke 흡착 X·터보 효율↑"],
+          "answerText": "DPF를 지난 깨끗하고 식은 배기를 컴프레서 전단으로 보내 신기와 함께 압축 → 컴프레서 통과 중 완전 혼합돼 **실린더 편차 감소**, 카본 흡착 없고 **터보 효율 상승**.",
+          "easyNote": "미세먼지 필터(DPF)를 지난 깨끗한 바람을 터보 압축기(컴프레서) 앞에 넣으니 깨끗하고 골고루 잘 섞입니다."
+        },
+        {
+          "title": "③ LP-EGR 승용차 폐기 이유 vs 선박 적용 가능성",
+          "keywords": ["배압 밸브 추가", "수증기 응결 부식", "느린 응답·HC/CO↑", "p.202 원본 오타 주의"],
+          "answerText": "배압이 낮아 **배압 밸브** 필수(복잡), 쿨러 후 **수증기 응결로 컴프레서 부식**, 긴 경로로 **응답 느림** → 승용차 폐기. 선박은 공간 여유로 적용 가능. *(※ `p.202` 하단 '고압-EGR'은 원본 오타)*",
+          "easyNote": "길이 너무 멀고 물방울이 맺혀 터보 날개가 녹슬어서 자동차에선 안 쓰지만, 기관실이 넓은 배에선 넣을 수 있습니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m3-3-b1",
+          "focus": "prompt",
+          "graphId": "g09",
+          "boardNote": "p.201 HP-EGR vs p.202 LP-EGR 배관 비교",
+          "marks": [],
+          "speech": "4-2번은 고압 이지알과 저압 이지알 배관 그림 비교입니다. 어디서 배기를 뽑아서 어디로 돌려보내는지 위치만 그림에서 확인하면 장단점이 저절로 따라옵니다.",
+          "audio": "./audio/lecture/lec-m3-3-b1.mp3"
+        },
+        {
+          "id": "lec-m3-3-b2",
+          "focus": "flow",
+          "graphId": "g10",
+          "boardNote": "터빈 앞(지름길·더러움) vs DPF 뒤(우회로·깨끗하지만 부식)",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "highlight", "target": "터빈 힘 뺏고 매연 유입" },
+            { "scope": "flow", "index": 1, "type": "check", "target": "배압밸브·응결 부식·느림" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "공간이 큰 선박에선 적용 가능" }
+          ],
+          "speech": "지름길과 우회로를 비교한다고 생각하세요. 고압은 터빈 바로 앞에서 뽑는 지름길이라 빠르지만 매연이 섞여 있고, 저압은 DPF 뒤에서 뽑는 깨끗한 우회로지만 길고 물방울 때문에 부식됩니다.",
+          "audio": "./audio/lecture/lec-m3-3-b2.mp3"
+        },
+        {
+          "id": "lec-m3-3-b3",
+          "focus": "step-0",
+          "graphId": "g09",
+          "boardNote": "① HP-EGR(p.201): 빠른 응답 ↔ 터빈 워크↓ · Intake fouling",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "터빈 워크 감소" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "Intake fouling(카본 퇴적)" }
+          ],
+          "speech": "만점 답안 첫째, p.201 고압 이지알입니다. 터빈 앞에서 바로 흡기로 가니까 경로가 짧아 응답이 빠릅니다. 하지만 터빈으로 갈 배기를 뺏어 터빈 일이 줄고, 필터를 안 거친 매연이 흡기에 들어가 카본이 들러붙는 인테이크 파울링이 생깁니다.",
+          "audio": "./audio/lecture/lec-m3-3-b3.mp3"
+        },
+        {
+          "id": "lec-m3-3-b4",
+          "focus": "step-1",
+          "graphId": "g10",
+          "boardNote": "② LP-EGR(p.202): DPF 후단 → 컴프레서 전단 (깨끗·균일)",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "check", "target": "실린더 편차 감소" },
+            { "scope": "step", "index": 1, "type": "highlight", "target": "터보 효율 상승" }
+          ],
+          "speech": "둘째, p.202 저압 이지알입니다. DPF 뒤쪽의 깨끗한 가스를 컴프레서 앞으로 보내면, 압축기를 지나면서 신선한 공기와 완벽히 섞입니다. 덕분에 실린더별 편차가 작고 카본 흡착도 없으며 터보 효율도 높아집니다.",
+          "audio": "./audio/lecture/lec-m3-3-b4.mp3"
+        },
+        {
+          "id": "lec-m3-3-b5",
+          "focus": "step-2",
+          "graphId": "g10",
+          "boardNote": "③ 폐기 이유: 배압밸브·응결 부식·느림 (※ p.202 하단 오타 주의)",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "수증기 응결로 컴프레서 부식" },
+            { "scope": "step", "index": 2, "type": "underline", "target": "선박은 공간 여유로 적용 가능" }
+          ],
+          "speech": "셋째, 그런데 왜 승용차에선 저압을 버렸을까요? 배기 압력이 낮아 억지로 밀어 넣을 배압 밸브가 필요하고, 식은 배기 속 수증기가 물로 맺혀 컴프레서를 부식시키며, 길이 길어 응답도 느리기 때문입니다. 반면 큰 선박은 장치 둘 공간이 넉넉해 적용할 수 있습니다. 참, p.202 그림 밑에 적힌 고압 이지알 글자는 원본 슬라이드 오타니 속지 마세요.",
+          "audio": "./audio/lecture/lec-m3-3-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m3-1",
+      "subQuestionId": "m3-1",
+      "majorId": "m3",
+      "majorTitle": "대문항 4. EGR · ID-ID · Φ-T 차트",
+      "label": "4-3",
+      "probTier": "S",
+      "probLabel": "🔴 매우 높음 S · 판서 4",
+      "title": "ID-ID Time > 0 전략 6가지(판서 4) & 고부하 한계(p.260)",
+      "graphIds": ["g08"],
+      "flowPoints": [
+        "**ID-ID > 0 (`SOC - EOI > 0`):** 분사가 다 끝난 다음에 불이 붙게 만들어 매연 없이 태우는 전략",
+        "**2대 경로 6전략(판서 4):** 점화지연 늘리기 3개 + 분사기간 줄이기 3개 (**부작용 2개 필수 동반**)",
+        "**고부하(`16 bar`) 한계:** 연료량은 늘어나는데 시간(`~1 ms`)은 고정돼 `8 bar` 이하만 가능 → **RDE·후처리 촉매**로 전환"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 경로 1 — 점화지연(ID) 연장 3가지 (부작용 포함)",
+          "keywords": ["[O2]↓(EGR)", "Early Inj.(Wall wetting/Pool fire)", "PFI(점화원 필요)"],
+          "answerText": "$\\text{ID-ID} = \\text{SOC} - \\text{EOI} > 0$ 위해 ① $[\\text{O}_2]\\downarrow$(EGR) ② **Early Inj.**(조기분사, 단 압력 낮아 벽면 **Wall wetting/Pool fire** 발생) ③ **PFI 저반응성 연료**(자발화 불가라 소량 디젤 점화원 필요).",
+          "easyNote": "불이 늦게 붙게 시간을 버는 3가지인데, 너무 일찍 쏘면 피스톤 벽에 기름이 묻어 불이 웅덩이처럼 타는 부작용이 생깁니다."
+        },
+        {
+          "title": "② 경로 2 — 분사기간(Duration) 단축 3가지 (부작용 포함)",
+          "keywords": ["P_inj↑(펌프일↑→BMEP↓)", "Split Inj.", "PFI + 점화원"],
+          "answerText": "① **초고압 분사($P_{\\text{inj}}\\uparrow$)**(단 크랭크축 구동 펌프 일 증가로 **BMEP 감소**) ② **분할 분사(Split Inj.)** ③ **PFI + 점화원**(메인 연료를 포트에 미리 넣어 직분사 분사기간 제약 해방).",
+          "easyNote": "빨리 쏴서 끝내는 3가지인데, 압력을 무작정 높이면 고압 펌프가 엔진 힘을 뺏어 먹어 출력(BMEP)이 떨어집니다."
+        },
+        {
+          "title": "③ `p.260` 고부하(`16 bar`) 한계 & **RDE** 후처리 전환",
+          "keywords": ["고부하 연료량↑", "~1 ms 물리시간 고정", "양산 8 bar 이하 한계", "RDE → DPF·LNT·SCR"],
+          "answerText": "저부하(`4 bar`)는 분사 후 착화 가능하나, 고부하(`16 bar`)는 연료량 증가 ↔ 고정 시간(`~1 ms`) 한계로 **ID < Inj. period** 불가피(`8 bar` 이하만 가능). 이후 **RDE(실도로 시험)** 도입으로 **후처리 촉매(DPF·LNT·SCR)** 의존 전환.",
+          "easyNote": "액셀을 세게 밟으면 기름 양은 늘어나는데 주어진 시간(약 1ms)은 똑같아서 다 쏘기 전에 불이 붙어 버립니다. 그래서 결국 배기통 촉매로 해결하게 됐습니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m3-1-b1",
+          "focus": "prompt",
+          "graphId": "g08",
+          "boardNote": "판서 4(6가지 전략) & p.260 운전맵(≤8 bar vs 16 bar)",
+          "marks": [],
+          "speech": "4-3번은 칠판 판서 4번의 6가지 전략과 p.260 운전맵을 묻는 문제입니다. 왼쪽 빨간 영역이 분사가 끝난 뒤에 불붙는 저부하이고, 파란 영역이 쏘는 도중에 불이 붙는 고부하입니다.",
+          "audio": "./audio/lecture/lec-m3-1-b1.mp3"
+        },
+        {
+          "id": "lec-m3-1-b2",
+          "focus": "flow",
+          "graphId": "g08",
+          "boardNote": "분사 끝(EOI) < 착화(SOC) = 6가지 수단 / 16 bar는 시간 부족",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "분사가 다 끝난 다음에 불이 붙게" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "부작용 2개 필수 동반" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "후처리 촉매" }
+          ],
+          "speech": "핵심 아이디어는 간단합니다. 분사가 다 끝난 뒤에 불이 붙으려면 불이 늦게 붙게 하거나 분사를 빨리 끝내야 합니다. 그런데 고부하에서는 시간이 1밀리초로 고정돼 있어 불가능하고, 결국 후처리 촉매로 넘어가게 됩니다.",
+          "audio": "./audio/lecture/lec-m3-1-b2.mp3"
+        },
+        {
+          "id": "lec-m3-1-b3",
+          "focus": "step-0",
+          "graphId": "g08",
+          "boardNote": "① 점화지연 연장 3가지 (+ 조기분사 부작용 Wall wetting)",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "Wall wetting/Pool fire" },
+            { "scope": "step", "index": 0, "type": "underline", "target": "소량 디젤 점화원 필요" }
+          ],
+          "speech": "만점 답안 첫째, 식은 반드시 SOC 마이너스 EOI가 0보다 크다고 쓰고, 점화지연을 늘리는 3가지를 적습니다. EGR로 산소 줄이기, 조기 분사하기, 그리고 PFI로 가솔린 같은 저반응성 연료 넣기입니다. 이때 조기 분사 옆에는 압력이 낮아 벽에 연료가 묻는 월 웨팅과 풀 파이어 부작용을 꼭 같이 적으세요.",
+          "audio": "./audio/lecture/lec-m3-1-b3.mp3"
+        },
+        {
+          "id": "lec-m3-1-b4",
+          "focus": "step-1",
+          "graphId": "g08",
+          "boardNote": "② 분사기간 단축 3가지 (+ 초고압 펌프 일 증가 → BMEP↓)",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "BMEP 감소" },
+            { "scope": "step", "index": 1, "type": "check", "target": "직분사 분사기간 제약 해방" }
+          ],
+          "speech": "둘째, 분사기간을 줄이는 3가지입니다. 압력을 확 높여서 빨리 쏘기, 분할 분사, 그리고 PFI 플러스 점화원으로 직분사량 자체를 줄이는 겁니다. 여기서 초고압 분사를 하면 고압 펌프가 엔진 힘을 뺏어가 BMEP가 감소한다는 부작용을 빠뜨리지 마세요.",
+          "audio": "./audio/lecture/lec-m3-1-b4.mp3"
+        },
+        {
+          "id": "lec-m3-1-b5",
+          "focus": "step-2",
+          "graphId": "g08",
+          "boardNote": "③ 16 bar 고부하 1ms 한계(8 bar 이하만 가능) → RDE 후처리 전환",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "고정 시간(" },
+            { "scope": "step", "index": 2, "type": "underline", "target": "의존 전환" }
+          ],
+          "speech": "셋째, p.260 그래프의 고부하 한계입니다. 16바처럼 부하가 커지면 넣어야 할 기름은 많아지는데, 크랭크각당 주어진 물리적 시간 약 1밀리초는 그대로입니다. 그래서 양산 디젤은 8바 이하만 분사 후 착화가 가능하고, 결국 디젤게이트와 실도로 시험 RDE가 도입되면서 DPF나 SCR 같은 후처리 촉매 의존으로 전환됐다고 쓰면 만점입니다.",
+          "audio": "./audio/lecture/lec-m3-1-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m1-4",
+      "subQuestionId": "m1-4",
+      "majorId": "m1",
+      "majorTitle": "대문항 5. 필수 정량 · 사이클 · 스월",
+      "label": "5-1",
+      "probTier": "S+",
+      "probLabel": "🔥 최상 S+ · 24 기출",
+      "title": "수소·암모니아 반응식 · AFR · 본딩에너지 LHV · √8",
+      "graphIds": ["g17"],
+      "flowPoints": [
+        "**반응식 & AFR:** 수소 `0.5 O2` → **AFR 34.2** / 암모니아 `0.75 O2` → **AFR 6.05**",
+        "**발열량(수업 계산):** 수소 = 본딩에너지 `240 kJ/mol ÷ 2 g/mol` = **120 MJ/kg** / 암모니아 = **18.6 MJ/kg**",
+        "**PFI 손실 & 확산비:** 수소 몰분율 `1/3.38 ≈ 29.6%` 공기 밀어내 출력 반감 / 확산속도비 **$\\sqrt{16/2} = \\sqrt{8}$**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 완전연소 화학양론 반응식 및 이론공연비(AFR)",
+          "keywords": ["H2 + 0.5(O2+3.76N2) → AFR 34.2", "NH3 + 0.75(O2+3.76N2) → AFR 6.05"],
+          "answerText": "$\\text{H}_2 + 0.5(\\text{O}_2+3.76\\text{N}_2) \\to \\text{H}_2\\text{O} + 1.88\\text{N}_2 \\implies \\text{AFR} = \\frac{0.5(32+3.76\\times 28)}{2.016} \\approx$ **34.2**\n$\\text{NH}_3 + 0.75(\\text{O}_2+3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O} + 3.32\\text{N}_2 \\implies \\text{AFR} \\approx$ **6.05**",
+          "easyNote": "분자량(수소 약 2, 암모니아 17, 공기 1몰 산소 기준 137.3)을 반응 계수대로 나누기만 하면 됩니다."
+        },
+        {
+          "title": "② 수업 기반 저위발열량(LHV) 계산",
+          "keywords": ["H-H 본딩에너지 240 kJ/mol", "÷ 2 g/mol = 120 MJ/kg", "NH3 = 18.6 MJ/kg"],
+          "answerText": "수소 = H-H **본딩에너지(240 kJ/mol)** ÷ 분자량(2 g/mol) = **120 MJ/kg**(질량당 최고). 암모니아 = **18.6 MJ/kg**(알코올보다 낮음).",
+          "easyNote": "수소는 질량이 2g밖에 안 될 만큼 엄청 가벼워서, 1kg당 에너지를 재면 휘발유보다 약 3배나 높게 나옵니다."
+        },
+        {
+          "title": "③ 수소 PFI 체적효율 저하(`29.6%`) & 확산속도비(`√8`)",
+          "keywords": ["몰분율 1/3.38 ≈ 29.6%(~30%)", "출력 반감", "√(M_CH4/M_H2) = √8"],
+          "answerText": "수소 혼합기 총 몰수(`1+0.5+1.88=3.38`) 중 수소 비율 $1/3.38 \\approx$ **29.6%** → 포트분사 시 흡기 공기 약 30% 밀어내 출력 반감. 기체 분자 운동론($E_k \\propto T$)으로 $v_{\\text{H}_2}/v_{\\text{CH}_4} = \\sqrt{16/2} = \\sqrt{8}$배 확산(DI 누설 원인).",
+          "easyNote": "가벼운 수소가 입구(포트)에서 부피의 30%나 자리를 차지해 공기가 못 들어와서 힘이 반으로 줄고, 너무 빨라서 인젝터 틈새로 잘 샙니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m1-4-b1",
+          "focus": "prompt",
+          "graphId": "g17",
+          "boardNote": "24 기말 기출 · 정량 계산 4종 세트",
+          "marks": [],
+          "speech": "5-1번은 2024년 기출 정량 계산 문제입니다. 이건 외우는 게 아니라, 반응식 두 개만 써 놓고 숫자 네 개를 차례대로 끌어내는 문제라 원리만 알면 계산 실수 없이 만점을 받습니다.",
+          "audio": "./audio/lecture/lec-m1-4-b1.mp3"
+        },
+        {
+          "id": "lec-m1-4-b2",
+          "focus": "flow",
+          "graphId": "g17",
+          "boardNote": "반응식 → AFR(34.2/6.05) · 240÷2=120 · 1/3.38=30% · √8",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "AFR 34.2" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "120 MJ/kg" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "출력 반감" }
+          ],
+          "speech": "흐름을 보면 반응식에서 산소 계수만 맞추면 이론공연비가 나오고, 반응식 왼쪽 계수를 다 더하면 PFI 체적 점유율 29.6퍼센트가 바로 나옵니다. 하나씩 차근차근 확인합시다.",
+          "audio": "./audio/lecture/lec-m1-4-b2.mp3"
+        },
+        {
+          "id": "lec-m1-4-b3",
+          "focus": "step-0",
+          "graphId": "g17",
+          "boardNote": "① H2(0.5 O2) → AFR 34.2 / NH3(0.75 O2) → AFR 6.05",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "34.2" },
+            { "scope": "step", "index": 0, "type": "highlight", "target": "6.05" }
+          ],
+          "speech": "첫 번째, 화학양론 반응식입니다. 수소 1몰에는 산소가 0.5몰 필요하므로, 공기 질량에 0.5를 곱하고 수소 분자량 2.016으로 나누면 이론공연비 34.2가 나옵니다. 암모니아는 수소가 3개 있어 산소가 0.75몰 필요하고, 분자량 17.03으로 나누면 약 6.05가 됩니다.",
+          "audio": "./audio/lecture/lec-m1-4-b3.mp3"
+        },
+        {
+          "id": "lec-m1-4-b4",
+          "focus": "step-1",
+          "graphId": "g17",
+          "boardNote": "② 본딩에너지 240 kJ/mol ÷ 2 g/mol = 120 MJ/kg vs 18.6",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "본딩에너지(240 kJ/mol)" },
+            { "scope": "step", "index": 1, "type": "underline", "target": "120 MJ/kg" }
+          ],
+          "speech": "두 번째, 발열량 계산입니다. 교수님이 수업 마지막 클립에서 직접 푸신 것처럼, 수소 결합 에너지 240킬로줄 퍼 몰을 수소 분자량 2그램 퍼 몰로 나누면 120메가줄 퍼 킬로그램이 됩니다. 반면 암모니아는 18.6메가줄로 훨씬 낮습니다.",
+          "audio": "./audio/lecture/lec-m1-4-b4.mp3"
+        },
+        {
+          "id": "lec-m1-4-b5",
+          "focus": "step-2",
+          "graphId": "g17",
+          "boardNote": "③ 몰분율 1/3.38 ≈ 29.6% 출력 반감 · 확산비 √(16/2) = √8",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "흡기 공기 약 30% 밀어내 출력 반감" },
+            { "scope": "step", "index": 2, "type": "check", "target": "배 확산(DI 누설 원인)" }
+          ],
+          "speech": "세 번째, PFI 체적 점유와 확산비입니다. 수소 반응식 왼쪽 몰수를 다 더하면 1 더하기 0.5 더하기 1.88, 총 3.38몰입니다. 여기서 수소가 1몰, 즉 약 29.6퍼센트를 차지하니 포트분사를 하면 공기가 30퍼센트 밀려나 출력이 반 토막 납니다. 마지막으로 같은 온도에서 분자 운동에너지가 같으므로 속도비는 분자량 역수의 제곱근, 즉 메탄 16 나누기 수소 2의 루트인 루트 8배가 된다고 마무리하세요.",
+          "audio": "./audio/lecture/lec-m1-4-b5.mp3"
+        }
+      ]
+    },
+    {
+      "id": "lec-m1-2",
+      "subQuestionId": "m1-2",
+      "majorId": "m1",
+      "majorTitle": "대문항 5. 필수 정량 · 사이클 · 스월",
+      "label": "5-2",
+      "probTier": "S",
+      "probLabel": "🔴 매우 높음 S · 선박 직결",
+      "title": "Otto vs Diesel 효율식 · 동일 R_c vs 동일 P_max(p.89)",
+      "graphIds": ["g02"],
+      "flowPoints": [
+        "**효율식:** 두 식 모두 분모 압축비 지수는 반드시 **$(k-1)$** (단, Diesel엔 단절비 $\\beta = V_3/V_2$ 항 추가)",
+        "**동일 압축비($R_c$):** $\\beta > 1$이므로 **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$** (예혼합↑ 시 효율↑)",
+        "**동일 $P_{\\max}$ 제한:** 정압 가열 면적이 더 커 **$\\text{W}_{\\text{Diesel}} > \\text{W}_{\\text{Dual}} > \\text{W}_{\\text{Otto}}$**"
+      ],
+      "answerSteps": [
+        {
+          "title": "① 이상 열효율 식 (지수 $k-1$ 엄수!)",
+          "keywords": ["지수 (k-1) 필수", "단절비 β=V3/V2 > 1"],
+          "answerText": "$\\eta_{\\text{Otto}} = 1 - \\frac{1}{R_c^{k-1}}$, $\\qquad \\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$ (압축비 $R_c=V_1/V_2$, 단절비 $\\beta=V_3/V_2>1$)",
+          "easyNote": "오토 식에 디젤은 [ ] 대괄호 항 하나가 더 붙고, 압축비 지수는 k가 아니라 반드시 (k-1)이라는 점이 가장 중요합니다."
+        },
+        {
+          "title": "② 좌측: 동일 압축비($R_c$) 조건 → **Otto 우세**",
+          "keywords": ["β > 1 → 대괄호 > 1", "η_Otto > η_Dual > η_Diesel"],
+          "answerText": "$\\beta > 1$일 때 대괄호 항이 `1`보다 크므로 **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$**. (디젤에서 예혼합 비율↑ 시 Otto에 근접해 열효율 상승).",
+          "easyNote": "압축비가 똑같다면, 피스톤이 가장 위에 모여 있을 때 한 방에 열을 다 넣는 정적(Otto) 방식이 팽창 효율이 제일 좋습니다."
+        },
+        {
+          "title": "③ 우측: 최고 압력($P_{\\max}$) 제한 조건 → **Diesel 면적(일) 우세**",
+          "keywords": ["Otto 즉시 P_max 상한 도달", "Diesel 정압 가열", "P-V 선도 면적(순일) 우세"],
+          "answerText": "$P_{\\max}$ 고정 시 Otto는 정적 상승하다 즉시 $P_{\\max}$ 상한에 막혀 열공급 제약. Diesel은 피스톤 하강 중 **정압 가열($P=P_{\\max}$)**로 추가 열을 공급해 **$P\\text{-}V$ 선도 면적(순일)이 더 큼**($W_{\\text{Diesel}} > W_{\\text{Otto}}$).",
+          "easyNote": "최대 압력 제한선이 그어져 있을 땐, 정압으로 천장을 쭉 긁고 가는 디젤 그래프 안쪽 넓이가 오토보다 훨씬 넓습니다."
+        }
+      ],
+      "beats": [
+        {
+          "id": "lec-m1-2-b1",
+          "focus": "prompt",
+          "graphId": "g02",
+          "boardNote": "p.89 좌(동일 R_c) vs 우(동일 P_max) 비교",
+          "marks": [],
+          "speech": "마지막 12강, 5-2번 오토와 디젤 사이클 열효율 비교입니다. 왼쪽 그래프는 압축비가 같을 때고, 오른쪽 그래프는 최고 압력 피맥스가 같을 때인데, 조건이 바뀔 때마다 승자가 정반대로 뒤집힙니다.",
+          "audio": "./audio/lecture/lec-m1-2-b1.mp3"
+        },
+        {
+          "id": "lec-m1-2-b2",
+          "focus": "flow",
+          "graphId": "g02",
+          "boardNote": "지수 (k-1) 확인 · 조건에 따라 대소가 정반대!",
+          "marks": [
+            { "scope": "flow", "index": 0, "type": "check", "target": "반드시" },
+            { "scope": "flow", "index": 1, "type": "highlight", "target": "예혼합↑ 시 효율↑" },
+            { "scope": "flow", "index": 2, "type": "underline", "target": "정압 가열 면적이 더 커" }
+          ],
+          "speech": "공식에서 지수 케이 마이너스 일을 절대 틀리지 마시고, 문제에 주어진 조건이 동일 압축비인지, 아니면 최고 압력 제한인지부터 먼저 구분하세요.",
+          "audio": "./audio/lecture/lec-m1-2-b2.mp3"
+        },
+        {
+          "id": "lec-m1-2-b3",
+          "focus": "step-0",
+          "graphId": "g02",
+          "boardNote": "① 효율식: 오토·디젤 모두 지수 (k-1) 엄수 (k 쓰면 0점!)",
+          "marks": [
+            { "scope": "step", "index": 0, "type": "highlight", "target": "압축비" }
+          ],
+          "speech": "만점 답안 첫째, 이상 열효율 식 두 개를 씁니다. 오토는 1 마이너스 알씨의 케이 마이너스 일 승분의 1이고, 디젤은 거기에 단절비 베타가 들어간 대괄호 항을 곱합니다. 분모의 지수를 케이 마이너스 일 대신 그냥 케이로 적으면 무조건 0점이니 꼭 확인하세요.",
+          "audio": "./audio/lecture/lec-m1-2-b3.mp3"
+        },
+        {
+          "id": "lec-m1-2-b4",
+          "focus": "step-1",
+          "graphId": "g02",
+          "boardNote": "② 동일 R_c(좌측): 대괄호 > 1 → Otto > Dual > Diesel",
+          "marks": [
+            { "scope": "step", "index": 1, "type": "highlight", "target": "대괄호 항이" },
+            { "scope": "step", "index": 1, "type": "underline", "target": "열효율 상승" }
+          ],
+          "speech": "둘째, 왼쪽 그래프인 동일 압축비 조건입니다. 단절비 베타가 1보다 크면 대괄호 값이 항상 1보다 커져서 빼지는 값이 커집니다. 따라서 같은 압축비에선 오토가 효율이 제일 높고, 듀얼, 디젤 순입니다. 그래서 디젤에서도 예혼합 비율이 커지면 오토에 가까워져 효율이 오릅니다.",
+          "audio": "./audio/lecture/lec-m1-2-b4.mp3"
+        },
+        {
+          "id": "lec-m1-2-b5",
+          "focus": "step-2",
+          "graphId": "g02",
+          "boardNote": "③ 동일 P_max(우측): Diesel 정압 가열 P-V 면적이 더 큼 (완강!)",
+          "marks": [
+            { "scope": "step", "index": 2, "type": "highlight", "target": "상한에 막혀 열공급 제약" },
+            { "scope": "step", "index": 2, "type": "check", "target": "로 추가 열을 공급해" }
+          ],
+          "speech": "셋째, 오른쪽 그래프인 최고 압력 피맥스 제한 조건입니다. 엔진 내구성 때문에 피맥스 상한선을 정해놓으면, 오토는 정적 가열로 수직 상승하다 금방 천장에 부딪혀 열을 더 못 넣습니다. 반면 디젤은 피스톤이 내려가는 동안 정압으로 계속 열을 공급하므로 피브이 선도 안쪽 면적, 즉 순일과 효율이 디젤 쪽이 더 크다고 적으면 만점입니다. 핵심 12강 완강을 축하드립니다!",
+          "audio": "./audio/lecture/lec-m1-2-b5.mp3"
+        }
+      ]
+    }
+  ]
+}

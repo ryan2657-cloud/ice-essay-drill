@@ -3,7 +3,7 @@ import { loadState, saveState } from './storage.js';
 
 let examData = null;
 let state = loadState();
-let activeImageIndexByMajor = {};
+let activeImageIndexBySub = {};
 let revealedHints = {}; // { [graphKey]: Set<number> }
 let derivationStepsShown = {}; // { [derivId]: number }
 let activeGraphCategory = 'all';
@@ -214,6 +214,56 @@ function renderSummaryStrip() {
 
 function renderGradingPanelHtml(sq) {
   const checkedCount = (sq.rubric || []).filter((r) => state.rubricChecks[r.id]).length;
+  const flowItems =
+    Array.isArray(sq.flowPoints) && sq.flowPoints.length
+      ? sq.flowPoints
+      : String(sq.hintLogicFlow || '')
+          .split(/\s*\/\s*/)
+          .filter(Boolean);
+  const answerSteps = Array.isArray(sq.answerSteps) ? sq.answerSteps : [];
+
+  const flowHtml = flowItems.length
+    ? `<div class="principle-list">
+        ${flowItems
+          .map(
+            (pt, idx) => `
+          <div class="principle-item">
+            <span class="principle-num">${idx + 1}</span>
+            <div class="principle-text">${formatRichText(pt)}</div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>`
+    : `<div class="principle-text">${formatRichText(sq.hintLogicFlow)}</div>`;
+
+  const stepsHtml = answerSteps.length
+    ? `<div class="exam-step-list">
+        ${answerSteps
+          .map(
+            (st) => `
+          <div class="exam-step-card">
+            <div class="exam-step-title">${formatRichText(st.title)}</div>
+            ${
+              Array.isArray(st.keywords) && st.keywords.length
+                ? `<div class="kw-chip-list">
+                    ${st.keywords.map((kw) => `<span class="kw-chip">🔑 ${kw}</span>`).join('')}
+                  </div>`
+                : ''
+            }
+            <div class="exam-step-body">${formatRichText(st.answerText)}</div>
+            ${
+              st.easyNote
+                ? `<div class="exam-easy-note">💡 <strong>쉬운 이해:</strong> ${formatRichText(st.easyNote)}</div>`
+                : ''
+            }
+          </div>
+        `
+          )
+          .join('')}
+      </div>`
+    : `<div class="exam-step-body">${formatRichText(sq.shortAnswer || sq.modelAnswer)}</div>`;
+
   return `
     <div class="grading-head">
       <span class="badge badge-accent">채점 · 모범답안</span>
@@ -228,16 +278,18 @@ function renderGradingPanelHtml(sq) {
     </div>
 
     <div class="hint-box">
-      <strong>② 인과 흐름 뼈대</strong><br />
-      ${formatRichText(sq.hintLogicFlow)}
+      <strong>② 핵심 원리 · 한눈에 보는 인과 흐름</strong>
+      ${flowHtml}
     </div>
 
     <div class="hint-box model-answer">
-      <strong>③ 시험지 최소 답안 (개조식 · 핵심 3키워드)</strong><br /><br />
-      ${formatRichText(sq.shortAnswer || sq.modelAnswer)}
+      <strong>③ 시험지 핵심 답안 (단계별 정리)</strong>
+      ${stepsHtml}
       ${
-        sq.shortAnswer
-          ? `<details class="detail-answer"><summary>📖 상세 만점 해설 참고하기</summary><div class="detail-answer-body">${formatRichText(sq.modelAnswer)}</div></details>`
+        sq.modelAnswer
+          ? `<details class="detail-answer"><summary>📖 상세 만점 해설 · 한줄 개조식 참고하기</summary><div class="detail-answer-body">${
+              sq.shortAnswer ? `<div style="margin-bottom:10px;"><strong>[한줄 개조식 요약]</strong><br />${formatRichText(sq.shortAnswer)}</div>` : ''
+            }<div><strong>[원문 만점 해설]</strong><br />${formatRichText(sq.modelAnswer)}</div></div></details>`
           : ''
       }
     </div>
@@ -303,7 +355,11 @@ function renderExamTab() {
     .join('');
 
   const imgs = (activeMajor.imageIds || []).map(getGraphById).filter(Boolean);
-  const imgIdx = Math.min(activeImageIndexByMajor[activeMajor.id] || 0, Math.max(0, imgs.length - 1));
+  if (activeImageIndexBySub[sq.id] === undefined && sq.primaryGraphId) {
+    const matchIdx = imgs.findIndex((g) => g.id === sq.primaryGraphId);
+    activeImageIndexBySub[sq.id] = matchIdx >= 0 ? matchIdx : 0;
+  }
+  const imgIdx = Math.min(activeImageIndexBySub[sq.id] || 0, Math.max(0, imgs.length - 1));
   const curImg = imgs[imgIdx];
 
   const imgTabsHtml =
@@ -373,6 +429,7 @@ function renderExamTab() {
           <div class="exam-image-stage">
             <img src="./images/${curImg.file}" alt="${curImg.title}" id="active-exam-img" title="탭하면 크게 확대" />
           </div>
+          ${sq.graphGuide ? `<div class="graph-guide">${formatRichText(sq.graphGuide)}</div>` : ''}
         </div>
       </div>
     `
@@ -427,7 +484,7 @@ function renderExamTab() {
       const nextIdx = Number(btn.dataset.imgIdx);
       const nextImg = imgs[nextIdx];
       if (!nextImg) return;
-      activeImageIndexByMajor[activeMajor.id] = nextIdx;
+      activeImageIndexBySub[sq.id] = nextIdx;
       container.querySelectorAll('[data-img-idx]').forEach((b) => {
         b.classList.toggle('active', Number(b.dataset.imgIdx) === nextIdx);
       });
@@ -467,7 +524,7 @@ function renderExamTab() {
   });
 
   byId('active-exam-img')?.addEventListener('click', () => {
-    const currentIdx = Math.min(activeImageIndexByMajor[activeMajor.id] || 0, Math.max(0, imgs.length - 1));
+    const currentIdx = Math.min(activeImageIndexBySub[sq.id] || 0, Math.max(0, imgs.length - 1));
     openLightbox(imgs[currentIdx]);
   });
 

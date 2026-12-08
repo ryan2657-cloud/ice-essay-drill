@@ -1,20 +1,18 @@
 # HANDOFF — ice-essay-drill
 
 ## 1. 목표 및 현재 상태
-- 태블릿 반화면 보기·채점 전용 내연기관 기말고사 훈련 웹앱(`C:\dev\ice-essay-drill`) 구축 및 GitHub Pages 배포 완료.
-- 출제확률 순(`🔥 최상 S+` → `🔴 매우 높음 S` → `🟠 높음 A`) 17세부문항·6유도·16그래프 선별 및 17문항 전체 **개조식 명사형 실전 최소 답안(`shortAnswer`, 2~4줄·핵심 3키워드 강조)** 적용 완료.
+- 내연기관 기말고사 훈련 웹앱(`C:\dev\ice-essay-drill`) 메인 시험지 앱과 `S+`~`S` AI 인강 모두 단계별 카드 UI로 가독성 통일 및 로컬 검증 완료(GitHub `main` 반영 승인 대기).
 
 ## 2. 핵심 결정 사항
-- 채점 화면 ③번에 **시험지 최소 답안(개조식 · 핵심 3키워드)**을 기본 노출하고, 기존 장문 모범답안(`modelAnswer`)은 접이식(`<details>`)으로 보존.
-- 감점 방지 필수 수식·기호·영문 전공 용어 및 인과 화살표(`→`)는 최소 답안에도 빠짐없이 유지.
+- **메인 앱 가독성 개편:** [ice-final-exam.json](file:///c:/dev/ice-essay-drill/public/data/ice-final-exam.json) 전체 17개 세부문항에 `flowPoints`와 `answerSteps`(`title`·`🔑 keywords`·`answerText`·`💡 easyNote`) 추가, [app.js](file:///c:/dev/ice-essay-drill/public/js/app.js)에서 번호 카드·단계 카드 UI로 렌더링(원문 개조식·만점 해설은 `<details>`로 유지).
+- **인강 플레이어 개선:** [serve.mjs](file:///c:/dev/ice-essay-drill/scripts/serve.mjs) HTTP `206 Partial Content` 탐색 + `⏪ -5초`/`⏩ +5초`/탐색 바/`▶ 이어듣기` + 60개 `+0%` 음성 완료.
 
 ## 3. 변경된 파일
-- `public/data/ice-final-exam.json`, `public/js/app.js`, `public/styles.css`
-- `scripts/check.mjs`, `HANDOFF.md`
+- `public/data/ice-final-exam.json`, `public/js/app.js`, `public/styles.css`, `scripts/check.mjs`, `HANDOFF.md`
+- 기존 미커밋 유지: `public/index.html`, `public/lecture.html`, `public/data/ice-lecture.json`, `public/audio/lecture/*.mp3` (60개), `scripts/generate-lecture-audio.py`, `scripts/serve.mjs`, `강의실행.bat`
 
 ## 4. 막힌 문제 / 주의사항
-- GitHub Pages URL: `https://ryan2657-cloud.github.io/ice-essay-drill/`
-- `10_p202_저압EGR_배관구성도.png` 원본 슬라이드 하단 오타 주의 배지 자동 표시됨.
+- GitHub Pages URL: `https://ryan2657-cloud.github.io/ice-essay-drill/` (`.github/workflows/pages.yml` 자동 배포 때문에 `main` 푸시 전 사용자 승인 필요).
 
 ## 5. 다음 할 일
-1. 태블릿 반화면에 앱(`https://ryan2657-cloud.github.io/ice-essay-drill/`)을 띄우고 `🔥 최상 S+` 문항부터 개조식 최소 답안 기준으로 손풀이·채점 진행.
+1. 사용자 승인 후 `main` 커밋·푸시하여 GitHub Pages 반영.

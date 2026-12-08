@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내연기관 기말 S+~S 핵심 AI 인강</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --studio-bg: #0b1220;
+      --studio-surface: #162033;
+      --studio-surface-2: #22304a;
+      --studio-border: rgba(148, 163, 184, 0.22);
+      --studio-text: #f8fafc;
+      --studio-muted: #94a3b8;
+
+      --slide-bg: #ffffff;
+      --slide-subtle: #f8fafc;
+      --slide-border: #e2e8f0;
+      --slide-text: #0f172a;
+      --slide-muted: #475569;
+
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+
+      --correct: #059669;
+      --correct-bg: #ecfdf5;
+      --trap: #b45309;
+      --trap-bg: #fffbeb;
+
+      --radius: 13px;
+      --shadow-lg: 0 18px 42px rgba(2, 6, 23, 0.5);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input { font: inherit; }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 12px 16px;
+      gap: 9px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #dc2626, #ea580c);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-stat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: var(--studio-surface-2);
+      border: 1px solid var(--studio-border);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: var(--studio-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover { background: #2f4263; }
+    .btn-ghost[aria-expanded="true"] { background: #1d4ed8; border-color: #60a5fa; }
+
+    /* Drawers */
+    .drawer-panel {
+      background: var(--studio-surface);
+      border: 1px solid var(--studio-border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+    }
+    .drawer-panel.hidden { display: none; }
+
+    .filter-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .filter-title { font-size: 0.84rem; font-weight: 700; }
+    .filter-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn-mini {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: #334155; }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 7px;
+    }
+
+    .chapter-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: rgba(11, 18, 32, 0.6);
+      border: 1px solid var(--studio-border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chapter-chip.checked { background: rgba(37, 99, 235, 0.2); border-color: #60a5fa; }
+    .chapter-chip input { margin-top: 3px; accent-color: #3b82f6; width: 15px; height: 15px; flex-shrink: 0; }
+    .chapter-chip-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .chapter-chip-name { font-size: 0.81rem; font-weight: 700; line-height: 1.3; }
+    .chapter-chip-meta { font-size: 0.72rem; color: var(--studio-muted); }
+
+    .outline-panel { max-height: 250px; overflow-y: auto; }
+    .outline-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+
+    .outline-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      text-align: left;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(11, 18, 32, 0.55);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .outline-item:hover { border-color: #60a5fa; color: #ffffff; }
+    .outline-item.current { background: rgba(37, 99, 235, 0.28); border-color: #60a5fa; color: #ffffff; font-weight: 700; }
+
+    .outline-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .outline-tag.splus { background: #dc2626; color: #ffffff; }
+    .outline-tag.s { background: #ea580c; color: #ffffff; }
+    .outline-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Progress Bar */
+    .progress-track { width: 100%; height: 5px; border-radius: 999px; background: var(--studio-surface-2); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #3b82f6, #10b981); transition: width 0.25s ease; }
+
+    /* Chalkboard Stage */
+    .stage-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--slide-bg);
+      color: var(--slide-text);
+      border-radius: 15px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    .stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 15px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--slide-border);
+    }
+
+    .stage-meta-left { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .stage-meta-right { display: flex; align-items: center; gap: 6px; }
+
+    .tier-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .tier-badge.splus { background: #dc2626; color: #ffffff; }
+    .tier-badge.s { background: #ea580c; color: #ffffff; }
+
+    .slide-chapter-label { font-size: 0.81rem; font-weight: 700; color: #334155; }
+
+    .board-note-pill {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #e0e7ff;
+      border: 1px solid #c7d2fe;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .board-note-pill.hidden { display: none; }
+
+    .audio-source-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .audio-source-badge.fallback { background: #e2e8f0; color: #475569; }
+
+    .stage-phase-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .stage-phase-badge.live { background: #dbeafe; color: #1d4ed8; }
+    .stage-phase-badge.waiting { background: #fef3c7; color: #b45309; }
+
+    .stage-body {
+      padding: 14px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* Visual Chalkboard Marks */
+    .chalk-ul {
+      font-weight: 800;
+      color: #0f172a;
+      background: rgba(37, 99, 235, 0.08);
+      border-bottom: 3px solid #2563eb;
+      padding: 0 3px 1px;
+      border-radius: 3px 3px 0 0;
+      animation: chalkFade 0.25s ease-out;
+    }
+
+    .chalk-hl {
+      background: linear-gradient(transparent 24%, #fef08a 24%);
+      color: #0f172a;
+      padding: 0 4px;
+      border-radius: 3px;
+      font-weight: 800;
+      animation: chalkFade 0.25s ease-out;
+    }
+
+    .chalk-check {
+      display: inline;
+      font-weight: 800;
+      color: #065f46;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 1px 6px 1px 4px;
+      border-radius: 6px;
+      animation: chalkPop 0.26s ease-out;
+    }
+    .chalk-check .check-icon {
+      display: inline-block;
+      color: #059669;
+      font-weight: 900;
+      margin-right: 3px;
+    }
+
+    .chalk-strike {
+      color: #b91c1c;
+      background: #fee2e2;
+      padding: 1px 5px;
+      border-radius: 4px;
+      text-decoration: line-through;
+      text-decoration-color: #dc2626;
+      text-decoration-thickness: 2.5px;
+    }
+
+    .chalk-fix {
+      display: inline-block;
+      margin: 0 3px 0 5px;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.85em;
+      font-weight: 800;
+      text-decoration: none;
+      vertical-align: baseline;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+      animation: chalkPop 0.28s ease-out;
+    }
+
+    @keyframes chalkPop {
+      0% { opacity: 0; transform: translateY(-3px) scale(0.94); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes chalkFade {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    .concept-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .btn-reveal-all {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-reveal-all:hover { background: #f1f5f9; }
+
+    .chalk-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .chalk-grid.spotlight-active .chalk-card:not(.is-focused) { opacity: 0.54; }
+
+    .chalk-card {
+      border-radius: 12px;
+      border: 2px solid var(--slide-border);
+      background: var(--slide-subtle);
+      padding: 11px 14px;
+      cursor: pointer;
+      transition: opacity 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .chalk-card:hover { opacity: 1 !important; border-color: #93c5fd; }
+    .chalk-card.is-focused {
+      opacity: 1;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .chalk-card.answer-card.is-focused {
+      border-color: #059669;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.14);
+    }
+
+    .chalk-card.trap-card { border-color: #fde68a; background: var(--trap-bg); }
+    .chalk-card.trap-card.is-focused {
+      border-color: #d97706;
+      background: #fef3c7;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+    }
+
+    .block-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+    .answer-card .block-label { color: #047857; }
+    .trap-card .block-label { color: var(--trap); }
+
+    .pointer-pill {
+      display: none;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.69rem;
+      font-weight: 800;
+    }
+    .answer-card .pointer-pill { background: #059669; }
+    .trap-card .pointer-pill { background: #d97706; }
+    .chalk-card.is-focused .pointer-pill { display: inline-flex; align-items: center; }
+
+    .prompt-text {
+      margin: 0 0 9px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+
+    /* Graph box inside prompt card */
+    .lecture-graph-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      padding: 8px 10px;
+    }
+
+    .graph-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .graph-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+    .graph-tab-btn {
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .graph-tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .graph-zoom-hint {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .lecture-graph-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .lecture-graph-img {
+      max-width: 100%;
+      max-height: 36vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      cursor: zoom-in;
+      display: block;
+    }
+
+    .graph-warning {
+      margin-top: 6px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .graph-guide-line {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 0.79rem;
+      color: #334155;
+      line-height: 1.48;
+    }
+
+    /* Flow points & Short answer */
+    .facts-list, .trap-list {
+      margin: 4px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #1e293b;
+      line-height: 1.56;
+    }
+    .fact-item.is-checked { border-color: #6ee7b7; background: #f0fdf4; }
+
+    .fact-bullet {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .fact-item.is-checked .fact-bullet { background: #059669; color: #ffffff; }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-card {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: #34d399;
+    }
+
+    .step-card.is-active-step {
+      border-color: #059669;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .step-live-tag {
+      display: none;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #059669;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .step-card.is-active-step .step-live-tag {
+      display: inline-block;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .keyword-chip {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+    }
+
+    .step-answer-text {
+      font-size: 0.9rem;
+      color: #0f172a;
+      line-height: 1.65;
+    }
+
+    .step-answer-text strong {
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .step-easy-note {
+      margin-top: 7px;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: #eff6ff;
+      border-left: 3px solid #3b82f6;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      line-height: 1.5;
+    }
+
+    .raw-model-details {
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px dashed #94a3b8;
+    }
+
+    .raw-model-details summary {
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .raw-model-body {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.68;
+    }
+
+    .trap-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #fde68a;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.56;
+    }
+
+    .rubric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .rubric-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .rubric-pill.zero-risk {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.86em;
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+    }
+
+    .math-block {
+      margin: 6px 0;
+      overflow-x: auto;
+    }
+
+    /* Live Caption Strip */
+    .caption-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      background: #111b2e;
+      border: 1px solid var(--studio-border);
+      border-radius: 12px;
+      min-height: 46px;
+    }
+
+    .voice-indicator { display: inline-flex; align-items: center; gap: 3px; height: 18px; flex-shrink: 0; }
+    .voice-indicator span { display: block; width: 3px; height: 6px; border-radius: 999px; background: #64748b; }
+    .voice-indicator.active span { background: #38bdf8; animation: eqPulse 0.8s ease-in-out infinite; }
+    .voice-indicator.active span:nth-child(2) { animation-delay: 0.16s; }
+    .voice-indicator.active span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 5px; }
+      50% { height: 17px; }
+    }
+
+    .caption-text { flex: 1; font-size: 0.89rem; font-weight: 600; color: #f1f5f9; line-height: 1.48; }
+
+    .voice-meta-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Controls Dock */
+    .controls-dock {
+      position: sticky;
+      bottom: 8px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      background: rgba(22, 32, 51, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55);
+    }
+
+    .controls-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .seek-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 2px;
+    }
+
+    .seek-bar {
+      flex: 1;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      height: 5px;
+    }
+
+    .time-display {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+      min-width: 74px;
+      text-align: right;
+    }
+
+    .btn-ctrl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-surface-2);
+      color: var(--studio-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ctrl:hover:not(:disabled) { background: #2f4263; }
+    .btn-ctrl:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-play {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
+      min-width: 106px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+    .btn-play.is-playing { background: linear-gradient(135deg, #d97706, #b45309); border-color: #fbbf24; }
+
+    .btn-tts.is-on { background: rgba(16, 185, 129, 0.2); border-color: #34d399; color: #a7f3d0; }
+    .btn-tts.is-off { background: rgba(239, 68, 68, 0.18); border-color: #f87171; color: #fecaca; }
+
+    .speed-group { display: inline-flex; border-radius: 9px; overflow: hidden; border: 1px solid var(--studio-border); background: var(--studio-bg); }
+    .btn-speed { padding: 6px 8px; border: none; background: transparent; color: #cbd5e1; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .btn-speed.active { background: #2563eb; color: #ffffff; }
+
+    .pause-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid var(--studio-border);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pause-toggle-label input { width: 14px; height: 14px; accent-color: #f59e0b; }
+
+    .empty-state { margin: auto; text-align: center; padding: 34px 18px; max-width: 480px; color: #334155; }
+    .empty-state h2 { margin: 0 0 8px; font-size: 1.12rem; color: #0f172a; }
+    .empty-state p { margin: 0 0 12px; font-size: 0.88rem; color: #475569; }
+
+    /* Lightbox Dialog */
+    dialog.lightbox-modal {
+      width: min(94vw, 960px);
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.65);
+    }
+    dialog.lightbox-modal::backdrop { background: rgba(2, 6, 23, 0.76); }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .lightbox-title { margin: 0; font-size: 0.94rem; font-weight: 800; }
+    .lightbox-body {
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      overflow: auto;
+      max-height: 80vh;
+    }
+    .lightbox-body img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      cursor: zoom-out;
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 6px 8px 14px; }
+      .stage-body { padding: 12px 11px 15px; }
+      .slide-title { font-size: 1.06rem; }
+      .lecture-graph-img { max-height: 30vh; }
+      .controls-dock { justify-content: center; }
+      .controls-group { justify-content: center; width: 100%; }
+      .voice-meta-tag { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .brand-title { font-size: 0.88rem; }
+      .btn-ctrl { padding: 6px 9px; font-size: 0.78rem; }
+      .btn-play { min-width: 92px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">S+~S AI 인강</span>
+        <h1 class="brand-title" id="lectureTitle">내연기관 기말 S+~S 핵심 AI 인강</h1>
+      </div>
+      <div class="topbar-right">
+        <span class="pill-stat" id="slideCounter">로딩 중...</span>
+        <button type="button" class="btn-ghost" id="btnToggleFilter" aria-expanded="false">단원 필터</button>
+        <button type="button" class="btn-ghost" id="btnToggleOutline" aria-expanded="false">목차</button>
+        <a href="./index.html" class="btn-ghost">📝 시험지</a>
+      </div>
+    </header>
+
+    <!-- Major Question Filter Drawer -->
+    <section class="drawer-panel hidden" id="filterPanel" aria-label="대문항 필터">
+      <div class="filter-header">
+        <span class="filter-title">재생할 범위 선택 (출제 확률 최상 S+ → 매우 높음 S)</span>
+        <div class="filter-actions">
+          <button type="button" class="btn-mini" id="btnSelectAll">전체 12강</button>
+          <button type="button" class="btn-mini" id="btnSelectSPlus">🔥 S+만 (9)</button>
+          <button type="button" class="btn-mini" id="btnSelectSOnly">🔴 S만 (3)</button>
+          <button type="button" class="btn-mini" id="btnDeselectAll">전체 해제</button>
+        </div>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <!-- Outline Drawer -->
+    <section class="drawer-panel outline-panel hidden" id="outlinePanel" aria-label="강의 목차">
+      <div class="outline-list" id="outlineList"></div>
+    </section>
+
+    <!-- Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Chalkboard Stage -->
+    <main class="stage-wrapper">
+      <div class="stage-meta">
+        <div class="stage-meta-left">
+          <span class="tier-badge splus" id="slideTierBadge">준비</span>
+          <span class="slide-chapter-label" id="slideChapterLabel">강의 데이터를 불러오는 중...</span>
+          <span class="board-note-pill hidden" id="boardNotePill"></span>
+        </div>
+        <div class="stage-meta-right">
+          <span class="audio-source-badge" id="audioSourceBadge">SunHi AI 강사</span>
+          <span class="stage-phase-badge" id="stagePhaseBadge">대기</span>
+        </div>
+      </div>
+      <div class="stage-body" id="stageBody">
+        <div class="empty-state">
+          <h2>강의 데이터를 불러오고 있습니다...</h2>
+          <p>잠시만 기다려 주세요.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Live Subtitle Bar -->
+    <div class="caption-bar" aria-live="polite">
+      <div class="voice-indicator" id="voiceIndicator" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="caption-text" id="captionText">▶ 재생을 누르면 S+~S 핵심 12문항의 실제 인강 해설과 만점 해설 답안·핵심 키워드 강조가 순서대로 진행됩니다.</div>
+      <span class="voice-meta-tag" id="voiceMetaTag">SunHi AI 강사</span>
+    </div>
+
+    <!-- Player Controls -->
+    <nav class="controls-dock" aria-label="강의 플레이어 컨트롤">
+      <div class="seek-row">
+        <input type="range" id="seekBar" class="seek-bar" min="0" max="100" step="0.1" value="0" aria-label="음성 구간 탐색" />
+        <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+      </div>
+      <div class="controls-group">
+        <button type="button" class="btn-ctrl" id="btnPrev" title="이전 강 (←)">◀ 이전</button>
+        <button type="button" class="btn-ctrl" id="btnSkipBack" title="5초 되감기 (D 또는 Shift+←)">⏪ -5초</button>
+        <button type="button" class="btn-ctrl btn-play" id="btnPlayPause" title="재생 / 일시정지 (Space)">▶ 재생</button>
+        <button type="button" class="btn-ctrl" id="btnSkipFwd" title="5초 넘기기 (F 또는 Shift+→)">⏩ +5초</button>
+        <button type="button" class="btn-ctrl" id="btnReplayBeat" title="현재 구간 다시 듣기 (R)">↺ 다시</button>
+        <button type="button" class="btn-ctrl" id="btnNext" title="다음 강 (→)">다음 ▶</button>
+      </div>
+
+      <div class="controls-group">
+        <button type="button" class="btn-ctrl btn-tts is-on" id="btnTtsToggle" title="음성 ON/OFF (M)">🔊 음성 ON</button>
+
+        <div class="speed-group" role="group" aria-label="재생 배속">
+          <button type="button" class="btn-speed active" data-rate="1">1.0x</button>
+          <button type="button" class="btn-speed" data-rate="1.25">1.25x</button>
+          <button type="button" class="btn-speed" data-rate="1.5">1.5x</button>
+          <button type="button" class="btn-speed" data-rate="1.75">1.75x</button>
+          <button type="button" class="btn-speed" data-rate="2">2.0x</button>
+        </div>
+
+        <label class="pause-toggle-label" title="체크하면 한 강이 끝날 때마다 멈춰서 필기할 수 있습니다.">
+          <input type="checkbox" id="chkPausePerLecture" />
+          <span>강마다 일시정지</span>
+        </label>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightboxModal" class="lightbox-modal">
+    <div class="lightbox-head">
+      <h3 class="lightbox-title" id="lightboxTitle">그래프 확대 보기</h3>
+      <button type="button" class="btn-mini" id="lightboxClose">닫기 ✕</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImg" src="" alt="확대 그래프 (탭하면 닫기)" />
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        examData: null,
+        graphMap: new Map(),
+        subQuestionMap: new Map(),
+        lectureData: null,
+        allLectures: [],
+        majorGroups: [],
+
+        selectedMajorIds: new Set(),
+        tierFilter: 'ALL', // 'ALL' | 'S+' | 'S'
+        playlist: [],
+        currentSlideIndex: 0,
+        activeGraphId: null,
+
+        isPlaying: false,
+        isPausedMidBeat: false,
+        audioEnabled: true,
+        rate: 1.0,
+        pausePerLecture: false,
+
+        currentBeatIndex: 0,
+        appliedMarks: [],
+
+        runToken: 0,
+        activeTimers: new Set(),
+        audioEl: null,
+        preloadEl: new Audio(),
+      };
+
+      state.preloadEl.preload = 'auto';
+
+      const el = {
+        lectureTitle: document.getElementById('lectureTitle'),
+        slideCounter: document.getElementById('slideCounter'),
+        btnToggleFilter: document.getElementById('btnToggleFilter'),
+        btnToggleOutline: document.getElementById('btnToggleOutline'),
+        filterPanel: document.getElementById('filterPanel'),
+        outlinePanel: document.getElementById('outlinePanel'),
+        chapterGrid: document.getElementById('chapterGrid'),
+        outlineList: document.getElementById('outlineList'),
+        btnSelectAll: document.getElementById('btnSelectAll'),
+        btnSelectSPlus: document.getElementById('btnSelectSPlus'),
+        btnSelectSOnly: document.getElementById('btnSelectSOnly'),
+        btnDeselectAll: document.getElementById('btnDeselectAll'),
+        progressFill: document.getElementById('progressFill'),
+        slideTierBadge: document.getElementById('slideTierBadge'),
+        slideChapterLabel: document.getElementById('slideChapterLabel'),
+        boardNotePill: document.getElementById('boardNotePill'),
+        audioSourceBadge: document.getElementById('audioSourceBadge'),
+        stagePhaseBadge: document.getElementById('stagePhaseBadge'),
+        stageBody: document.getElementById('stageBody'),
+        voiceIndicator: document.getElementById('voiceIndicator'),
+        captionText: document.getElementById('captionText'),
+        voiceMetaTag: document.getElementById('voiceMetaTag'),
+        btnPrev: document.getElementById('btnPrev'),
+        btnSkipBack: document.getElementById('btnSkipBack'),
+        btnPlayPause: document.getElementById('btnPlayPause'),
+        btnSkipFwd: document.getElementById('btnSkipFwd'),
+        btnReplayBeat: document.getElementById('btnReplayBeat'),
+        btnNext: document.getElementById('btnNext'),
+        seekBar: document.getElementById('seekBar'),
+        timeDisplay: document.getElementById('timeDisplay'),
+        btnTtsToggle: document.getElementById('btnTtsToggle'),
+        speedButtons: Array.from(document.querySelectorAll('.btn-speed')),
+        chkPausePerLecture: document.getElementById('chkPausePerLecture'),
+        lightboxModal: document.getElementById('lightboxModal'),
+        lightboxTitle: document.getElementById('lightboxTitle'),
+        lightboxImg: document.getElementById('lightboxImg'),
+        lightboxClose: document.getElementById('lightboxClose'),
+      };
+
+      /* ---------------- Utilities & KaTeX-Safe Mark Renderer ---------------- */
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderLatexPiece(tex, displayMode) {
+        if (window.katex && typeof window.katex.renderToString === 'function') {
+          try {
+            return window.katex.renderToString(tex, { displayMode, throwOnError: false });
+          } catch (_err) {
+            // fallback below
+          }
+        }
+        return displayMode
+          ? `<div class="math-block"><code>${escapeHtml(tex)}</code></div>`
+          : `<code>${escapeHtml(tex)}</code>`;
+      }
+
+      function applyMarksToHtmlTextNodes(html, marks) {
+        if (!Array.isArray(marks) || !marks.length) return html;
+        const parts = html.split(/(<[^>]+>)/g);
+
+        for (const mk of marks) {
+          if (!mk || !mk.target) continue;
+          const escapedTarget = escapeHtml(mk.target);
+          let replaced = false;
+
+          for (let i = 0; i < parts.length; i += 1) {
+            if (i % 2 === 1) continue; // skip HTML tags
+            const chunk = parts[i];
+            const pos = chunk.indexOf(escapedTarget);
+            if (pos === -1) continue;
+
+            let rep = escapedTarget;
+            if (mk.type === 'underline') {
+              rep = `<span class="chalk-ul">${escapedTarget}</span>`;
+            } else if (mk.type === 'highlight') {
+              rep = `<mark class="chalk-hl">${escapedTarget}</mark>`;
+            } else if (mk.type === 'check') {
+              rep = `<span class="chalk-check"><span class="check-icon">✓</span>${escapedTarget}</span>`;
+            } else if (mk.type === 'strike_fix') {
+              const fixHtml = mk.fix ? `<ins class="chalk-fix">→ ${escapeHtml(mk.fix)}</ins>` : '';
+              rep = `<del class="chalk-strike">${escapedTarget}</del>${fixHtml}`;
+            }
+
+            parts[i] = chunk.slice(0, pos) + rep + chunk.slice(pos + escapedTarget.length);
+            replaced = true;
+            break;
+          }
+          if (!replaced) {
+            // fallback if target spanned across <strong> or <code> boundaries
+            void replaced;
+          }
+        }
+        return parts.join('');
+      }
+
+      function renderRichWithMarks(rawText, marks) {
+        if (!rawText) return '';
+        const mathTokens = [];
+        const codeTokens = [];
+
+        let src = String(rawText).replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => {
+          const tok = `__MATH_TOK_${mathTokens.length}__`;
+          mathTokens.push(`<div class="math-block">${renderLatexPiece(tex.trim(), true)}</div>`);
+          return tok;
+        });
+
+        src = src.replace(/\$([^$\n]+?)\$/g, (_, tex) => {
+          const tok = `__MATH_TOK_${mathTokens.length}__`;
+          mathTokens.push(renderLatexPiece(tex.trim(), false));
+          return tok;
+        });
+
+        src = src.replace(/`([^`]+)`/g, (_, codeText) => {
+          const tok = `__CODE_TOK_${codeTokens.length}__`;
+          codeTokens.push(`<code>${escapeHtml(codeText)}</code>`);
+          return tok;
+        });
+
+        let html = escapeHtml(src)
+          .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br />');
+
+        html = applyMarksToHtmlTextNodes(html, marks);
+
+        codeTokens.forEach((rendered, idx) => {
+          html = html.replace(`__CODE_TOK_${idx}__`, rendered);
+        });
+        mathTokens.forEach((rendered, idx) => {
+          html = html.replace(`__MATH_TOK_${idx}__`, rendered);
+        });
+        return html;
+      }
+
+      /* ---------------- Timers & Audio Engine ---------------- */
+
+      function clearAllTimers() {
+        for (const id of state.activeTimers) {
+          clearTimeout(id);
+          clearInterval(id);
+        }
+        state.activeTimers.clear();
+      }
+
+      function setTrackedTimeout(fn, delay) {
+        const id = setTimeout(() => {
+          state.activeTimers.delete(id);
+          fn();
+        }, delay);
+        state.activeTimers.add(id);
+        return id;
+      }
+
+      function formatSec(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '0:00';
+        const s = Math.floor(sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${m}:${r < 10 ? '0' : ''}${r}`;
+      }
+
+      function syncAudioProgressUI() {
+        const audio = state.audioEl;
+        if (!audio || !audio.src || !Number.isFinite(audio.duration) || audio.duration <= 0) {
+          el.seekBar.value = '0';
+          el.seekBar.max = '100';
+          el.timeDisplay.textContent = '0:00 / 0:00';
+          return;
+        }
+        el.seekBar.max = String(audio.duration);
+        el.seekBar.value = String(Math.min(audio.duration, audio.currentTime || 0));
+        el.timeDisplay.textContent = `${formatSec(audio.currentTime)} / ${formatSec(audio.duration)}`;
+      }
+
+      function stopAllAudio() {
+        const old = state.audioEl;
+        if (old) {
+          old.onended = null;
+          old.onerror = null;
+          old.onplay = null;
+          old.ontimeupdate = null;
+          old.onloadedmetadata = null;
+          try {
+            old.pause();
+            old.removeAttribute('src');
+            old.load();
+          } catch (_err) { /* ignore */ }
+        }
+        state.audioEl = null;
+        if ('speechSynthesis' in window && window.speechSynthesis) {
+          try { window.speechSynthesis.cancel(); } catch (_err) { /* ignore */ }
+        }
+        el.voiceIndicator.classList.remove('active');
+        syncAudioProgressUI();
+      }
+
+      function invalidateRun() {
+        state.isPausedMidBeat = false;
+        state.runToken += 1;
+        clearAllTimers();
+        stopAllAudio();
+        return state.runToken;
+      }
+
+      function setBoardNote(noteText) {
+        const text = String(noteText || '').trim();
+        if (!text) {
+          el.boardNotePill.textContent = '';
+          el.boardNotePill.classList.add('hidden');
+        } else {
+          el.boardNotePill.textContent = text;
+          el.boardNotePill.classList.remove('hidden');
+        }
+      }
+
+      function setSubtitleFromBeat(beat) {
+        el.captionText.textContent = (beat && beat.speech) || '';
+        setBoardNote(beat && beat.boardNote ? beat.boardNote : '');
+      }
+
+      function estimateReadMs(text) {
+        const len = String(text || '').trim().length;
+        return Math.round(Math.max(1500, Math.min(6200, len * 54)) / state.rate);
+      }
+
+      function preloadAudio(src) {
+        if (!src) return;
+        try {
+          state.preloadEl.src = src;
+          state.preloadEl.load();
+        } catch (_err) { /* ignore */ }
+      }
+
+      function playBeatAudio(beat, nextAudioSrc, token, onDone, pauseAfterMs) {
+        if (nextAudioSrc) preloadAudio(nextAudioSrc);
+        const gapMs = typeof pauseAfterMs === 'number' ? pauseAfterMs : 220;
+
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          el.voiceIndicator.classList.remove('active');
+          if (token !== state.runToken || !state.isPlaying) return;
+          setTrackedTimeout(() => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            onDone();
+          }, gapMs);
+        };
+
+        if (!state.audioEnabled) {
+          el.voiceIndicator.classList.remove('active');
+          setTrackedTimeout(finish, estimateReadMs(beat.speech));
+          return;
+        }
+
+        if (beat.audio) {
+          const startMp3 = (isRetry) => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            const audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = beat.audio;
+            audio.playbackRate = state.rate;
+            if ('preservesPitch' in audio) audio.preservesPitch = true;
+            state.audioEl = audio;
+
+            audio.onloadedmetadata = () => {
+              if (token !== state.runToken) return;
+              syncAudioProgressUI();
+            };
+
+            audio.ontimeupdate = () => {
+              if (token !== state.runToken) return;
+              syncAudioProgressUI();
+            };
+
+            audio.onplay = () => {
+              if (token !== state.runToken || !state.isPlaying) {
+                try { audio.pause(); } catch (_e) { /* ignore */ }
+                return;
+              }
+              el.voiceIndicator.classList.add('active');
+              syncAudioProgressUI();
+            };
+
+            audio.onended = () => {
+              if (token !== state.runToken || !state.isPlaying) return;
+              finish();
+            };
+
+            audio.onerror = () => {
+              if (token !== state.runToken || !state.isPlaying) return;
+              if (!isRetry) {
+                setTrackedTimeout(() => startMp3(true), 180);
+              } else {
+                el.voiceIndicator.classList.remove('active');
+                setTrackedTimeout(finish, estimateReadMs(beat.speech));
+              }
+            };
+
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch((err) => {
+                if (token !== state.runToken || !state.isPlaying) return;
+                if (err && err.name === 'AbortError') return;
+                if (!isRetry) {
+                  setTrackedTimeout(() => startMp3(true), 180);
+                } else {
+                  el.voiceIndicator.classList.remove('active');
+                  setTrackedTimeout(finish, estimateReadMs(beat.speech));
+                }
+              });
+            }
+          };
+
+          startMp3(false);
+          return;
+        }
+
+        // Fallback only if audio is explicitly omitted
+        setTrackedTimeout(finish, estimateReadMs(beat.speech));
+      }
+
+      /* ---------------- Data Loading & Playlist ---------------- */
+
+      async function loadAllData() {
+        const [examRes, lectureRes] = await Promise.all([
+          fetch('./data/ice-final-exam.json', { cache: 'no-store' }),
+          fetch('./data/ice-lecture.json', { cache: 'no-store' }),
+        ]);
+        if (!examRes.ok) throw new Error(`HTTP ${examRes.status} (ice-final-exam.json)`);
+        if (!lectureRes.ok) throw new Error(`HTTP ${lectureRes.status} (ice-lecture.json)`);
+
+        const examData = await examRes.json();
+        const lectureData = await lectureRes.json();
+
+        state.examData = examData;
+        state.lectureData = lectureData;
+        state.graphMap = new Map((examData.graphs || []).map((g) => [g.id, g]));
+
+        const sqMap = new Map();
+        for (const mq of examData.majorQuestions || []) {
+          for (const sq of mq.subQuestions || []) {
+            sqMap.set(sq.id, { ...sq, majorTitle: mq.title });
+          }
+        }
+        state.subQuestionMap = sqMap;
+
+        state.allLectures = Array.isArray(lectureData.lectures) ? lectureData.lectures : [];
+
+        const groupMap = new Map();
+        for (const lec of state.allLectures) {
+          if (!groupMap.has(lec.majorId)) {
+            groupMap.set(lec.majorId, {
+              id: lec.majorId,
+              title: lec.majorTitle,
+              count: 0,
+              sPlusCount: 0,
+              sCount: 0,
+            });
+          }
+          const g = groupMap.get(lec.majorId);
+          g.count += 1;
+          if (lec.probTier === 'S+') g.sPlusCount += 1;
+          else g.sCount += 1;
+        }
+        state.majorGroups = Array.from(groupMap.values());
+        state.selectedMajorIds = new Set(state.majorGroups.map((g) => g.id));
+
+        if (lectureData.voiceLabel) el.voiceMetaTag.textContent = lectureData.voiceLabel;
+        if (lectureData.title) {
+          el.lectureTitle.textContent = lectureData.title;
+          document.title = lectureData.title;
+        }
+
+        renderFilterDrawer();
+        rebuildPlaylist(true);
+      }
+
+      function rebuildPlaylist(resetIndex) {
+        invalidateRun();
+        state.isPlaying = false;
+
+        state.playlist = state.allLectures.filter((lec) => {
+          if (!state.selectedMajorIds.has(lec.majorId)) return false;
+          if (state.tierFilter !== 'ALL' && lec.probTier !== state.tierFilter) return false;
+          return true;
+        });
+
+        if (resetIndex || state.currentSlideIndex >= state.playlist.length) {
+          state.currentSlideIndex = 0;
+        }
+        resetSlideProgress();
+        renderOutline();
+        renderCurrentSlide();
+        updateControlsUI();
+      }
+
+      function resetSlideProgress() {
+        state.currentBeatIndex = 0;
+        state.appliedMarks = [];
+        const lec = state.playlist[state.currentSlideIndex];
+        state.activeGraphId = lec && Array.isArray(lec.graphIds) && lec.graphIds.length ? lec.graphIds[0] : null;
+        setBoardNote('');
+      }
+
+      /* ---------------- Rendering ---------------- */
+
+      function renderFilterDrawer() {
+        el.chapterGrid.innerHTML = '';
+        for (const grp of state.majorGroups) {
+          const isChecked = state.selectedMajorIds.has(grp.id);
+          const label = document.createElement('label');
+          label.className = `chapter-chip${isChecked ? ' checked' : ''}`;
+          label.innerHTML = `
+            <input type="checkbox" value="${escapeHtml(grp.id)}" ${isChecked ? 'checked' : ''} />
+            <div class="chapter-chip-body">
+              <span class="chapter-chip-name">${escapeHtml(grp.title)}</span>
+              <span class="chapter-chip-meta">${grp.count}강 (S+ ${grp.sPlusCount} · S ${grp.sCount})</span>
+            </div>
+          `;
+          const cb = label.querySelector('input');
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              state.selectedMajorIds.add(grp.id);
+              label.classList.add('checked');
+            } else {
+              state.selectedMajorIds.delete(grp.id);
+              label.classList.remove('checked');
+            }
+            rebuildPlaylist(true);
+          });
+          el.chapterGrid.appendChild(label);
+        }
+      }
+
+      function renderOutline() {
+        el.outlineList.innerHTML = '';
+        state.playlist.forEach((lec, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `outline-item${idx === state.currentSlideIndex ? ' current' : ''}`;
+          const tagCls = lec.probTier === 'S+' ? 'splus' : 's';
+          btn.innerHTML = `
+            <span class="outline-tag ${tagCls}">${escapeHtml(lec.probTier)} · ${escapeHtml(lec.label)}</span>
+            <span class="outline-text">${escapeHtml(lec.title)}</span>
+          `;
+          btn.addEventListener('click', () => jumpToSlide(idx, state.isPlaying));
+          el.outlineList.appendChild(btn);
+        });
+      }
+
+      function syncOutlineHighlight() {
+        el.outlineList.querySelectorAll('.outline-item').forEach((node, idx) => {
+          node.classList.toggle('current', idx === state.currentSlideIndex);
+        });
+      }
+
+      function renderGraphBoxHtml(lec, sq) {
+        const gIds = Array.isArray(lec.graphIds) ? lec.graphIds : [];
+        if (!gIds.length) return '';
+        const activeId = gIds.includes(state.activeGraphId) ? state.activeGraphId : gIds[0];
+        const graph = state.graphMap.get(activeId);
+        if (!graph) return '';
+
+        const tabsHtml = gIds.length > 1
+          ? `<div class="graph-tabs">
+              ${gIds
+                .map((gid) => {
+                  const g = state.graphMap.get(gid);
+                  if (!g) return '';
+                  return `<button type="button" class="graph-tab-btn${gid === activeId ? ' active' : ''}" data-graph-id="${escapeHtml(gid)}">${escapeHtml(g.page)}</button>`;
+                })
+                .join('')}
+            </div>`
+          : `<span class="graph-zoom-hint">${escapeHtml(graph.page)} · ${escapeHtml(graph.title)}</span>`;
+
+        return `
+          <div class="lecture-graph-box" id="lectureGraphBox">
+            <div class="graph-head-row">
+              ${tabsHtml}
+              <span class="graph-zoom-hint">🔍 그림 탭하면 확대</span>
+            </div>
+            <div class="lecture-graph-stage">
+              <img class="lecture-graph-img" id="lectureGraphImg" src="./images/${escapeHtml(graph.file)}" alt="${escapeHtml(graph.title)}" />
+            </div>
+            ${graph.slideWarning ? `<div class="graph-warning">⚠️ ${escapeHtml(graph.slideWarning)}</div>` : ''}
+            ${sq && sq.graphGuide ? `<div class="graph-guide-line">${renderRichWithMarks(sq.graphGuide, [])}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function bindGraphInteractions(lec, sq) {
+        const box = document.getElementById('lectureGraphBox');
+        if (!box) return;
+
+        box.querySelectorAll('.graph-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const gid = btn.getAttribute('data-graph-id');
+            if (!gid || gid === state.activeGraphId) return;
+            state.activeGraphId = gid;
+            updateDisplayedGraph(lec, sq);
+          });
+        });
+
+        const img = document.getElementById('lectureGraphImg');
+        if (img) {
+          img.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const activeGraph = state.graphMap.get(state.activeGraphId);
+            if (!activeGraph) return;
+            el.lightboxTitle.textContent = `${activeGraph.page} · ${activeGraph.title}`;
+            el.lightboxImg.src = `./images/${activeGraph.file}`;
+            el.lightboxModal.showModal();
+          });
+        }
+      }
+
+      function updateDisplayedGraph(lec, sq) {
+        const oldBox = document.getElementById('lectureGraphBox');
+        if (!oldBox) return;
+        const temp = document.createElement('div');
+        temp.innerHTML = renderGraphBoxHtml(lec, sq);
+        const newBox = temp.firstElementChild;
+        if (newBox) {
+          oldBox.replaceWith(newBox);
+          bindGraphInteractions(lec, sq);
+        }
+      }
+
+      function renderCurrentSlide() {
+        const total = state.playlist.length;
+        if (!total) {
+          el.slideCounter.textContent = '0 / 0';
+          el.progressFill.style.width = '0%';
+          el.slideTierBadge.className = 'tier-badge splus';
+          el.slideTierBadge.textContent = '범위 선택';
+          el.slideChapterLabel.textContent = '선택된 강의가 없습니다.';
+          el.stageBody.innerHTML = `
+            <div class="empty-state">
+              <h2>재생할 강의를 선택해 주세요.</h2>
+              <p>상단 <strong>단원 필터</strong>에서 <strong>전체 12강</strong> 또는 <strong>S+만</strong>을 눌러 선택하세요.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const lec = state.playlist[state.currentSlideIndex];
+        const sq = state.subQuestionMap.get(lec.subQuestionId);
+
+        el.slideCounter.textContent = `${state.currentSlideIndex + 1} / ${total}`;
+        el.progressFill.style.width = `${Math.round(((state.currentSlideIndex + 1) / total) * 100)}%`;
+        el.slideTierBadge.className = `tier-badge ${lec.probTier === 'S+' ? 'splus' : 's'}`;
+        el.slideTierBadge.textContent = lec.probLabel;
+        el.slideChapterLabel.textContent = `${lec.majorTitle} · ${lec.label}`;
+        el.audioSourceBadge.className = 'audio-source-badge';
+        el.audioSourceBadge.textContent = 'SunHi AI 강사';
+
+        const flowPoints = Array.isArray(lec.flowPoints) ? lec.flowPoints : [];
+        const answerSteps = Array.isArray(lec.answerSteps) ? lec.answerSteps : [];
+        const modelAnswer = sq ? sq.modelAnswer : '';
+
+        el.stageBody.innerHTML = `
+          <div class="concept-top-row">
+            <h2 class="slide-title">[${escapeHtml(lec.label)}] ${escapeHtml(lec.title)}</h2>
+            <button type="button" class="btn-reveal-all" id="btnRevealAllMarks">전체 판서·키워드 보기</button>
+          </div>
+
+          <div class="chalk-grid" id="chalkGrid">
+            <div class="chalk-card" data-focus="prompt">
+              <div class="block-label">
+                <span>1. 출제 문항 &amp; 핵심 그래프</span>
+                <span class="pointer-pill">그림·문제 확인</span>
+              </div>
+              ${sq ? `<p class="prompt-text">${renderRichWithMarks(sq.prompt, [])}</p>` : ''}
+              ${renderGraphBoxHtml(lec, sq)}
+            </div>
+
+            <div class="chalk-card" data-focus="flow">
+              <div class="block-label">
+                <span>2. 핵심 원리 · 한눈에 보는 인과 흐름</span>
+                <span class="pointer-pill">전체 원리</span>
+              </div>
+              <ul class="facts-list">
+                ${flowPoints
+                  .map(
+                    (pt, idx) => `
+                      <li class="fact-item" data-flow-idx="${idx}">
+                        <span class="fact-bullet" data-flow-bullet="${idx}">${idx + 1}</span>
+                        <span data-flow-text="${idx}">${renderRichWithMarks(pt, [])}</span>
+                      </li>
+                    `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div class="chalk-card answer-card" data-focus="step">
+              <div class="block-label">
+                <span>3. 만점 해설 답안 (핵심 키워드 · 쉬운 설명)</span>
+                <span class="pointer-pill">답안 해설 중</span>
+              </div>
+              <div class="steps-list">
+                ${answerSteps
+                  .map(
+                    (st, idx) => `
+                      <div class="step-card" data-step-idx="${idx}">
+                        <div class="step-header">
+                          <span class="step-title">${renderRichWithMarks(st.title, [])}</span>
+                          <span class="step-live-tag">설명 중</span>
+                        </div>
+                        ${
+                          Array.isArray(st.keywords) && st.keywords.length
+                            ? `<div class="keyword-chips">
+                                ${st.keywords.map((kw) => `<span class="keyword-chip">🔑 ${escapeHtml(kw)}</span>`).join('')}
+                              </div>`
+                            : ''
+                        }
+                        <div class="step-answer-text" data-step-text="${idx}">${renderRichWithMarks(st.answerText, [])}</div>
+                        ${st.easyNote ? `<div class="step-easy-note">💡 쉬운 이해: ${renderRichWithMarks(st.easyNote, [])}</div>` : ''}
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>
+              ${
+                modelAnswer
+                  ? `<details class="raw-model-details">
+                      <summary>📄 원문 모범답안 전체 보기 (참고용)</summary>
+                      <div class="raw-model-body">${renderRichWithMarks(modelAnswer, [])}</div>
+                    </details>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+
+        bindGraphInteractions(lec, sq);
+
+        el.stageBody.querySelectorAll('.step-card[data-step-idx]').forEach((stepCard) => {
+          stepCard.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const stepIdx = stepCard.getAttribute('data-step-idx');
+            const beatIdx = (lec.beats || []).findIndex((b) => b.focus === `step-${stepIdx}`);
+            if (beatIdx >= 0) {
+              const token = invalidateRun();
+              state.isPlaying = true;
+              state.currentBeatIndex = beatIdx;
+              updateControlsUI();
+              runBeat(token);
+            }
+          });
+        });
+
+        el.stageBody.querySelectorAll('.raw-model-details').forEach((det) => {
+          det.addEventListener('click', (evt) => evt.stopPropagation());
+        });
+
+        el.stageBody.querySelectorAll('.chalk-card[data-focus]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const focusKey = card.getAttribute('data-focus');
+            let beatIdx = (lec.beats || []).findIndex(
+              (b) => b.focus === focusKey || (focusKey === 'step' && String(b.focus).startsWith('step-'))
+            );
+            if (beatIdx < 0) beatIdx = 0;
+            const token = invalidateRun();
+            state.isPlaying = true;
+            state.currentBeatIndex = beatIdx;
+            updateControlsUI();
+            runBeat(token);
+          });
+        });
+
+        const btnReveal = document.getElementById('btnRevealAllMarks');
+        if (btnReveal) {
+          btnReveal.addEventListener('click', (evt) => {
+            evt.stopPropagation();
+            const allMarks = (lec.beats || []).flatMap((b) => b.marks || []);
+            applyLectureMarks(lec, sq, allMarks);
+            const grid = document.getElementById('chalkGrid');
+            if (grid) grid.classList.remove('spotlight-active');
+          });
+        }
+
+        updatePhaseBadge();
+        syncOutlineHighlight();
+      }
+
+      function applyLectureMarks(lec, sq, newMarks) {
+        if (Array.isArray(newMarks)) {
+          for (const mk of newMarks) {
+            const dup = state.appliedMarks.some(
+              (m) => m.scope === mk.scope && m.index === mk.index && m.target === mk.target
+            );
+            if (!dup) state.appliedMarks.push(mk);
+          }
+        }
+
+        (lec.flowPoints || []).forEach((pt, idx) => {
+          const flowMarks = state.appliedMarks.filter((m) => m.scope === 'flow' && m.index === idx);
+          if (!flowMarks.length) return;
+          const textEl = el.stageBody.querySelector(`[data-flow-text="${idx}"]`);
+          const itemEl = el.stageBody.querySelector(`[data-flow-idx="${idx}"]`);
+          const bulletEl = el.stageBody.querySelector(`[data-flow-bullet="${idx}"]`);
+          if (textEl) textEl.innerHTML = renderRichWithMarks(pt, flowMarks);
+          if (itemEl) itemEl.classList.add('is-checked');
+          if (bulletEl) bulletEl.textContent = '✓';
+        });
+
+        (lec.answerSteps || []).forEach((st, idx) => {
+          const stepMarks = state.appliedMarks.filter((m) => m.scope === 'step' && m.index === idx);
+          if (!stepMarks.length) return;
+          const textEl = el.stageBody.querySelector(`[data-step-text="${idx}"]`);
+          if (textEl) textEl.innerHTML = renderRichWithMarks(st.answerText, stepMarks);
+        });
+      }
+
+      function applyFocus(focusKey) {
+        const grid = document.getElementById('chalkGrid');
+        if (!grid) return;
+        grid.classList.add('spotlight-active');
+        const isStepFocus = String(focusKey || '').startsWith('step-');
+        const cardFocus = isStepFocus ? 'step' : focusKey;
+
+        grid.querySelectorAll('.chalk-card').forEach((card) => {
+          const isTarget = card.getAttribute('data-focus') === cardFocus;
+          card.classList.toggle('is-focused', isTarget);
+          if (isTarget && !isStepFocus) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+
+        const activeStepIdx = isStepFocus ? focusKey.slice(5) : null;
+        grid.querySelectorAll('.step-card[data-step-idx]').forEach((sc) => {
+          const isTargetStep = activeStepIdx !== null && sc.getAttribute('data-step-idx') === activeStepIdx;
+          sc.classList.toggle('is-active-step', isTargetStep);
+          if (isTargetStep) {
+            sc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      function updatePhaseBadge() {
+        el.stagePhaseBadge.className = 'stage-phase-badge';
+        if (state.isPlaying) {
+          el.stagePhaseBadge.classList.add('live');
+          el.stagePhaseBadge.textContent = '강의 진행 중';
+        } else if (state.isPausedMidBeat) {
+          el.stagePhaseBadge.classList.add('waiting');
+          el.stagePhaseBadge.textContent = '일시정지';
+        } else {
+          el.stagePhaseBadge.textContent = '대기';
+        }
+      }
+
+      function updateControlsUI() {
+        const total = state.playlist.length;
+        el.btnPrev.disabled = total === 0 || state.currentSlideIndex <= 0;
+        el.btnNext.disabled = total === 0 || state.currentSlideIndex >= total - 1;
+        el.btnSkipBack.disabled = total === 0;
+        el.btnPlayPause.disabled = total === 0;
+        el.btnSkipFwd.disabled = total === 0;
+        el.btnReplayBeat.disabled = total === 0;
+        el.seekBar.disabled = total === 0;
+
+        if (state.isPlaying) {
+          el.btnPlayPause.classList.add('is-playing');
+          el.btnPlayPause.textContent = '⏸ 일시정지';
+        } else {
+          el.btnPlayPause.classList.remove('is-playing');
+          el.btnPlayPause.textContent = state.isPausedMidBeat ? '▶ 이어듣기' : '▶ 재생';
+        }
+
+        el.btnTtsToggle.classList.toggle('is-on', state.audioEnabled);
+        el.btnTtsToggle.classList.toggle('is-off', !state.audioEnabled);
+        el.btnTtsToggle.textContent = state.audioEnabled ? '🔊 음성 ON' : '🔇 음성 OFF';
+
+        el.speedButtons.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.rate) === state.rate);
+        });
+
+        el.chkPausePerLecture.checked = state.pausePerLecture;
+        updatePhaseBadge();
+      }
+
+      /* ---------------- Playback Engine ---------------- */
+
+      function playCurrentSlide() {
+        if (!state.playlist.length) return;
+
+        if (state.isPausedMidBeat && state.audioEnabled && state.audioEl && state.audioEl.src && !state.audioEl.ended) {
+          state.isPlaying = true;
+          state.isPausedMidBeat = false;
+          state.audioEl.playbackRate = state.rate;
+          const p = state.audioEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+              if (err && err.name === 'AbortError') return;
+              const token = invalidateRun();
+              state.isPlaying = true;
+              updateControlsUI();
+              runBeat(token);
+            });
+          }
+          updateControlsUI();
+          return;
+        }
+
+        const lec = state.playlist[state.currentSlideIndex];
+        const beats = lec.beats || [];
+        if (state.currentBeatIndex >= beats.length) state.currentBeatIndex = 0;
+
+        const token = invalidateRun();
+        state.isPlaying = true;
+        updateControlsUI();
+        runBeat(token);
+      }
+
+      function replayCurrentBeat() {
+        if (!state.playlist.length) return;
+        const lec = state.playlist[state.currentSlideIndex];
+        const beats = lec.beats || [];
+        const maxIdx = Math.max(0, beats.length - 1);
+        state.currentBeatIndex = Math.max(0, Math.min(state.currentBeatIndex, maxIdx));
+
+        const token = invalidateRun();
+        state.isPlaying = true;
+        updateControlsUI();
+        runBeat(token);
+      }
+
+      function pausePlayback() {
+        state.isPlaying = false;
+        clearAllTimers();
+        el.voiceIndicator.classList.remove('active');
+
+        if (state.audioEl && state.audioEl.src && !state.audioEl.ended) {
+          try { state.audioEl.pause(); } catch (_err) { /* ignore */ }
+          state.isPausedMidBeat = true;
+        } else {
+          if (state.audioEl && state.audioEl.ended) {
+            const lec = state.playlist[state.currentSlideIndex];
+            const beats = (lec && lec.beats) || [];
+            if (state.currentBeatIndex + 1 < beats.length) {
+              state.currentBeatIndex += 1;
+            }
+          }
+          state.isPausedMidBeat = false;
+          el.captionText.textContent = '일시정지되었습니다. ▶ 재생 또는 ↺ 다시를 눌러 보세요.';
+        }
+        updateControlsUI();
+      }
+
+      function applyBeatVisualsOnly(lec, sq, beat) {
+        if (!beat) return;
+        if (beat.graphId && beat.graphId !== state.activeGraphId && (lec.graphIds || []).includes(beat.graphId)) {
+          state.activeGraphId = beat.graphId;
+          updateDisplayedGraph(lec, sq);
+        }
+        applyFocus(beat.focus);
+        applyLectureMarks(lec, sq, beat.marks);
+        setSubtitleFromBeat(beat);
+      }
+
+      function advanceAfterBeatEnd(wasPlaying) {
+        const lec = state.playlist[state.currentSlideIndex];
+        const sq = state.subQuestionMap.get(lec.subQuestionId);
+        const beats = lec.beats || [];
+
+        if (state.currentBeatIndex + 1 < beats.length) {
+          const token = invalidateRun();
+          state.currentBeatIndex += 1;
+          if (wasPlaying) {
+            state.isPlaying = true;
+            updateControlsUI();
+            runBeat(token);
+          } else {
+            state.isPlaying = false;
+            applyBeatVisualsOnly(lec, sq, beats[state.currentBeatIndex]);
+            updateControlsUI();
+          }
+          return;
+        }
+
+        if (state.currentSlideIndex + 1 < state.playlist.length) {
+          if (state.pausePerLecture) {
+            invalidateRun();
+            state.isPlaying = false;
+            state.currentBeatIndex = 0;
+            el.captionText.textContent = `[${lec.label}] 강 완료 — 필기 후 ▶ 재생 또는 다음 ▶ 을 눌러 주세요.`;
+            updateControlsUI();
+          } else {
+            jumpToSlide(state.currentSlideIndex + 1, wasPlaying);
+          }
+        } else {
+          invalidateRun();
+          state.isPlaying = false;
+          el.captionText.textContent = '선택한 S+~S 핵심 인강을 모두 완강했습니다! 시험지 탭에서 바로 써 보세요.';
+          updateControlsUI();
+        }
+      }
+
+      function skipBy(deltaSeconds) {
+        if (!state.playlist.length) return;
+        const audio = state.audioEl;
+
+        if (audio && audio.src && Number.isFinite(audio.duration) && audio.duration > 0) {
+          const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
+          const targetTime = current + deltaSeconds;
+
+          if (deltaSeconds < 0) {
+            if (current > 1.2) {
+              audio.currentTime = Math.max(0, targetTime);
+              syncAudioProgressUI();
+              return;
+            }
+            if (state.currentBeatIndex > 0) {
+              const wasPlaying = state.isPlaying;
+              const lec = state.playlist[state.currentSlideIndex];
+              const sq = state.subQuestionMap.get(lec.subQuestionId);
+              const token = invalidateRun();
+              state.currentBeatIndex -= 1;
+              if (wasPlaying) {
+                state.isPlaying = true;
+                updateControlsUI();
+                runBeat(token);
+              } else {
+                state.isPlaying = false;
+                applyBeatVisualsOnly(lec, sq, (lec.beats || [])[state.currentBeatIndex]);
+                updateControlsUI();
+              }
+              return;
+            }
+            audio.currentTime = 0;
+            syncAudioProgressUI();
+            return;
+          }
+
+          if (targetTime < audio.duration - 0.2) {
+            audio.currentTime = targetTime;
+            syncAudioProgressUI();
+            return;
+          }
+          advanceAfterBeatEnd(state.isPlaying);
+          return;
+        }
+
+        if (!state.audioEnabled && state.isPlaying) {
+          if (deltaSeconds > 0) advanceAfterBeatEnd(true);
+          return;
+        }
+        if (!state.isPlaying && deltaSeconds > 0) {
+          playCurrentSlide();
+        }
+      }
+
+      function runBeat(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        const lec = state.playlist[state.currentSlideIndex];
+        const sq = state.subQuestionMap.get(lec.subQuestionId);
+        const beats = lec.beats || [];
+        const beat = beats[state.currentBeatIndex];
+
+        if (!beat) {
+          if (state.pausePerLecture && state.currentSlideIndex + 1 < state.playlist.length) {
+            invalidateRun();
+            state.isPlaying = false;
+            state.currentBeatIndex = 0;
+            el.captionText.textContent = `[${lec.label}] 강 완료 — 필기 후 ▶ 재생 또는 다음 ▶ 을 눌러 주세요.`;
+            updateControlsUI();
+            return;
+          }
+          advanceToNextSlide(token);
+          return;
+        }
+
+        if (beat.graphId && beat.graphId !== state.activeGraphId && (lec.graphIds || []).includes(beat.graphId)) {
+          state.activeGraphId = beat.graphId;
+          updateDisplayedGraph(lec, sq);
+        }
+
+        applyFocus(beat.focus);
+        applyLectureMarks(lec, sq, beat.marks);
+        setSubtitleFromBeat(beat);
+
+        let nextAudio = null;
+        const nextBeat = beats[state.currentBeatIndex + 1];
+        if (nextBeat && nextBeat.audio) {
+          nextAudio = nextBeat.audio;
+        } else {
+          const nextLec = state.playlist[state.currentSlideIndex + 1];
+          if (nextLec && nextLec.beats && nextLec.beats[0]) nextAudio = nextLec.beats[0].audio;
+        }
+
+        playBeatAudio(beat, nextAudio, token, () => {
+          if (token !== state.runToken || !state.isPlaying) return;
+          state.currentBeatIndex += 1;
+          runBeat(token);
+        }, 650);
+      }
+
+      function advanceToNextSlide(token) {
+        if (token !== state.runToken || !state.isPlaying) return;
+        if (state.currentSlideIndex + 1 < state.playlist.length) {
+          setTrackedTimeout(() => {
+            if (token !== state.runToken || !state.isPlaying) return;
+            state.currentSlideIndex += 1;
+            resetSlideProgress();
+            renderCurrentSlide();
+            playCurrentSlide();
+          }, 360);
+        } else {
+          invalidateRun();
+          state.isPlaying = false;
+          el.captionText.textContent = '선택한 S+~S 핵심 인강을 모두 완강했습니다! 시험지 탭에서 바로 써 보세요.';
+          updateControlsUI();
+        }
+      }
+
+      function jumpToSlide(index, autoPlay) {
+        if (index < 0 || index >= state.playlist.length) return;
+        invalidateRun();
+        state.currentSlideIndex = index;
+        resetSlideProgress();
+        renderCurrentSlide();
+        if (autoPlay) {
+          playCurrentSlide();
+        } else {
+          state.isPlaying = false;
+          el.captionText.textContent = '▶ 재생 버튼을 누르면 현재 강부터 해설을 시작합니다.';
+          updateControlsUI();
+        }
+      }
+
+      /* ---------------- Event Bindings ---------------- */
+
+      el.btnToggleFilter.addEventListener('click', () => {
+        const hidden = el.filterPanel.classList.toggle('hidden');
+        el.btnToggleFilter.setAttribute('aria-expanded', String(!hidden));
+      });
+
+      el.btnToggleOutline.addEventListener('click', () => {
+        const hidden = el.outlinePanel.classList.toggle('hidden');
+        el.btnToggleOutline.setAttribute('aria-expanded', String(!hidden));
+      });
+
+      el.btnSelectAll.addEventListener('click', () => {
+        state.tierFilter = 'ALL';
+        state.selectedMajorIds = new Set(state.majorGroups.map((g) => g.id));
+        renderFilterDrawer();
+        rebuildPlaylist(true);
+      });
+
+      el.btnSelectSPlus.addEventListener('click', () => {
+        state.tierFilter = 'S+';
+        state.selectedMajorIds = new Set(state.majorGroups.map((g) => g.id));
+        renderFilterDrawer();
+        rebuildPlaylist(true);
+      });
+
+      el.btnSelectSOnly.addEventListener('click', () => {
+        state.tierFilter = 'S';
+        state.selectedMajorIds = new Set(state.majorGroups.map((g) => g.id));
+        renderFilterDrawer();
+        rebuildPlaylist(true);
+      });
+
+      el.btnDeselectAll.addEventListener('click', () => {
+        state.tierFilter = 'ALL';
+        state.selectedMajorIds.clear();
+        renderFilterDrawer();
+        rebuildPlaylist(true);
+      });
+
+      el.btnSkipBack.addEventListener('click', () => skipBy(-5));
+
+      el.btnPlayPause.addEventListener('click', () => {
+        if (state.isPlaying) pausePlayback();
+        else playCurrentSlide();
+      });
+
+      el.btnSkipFwd.addEventListener('click', () => skipBy(5));
+
+      el.seekBar.addEventListener('input', () => {
+        const audio = state.audioEl;
+        if (!audio || !audio.src || !Number.isFinite(audio.duration) || audio.duration <= 0) return;
+        const val = Number(el.seekBar.value);
+        if (Number.isFinite(val)) {
+          audio.currentTime = Math.max(0, Math.min(audio.duration - 0.05, val));
+          syncAudioProgressUI();
+        }
+      });
+
+      el.btnReplayBeat.addEventListener('click', () => replayCurrentBeat());
+
+      el.btnPrev.addEventListener('click', () => {
+        if (state.currentSlideIndex > 0) jumpToSlide(state.currentSlideIndex - 1, state.isPlaying);
+      });
+
+      el.btnNext.addEventListener('click', () => {
+        if (state.currentSlideIndex + 1 < state.playlist.length) jumpToSlide(state.currentSlideIndex + 1, state.isPlaying);
+      });
+
+      el.btnTtsToggle.addEventListener('click', () => {
+        state.audioEnabled = !state.audioEnabled;
+        state.isPausedMidBeat = false;
+        updateControlsUI();
+        if (state.isPlaying) playCurrentSlide();
+        else stopAllAudio();
+      });
+
+      el.speedButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextRate = Number(btn.dataset.rate);
+          if (!Number.isFinite(nextRate)) return;
+          state.rate = nextRate;
+          updateControlsUI();
+          if (state.audioEl && state.audioEl.src) {
+            state.audioEl.playbackRate = state.rate;
+          }
+        });
+      });
+
+      el.chkPausePerLecture.addEventListener('change', () => {
+        state.pausePerLecture = el.chkPausePerLecture.checked;
+      });
+
+      el.lightboxClose.addEventListener('click', () => el.lightboxModal.close());
+      el.lightboxImg.addEventListener('click', () => el.lightboxModal.close());
+      el.lightboxModal.addEventListener('click', (evt) => {
+        if (evt.target === el.lightboxModal) el.lightboxModal.close();
+      });
+
+      document.addEventListener('keydown', (evt) => {
+        const tag = evt.target && evt.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON') return;
+        if (evt.code === 'Space') {
+          evt.preventDefault();
+          el.btnPlayPause.click();
+        } else if (evt.code === 'ArrowLeft' && evt.shiftKey) {
+          evt.preventDefault();
+          if (!el.btnSkipBack.disabled) el.btnSkipBack.click();
+        } else if (evt.code === 'ArrowLeft') {
+          evt.preventDefault();
+          if (!el.btnPrev.disabled) el.btnPrev.click();
+        } else if (evt.code === 'ArrowRight' && evt.shiftKey) {
+          evt.preventDefault();
+          if (!el.btnSkipFwd.disabled) el.btnSkipFwd.click();
+        } else if (evt.code === 'ArrowRight') {
+          evt.preventDefault();
+          if (!el.btnNext.disabled) el.btnNext.click();
+        } else if (evt.key === 'd' || evt.key === 'D') {
+          evt.preventDefault();
+          if (!el.btnSkipBack.disabled) el.btnSkipBack.click();
+        } else if (evt.key === 'f' || evt.key === 'F') {
+          evt.preventDefault();
+          if (!el.btnSkipFwd.disabled) el.btnSkipFwd.click();
+        } else if (evt.key === 'm' || evt.key === 'M') {
+          evt.preventDefault();
+          el.btnTtsToggle.click();
+        } else if (evt.key === 'r' || evt.key === 'R') {
+          evt.preventDefault();
+          if (!el.btnReplayBeat.disabled) el.btnReplayBeat.click();
+        } else if (evt.key === 'Escape' && el.lightboxModal.open) {
+          el.lightboxModal.close();
+        }
+      });
+
+      window.addEventListener('beforeunload', () => invalidateRun());
+
+      /* ---------------- Bootstrap ---------------- */
+
+      loadAllData().catch((err) => {
+        el.slideTierBadge.textContent = '로드 실패';
+        el.slideChapterLabel.textContent = '강의실행.bat으로 실행해 주세요.';
+        el.stageBody.innerHTML = `
+          <div class="empty-state">
+            <h2>강의 데이터를 불러오지 못했습니다.</h2>
+            <p>프로젝트 폴더의 <strong>강의실행.bat</strong>을 더블클릭해 실행해 주세요.<br/>(${escapeHtml(err && err.message ? err.message : '오류')})</p>
+          </div>
+        `;
+        updateControlsUI();
+      });
+    })();
+  </script>
+</body>
+</html>
