@@ -9,7 +9,7 @@ const ROOT = path.resolve(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 
 // 1. JS syntax checks
-for (const rel of ['public/js/storage.js', 'public/js/math.js', 'public/js/app.js', 'scripts/serve.mjs']) {
+for (const rel of ['public/js/storage.js', 'public/js/math.js', 'public/js/handwriting.js', 'public/js/app.js', 'scripts/serve.mjs']) {
   execFileSync(process.execPath, ['--check', path.join(ROOT, rel)], { stdio: 'inherit' });
 }
 

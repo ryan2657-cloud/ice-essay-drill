@@ -6,11 +6,43 @@ export function createDefaultState() {
     activeTab: 'exam',
     activeMajorId: 'm1',
     theme: 'light',
+    penOnly: false,
+    inputModes: {},
     answers: {},
+    drawings: {},
     rubricChecks: {},
     bookmarks: [],
     derivationDone: [],
   };
+}
+
+function sanitizeDrawing(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const height = Number.isFinite(raw.height) ? Math.max(220, Math.min(1600, Math.round(raw.height))) : 340;
+  const strokes = [];
+  if (Array.isArray(raw.strokes)) {
+    for (const s of raw.strokes) {
+      if (!s || typeof s !== 'object' || !Array.isArray(s.points) || s.points.length === 0) continue;
+      const points = [];
+      for (const pt of s.points) {
+        if (!Array.isArray(pt) || pt.length < 2) continue;
+        const x = Number(pt[0]);
+        const y = Number(pt[1]);
+        const p = pt.length >= 3 && Number.isFinite(Number(pt[2])) ? Number(pt[2]) : 0.5;
+        if (Number.isFinite(x) && Number.isFinite(y)) {
+          points.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10, Math.round(p * 100) / 100]);
+        }
+      }
+      if (points.length === 0) continue;
+      strokes.push({
+        color: typeof s.color === 'string' && s.color ? s.color : '#0f172a',
+        width: Number.isFinite(Number(s.width)) ? Math.max(1, Math.min(40, Number(s.width))) : 2.2,
+        eraser: Boolean(s.eraser),
+        points,
+      });
+    }
+  }
+  return { height, strokes };
 }
 
 export function migrateState(raw) {
@@ -29,9 +61,25 @@ export function migrateState(raw) {
   if (raw.theme === 'dark' || raw.theme === 'light') {
     state.theme = raw.theme;
   }
+  if (typeof raw.penOnly === 'boolean') {
+    state.penOnly = raw.penOnly;
+  }
+  if (raw.inputModes && typeof raw.inputModes === 'object' && !Array.isArray(raw.inputModes)) {
+    for (const [k, v] of Object.entries(raw.inputModes)) {
+      if (v === 'pen' || v === 'text') state.inputModes[k] = v;
+    }
+  }
   if (raw.answers && typeof raw.answers === 'object' && !Array.isArray(raw.answers)) {
     for (const [k, v] of Object.entries(raw.answers)) {
       if (typeof v === 'string') state.answers[k] = v;
+    }
+  }
+  if (raw.drawings && typeof raw.drawings === 'object' && !Array.isArray(raw.drawings)) {
+    for (const [k, v] of Object.entries(raw.drawings)) {
+      const clean = sanitizeDrawing(v);
+      if (clean && (clean.strokes.length > 0 || clean.height !== 340)) {
+        state.drawings[k] = clean;
+      }
     }
   }
   if (raw.rubricChecks && typeof raw.rubricChecks === 'object' && !Array.isArray(raw.rubricChecks)) {
