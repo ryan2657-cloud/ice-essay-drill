@@ -1421,8 +1421,8 @@
 
       async function loadAllData() {
         const [examRes, lectureRes] = await Promise.all([
-          fetch('./data/ice-final-exam.json', { cache: 'no-store' }),
-          fetch('./data/ice-lecture.json', { cache: 'no-store' }),
+          fetch('./data/ice-final-exam.json?v=20261209-2', { cache: 'no-store' }),
+          fetch('./data/ice-lecture.json?v=20261209-2', { cache: 'no-store' }),
         ]);
         if (!examRes.ok) throw new Error(`HTTP ${examRes.status} (ice-final-exam.json)`);
         if (!lectureRes.ok) throw new Error(`HTTP ${lectureRes.status} (ice-lecture.json)`);

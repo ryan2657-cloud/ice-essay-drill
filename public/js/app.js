@@ -1057,7 +1057,7 @@ async function boot() {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
 
-  const resp = await fetch('./data/ice-final-exam.json', { cache: 'no-store' });
+  const resp = await fetch('./data/ice-final-exam.json?v=20261209-2', { cache: 'no-store' });
   examData = await resp.json();
 
   if (!state.activeSubId && Object.keys(state.rubricChecks || {}).length === 0 && examData.majorQuestions?.[0]) {
