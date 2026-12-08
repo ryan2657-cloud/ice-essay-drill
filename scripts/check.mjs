@@ -37,7 +37,7 @@ for (const mq of data.majorQuestions) {
   }
   for (const sq of mq.subQuestions) {
     subCount += 1;
-    assert.ok(sq.prompt && sq.modelAnswer, `Missing prompt/modelAnswer in ${sq.id}`);
+    assert.ok(sq.prompt && sq.shortAnswer && sq.modelAnswer, `Missing prompt/shortAnswer/modelAnswer in ${sq.id}`);
     assert.ok(Array.isArray(sq.rubric) && sq.rubric.length >= 2, `Missing rubric in ${sq.id}`);
   }
 }

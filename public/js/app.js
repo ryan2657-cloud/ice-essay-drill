@@ -233,8 +233,13 @@ function renderGradingPanelHtml(sq) {
     </div>
 
     <div class="hint-box model-answer">
-      <strong>③ 만점 장문 모범답안 &amp; 수식</strong><br /><br />
-      ${formatRichText(sq.modelAnswer)}
+      <strong>③ 시험지 최소 답안 (개조식 · 핵심 3키워드)</strong><br /><br />
+      ${formatRichText(sq.shortAnswer || sq.modelAnswer)}
+      ${
+        sq.shortAnswer
+          ? `<details class="detail-answer"><summary>📖 상세 만점 해설 참고하기</summary><div class="detail-answer-body">${formatRichText(sq.modelAnswer)}</div></details>`
+          : ''
+      }
     </div>
 
     <div class="rubric-box">
