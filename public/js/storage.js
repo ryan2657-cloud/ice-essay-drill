@@ -5,12 +5,15 @@ export function createDefaultState() {
     schemaVersion: 1,
     activeTab: 'exam',
     activeMajorId: 'm1',
+    studyStep: 1,
+    splitView: true,
     theme: 'light',
     penOnly: false,
     inputModes: {},
     answers: {},
     drawings: {},
     rubricChecks: {},
+    reviewMeta: {},
     bookmarks: [],
     derivationDone: [],
   };
@@ -19,6 +22,7 @@ export function createDefaultState() {
 function sanitizeDrawing(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const height = Number.isFinite(raw.height) ? Math.max(220, Math.min(1600, Math.round(raw.height))) : 340;
+  const normalized = Boolean(raw.normalized);
   const strokes = [];
   if (Array.isArray(raw.strokes)) {
     for (const s of raw.strokes) {
@@ -30,7 +34,13 @@ function sanitizeDrawing(raw) {
         const y = Number(pt[1]);
         const p = pt.length >= 3 && Number.isFinite(Number(pt[2])) ? Number(pt[2]) : 0.5;
         if (Number.isFinite(x) && Number.isFinite(y)) {
-          points.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10, Math.round(p * 100) / 100]);
+          if (normalized) {
+            const cx = Math.max(0, Math.min(1, x));
+            const cy = Math.max(0, Math.min(1, y));
+            points.push([Math.round(cx * 10000) / 10000, Math.round(cy * 10000) / 10000, Math.round(p * 100) / 100]);
+          } else {
+            points.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10, Math.round(p * 100) / 100]);
+          }
         }
       }
       if (points.length === 0) continue;
@@ -42,7 +52,7 @@ function sanitizeDrawing(raw) {
       });
     }
   }
-  return { height, strokes };
+  return normalized ? { height, normalized: true, strokes } : { height, strokes };
 }
 
 export function migrateState(raw) {
@@ -57,6 +67,12 @@ export function migrateState(raw) {
   }
   if (typeof raw.activeMajorId === 'string' && raw.activeMajorId.trim()) {
     state.activeMajorId = raw.activeMajorId.trim();
+  }
+  if (raw.studyStep === 1 || raw.studyStep === 2 || raw.studyStep === 3) {
+    state.studyStep = raw.studyStep;
+  }
+  if (typeof raw.splitView === 'boolean') {
+    state.splitView = raw.splitView;
   }
   if (raw.theme === 'dark' || raw.theme === 'light') {
     state.theme = raw.theme;
@@ -77,7 +93,7 @@ export function migrateState(raw) {
   if (raw.drawings && typeof raw.drawings === 'object' && !Array.isArray(raw.drawings)) {
     for (const [k, v] of Object.entries(raw.drawings)) {
       const clean = sanitizeDrawing(v);
-      if (clean && (clean.strokes.length > 0 || clean.height !== 340)) {
+      if (clean && (clean.strokes.length > 0 || (!clean.normalized && clean.height !== 340))) {
         state.drawings[k] = clean;
       }
     }
@@ -85,6 +101,16 @@ export function migrateState(raw) {
   if (raw.rubricChecks && typeof raw.rubricChecks === 'object' && !Array.isArray(raw.rubricChecks)) {
     for (const [k, v] of Object.entries(raw.rubricChecks)) {
       if (typeof v === 'boolean') state.rubricChecks[k] = v;
+    }
+  }
+  if (raw.reviewMeta && typeof raw.reviewMeta === 'object' && !Array.isArray(raw.reviewMeta)) {
+    for (const [k, v] of Object.entries(raw.reviewMeta)) {
+      if (!v || typeof v !== 'object' || Array.isArray(v)) continue;
+      state.reviewMeta[k] = {
+        lastGradedAt: Number.isFinite(v.lastGradedAt) ? Math.max(0, Math.round(v.lastGradedAt)) : 0,
+        passCount: Number.isFinite(v.passCount) ? Math.max(0, Math.round(v.passCount)) : 0,
+        mastery: ['new', 'weak', 'review', 'mastered'].includes(v.mastery) ? v.mastery : 'new',
+      };
     }
   }
   if (Array.isArray(raw.bookmarks)) {
@@ -109,9 +135,17 @@ export function loadState(storage = globalThis.localStorage) {
 
 export function saveState(state, storage = globalThis.localStorage) {
   try {
-    if (!storage || typeof storage.setItem !== 'function') return;
+    if (!storage || typeof storage.setItem !== 'function') {
+      return { ok: false, quotaExceeded: false };
+    }
     storage.setItem(STORAGE_KEY, JSON.stringify(migrateState(state)));
-  } catch {
-    // ignore quota errors
+    return { ok: true, quotaExceeded: false };
+  } catch (err) {
+    const quotaExceeded =
+      err?.name === 'QuotaExceededError' ||
+      err?.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+      err?.code === 22 ||
+      err?.code === 1014;
+    return { ok: false, quotaExceeded };
   }
 }

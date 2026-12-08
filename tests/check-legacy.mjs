@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { migrateState, createDefaultState } from '../public/js/storage.js';
+import { migrateState, createDefaultState, saveState } from '../public/js/storage.js';
 
 // 1. Empty / invalid inputs fallback cleanly
 assert.deepEqual(migrateState(null), createDefaultState());
@@ -53,5 +53,70 @@ assert.deepEqual(withDrawings.drawings['m1-1'].strokes[0].points, [
   [30, 40, 0.5],
 ]);
 assert.equal(withDrawings.drawings.invalid, undefined);
+
+// 4. Derivation drawings and saveState quota error reporting
+const withDeriv = migrateState({
+  drawings: {
+    'deriv-d1': {
+      height: 440,
+      strokes: [{ color: '#0f172a', width: 2.4, eraser: false, points: [[5, 10, 0.5]] }],
+    },
+  },
+});
+assert.equal(withDeriv.drawings['deriv-d1'].height, 440);
+assert.equal(withDeriv.drawings['deriv-d1'].strokes.length, 1);
+
+const memStore = new Map();
+const okRes = saveState(withDeriv, {
+  setItem(k, v) {
+    memStore.set(k, v);
+  },
+});
+assert.deepEqual(okRes, { ok: true, quotaExceeded: false });
+
+const quotaRes = saveState(withDeriv, {
+  setItem() {
+    const err = new Error('Quota exceeded');
+    err.name = 'QuotaExceededError';
+    throw err;
+  },
+});
+assert.deepEqual(quotaRes, { ok: false, quotaExceeded: true });
+
+// 5. studyStep, splitView, reviewMeta, and normalized graph overlay drawings
+const withStudy = migrateState({
+  studyStep: 2,
+  splitView: false,
+  reviewMeta: {
+    'm1-1': { lastGradedAt: 1700000000000, passCount: 2, mastery: 'mastered' },
+    'm1-2': { lastGradedAt: -5, passCount: 'bad', mastery: 'unknown' },
+  },
+  drawings: {
+    'graph-g01': {
+      normalized: true,
+      strokes: [
+        { color: '#b91c1c', width: 2.4, eraser: false, points: [[0.12345, 0.87654, 0.6], [1.4, -0.2]] },
+      ],
+    },
+  },
+});
+assert.equal(withStudy.studyStep, 2);
+assert.equal(withStudy.splitView, false);
+assert.deepEqual(withStudy.reviewMeta['m1-1'], {
+  lastGradedAt: 1700000000000,
+  passCount: 2,
+  mastery: 'mastered',
+});
+assert.deepEqual(withStudy.reviewMeta['m1-2'], {
+  lastGradedAt: 0,
+  passCount: 0,
+  mastery: 'new',
+});
+assert.equal(withStudy.drawings['graph-g01'].normalized, true);
+assert.deepEqual(withStudy.drawings['graph-g01'].strokes[0].points, [
+  [0.1235, 0.8765, 0.6],
+  [1, 0, 0.5],
+]);
+assert.equal(migrateState({ studyStep: 99 }).studyStep, 1);
 
 console.log('check-legacy.mjs PASS');

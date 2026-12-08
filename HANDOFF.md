@@ -1,21 +1,21 @@
 # HANDOFF — ice-essay-drill
 
 ## 1. 목표 및 현재 상태
-- 내연기관 기말고사(상단 그래프·선도 제시 + 손풀기 유도 + 10분+ 장문 서술) 대비 웹앱(`C:\dev\ice-essay-drill`) 구축, 태블릿 펜 필기 지원 및 GitHub Pages 배포 설정 완료.
-- `c:\대학시험\NotebookLM_소스\06_실전_모의시험지_6대문항_장문서술_모범답안.md`와 앱 데이터(`ice-final-exam.json`) 100% 동기화 유지.
+- 내연기관 기말고사(상단 그래프·선도 제시 + 손풀기 유도 + 10분+ 장문 서술) 대비 웹앱(`C:\dev\ice-essay-drill`) 구축 및 GitHub Pages 배포 완료.
+- 태블릿 3단계 학습(감 잡기 → 빈칸 인출 → 실전 쓰기), 좌우 분할 + 그래프 직접 주석 필기, 나란히 비교 + 에빙하우스 약점 추천 및 필기 버그 6종 수정 완료.
 
 ## 2. 핵심 결정 사항
-- 무의존성 ES Modules 정적 웹앱(포트 `4183`, SSE 핫리로드, `앱실행.bat` 원클릭 실행).
-- 기본 답안 입력을 `✏️ 펜 필기` 캔버스로 유지(`⌨️ 타이핑` 전환 + `🖋️ 펜 전용 ON` 손바닥 무시 + `localStorage` 벡터 저장), Wi-Fi 로컬 연결 UI는 제거.
-- `exam-drill-app`과 동일하게 `main` 브랜치 + `.github/workflows/{ci,pages}.yml`로 `./public` GitHub Pages 배포 구성.
+- 무의존성 ES Modules 정적 웹앱(포트 `4183`, `앱실행.bat`), `main` 브랜치 푸시 시 `.github/workflows/{ci,pages}.yml` 자동 검증·배포.
+- 필기 엔진(`handwriting.js`): `baseCanvas` $O(1)$ 캐시, `➖ 칸 줄이기`/`➕ 칸 늘리기`, iPad `touchType === 'stylus'` 가드, 그래프 정규화 좌표(`0~1`) 오버레이, 수식 유도(`deriv-*`) 백지 필기 지원.
+- 저장(`storage.js`): `studyStep`, `splitView`, `reviewMeta` 및 `saveState` 용량 초과 경고 반환 추가(`schemaVersion: 1` 호환 유지).
 
 ## 3. 변경된 파일
-- `.github/workflows/{ci,pages}.yml`, `.gitattributes`, `.gitignore`, `HANDOFF.md`
-- `scripts/serve.mjs`, `public/index.html`, `public/js/app.js` (Wi-Fi 태블릿 연결 기능 제거)
+- `public/js/{app,handwriting,storage}.js`, `public/styles.css`
+- `tests/check-legacy.mjs`, `HANDOFF.md`
 
 ## 4. 막힌 문제 / 주의사항
-- `origin`: `https://github.com/ryan2657-cloud/ice-essay-drill.git` (원격 저장소 생성 후 `git push -u origin main` 및 Pages Source `GitHub Actions` 설정 필요).
+- GitHub Pages URL: `https://ryan2657-cloud.github.io/ice-essay-drill/`
 - `10_p202_저압EGR_배관구성도.png` 원본 슬라이드 하단 오타 주의 배지 자동 표시됨.
 
 ## 5. 다음 할 일
-1. GitHub에서 `ryan2657-cloud/ice-essay-drill` 빈 저장소 생성 후 `main` 푸시 및 Pages 배포 확인.
+1. 태블릿 브라우저에서 `https://ryan2657-cloud.github.io/ice-essay-drill/` 접속 후 3단계 학습·그래프 주석·나란히 비교 실전 훈련 진행.
