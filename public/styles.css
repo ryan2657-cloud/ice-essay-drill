@@ -272,6 +272,9 @@ body {
 .badge-accent { background: var(--accent-soft); color: var(--accent); }
 .badge-warn { background: var(--warn-soft); color: var(--warn); }
 .badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-splus { background: #dc2626; color: #ffffff; }
+.badge-s { background: #ea580c; color: #ffffff; }
+.badge-a { background: var(--primary-soft); color: var(--primary); }
 
 .subq-prompt { font-size: 1rem; font-weight: 700; margin: 6px 0 12px; }
 

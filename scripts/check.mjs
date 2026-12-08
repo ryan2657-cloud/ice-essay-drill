@@ -16,10 +16,10 @@ for (const rel of ['public/js/storage.js', 'public/js/math.js', 'public/js/app.j
 // 2. Legacy state compatibility tests
 execFileSync(process.execPath, [path.join(ROOT, 'tests', 'check-legacy.mjs')], { stdio: 'inherit' });
 
-// 3. JSON schema & 18 PNG image integrity
+// 3. JSON schema & 16 PNG image integrity
 const data = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'ice-final-exam.json'), 'utf8'));
-assert.equal(data.graphs.length, 18, 'Expected 18 graphs');
-assert.equal(data.derivations.length, 8, 'Expected 8 derivations');
+assert.equal(data.graphs.length, 16, 'Expected 16 graphs');
+assert.equal(data.derivations.length, 6, 'Expected 6 derivations');
 assert.equal(data.majorQuestions.length, 6, 'Expected 6 majorQuestions');
 
 const graphMap = new Map(data.graphs.map((g) => [g.id, g]));
@@ -41,6 +41,6 @@ for (const mq of data.majorQuestions) {
     assert.ok(Array.isArray(sq.rubric) && sq.rubric.length >= 2, `Missing rubric in ${sq.id}`);
   }
 }
-assert.equal(subCount, 20, 'Expected 20 subQuestions');
+assert.equal(subCount, 17, 'Expected 17 subQuestions');
 
-console.log(`check.mjs PASS (18 PNGs, 8 derivations, 6 majorQuestions, ${subCount} subQuestions)`);
+console.log(`check.mjs PASS (16 PNGs, 6 derivations, 6 majorQuestions, ${subCount} subQuestions)`);

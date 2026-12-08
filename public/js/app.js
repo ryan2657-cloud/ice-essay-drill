@@ -17,6 +17,12 @@ function byId(id) {
   return document.getElementById(id);
 }
 
+function probBadgeClass(tier) {
+  if (tier === 'S+') return 'badge-splus';
+  if (tier === 'S') return 'badge-s';
+  return 'badge-a';
+}
+
 function persistState() {
   return saveState(state);
 }
@@ -273,7 +279,8 @@ function renderExamTab() {
       const done = rubrics.filter((r) => state.rubricChecks[r.id]).length;
       const pct = rubrics.length ? Math.round((done / rubrics.length) * 100) : 0;
       const shortTitle = mq.title.replace(/^대문항 \d+\.\s*/, '');
-      return `<option value="${mq.id}" ${mq.id === activeMajor.id ? 'selected' : ''}>대문항 ${mq.number}. ${shortTitle} (${pct}%)</option>`;
+      const probTag = mq.probLabel ? `[${mq.probLabel}] ` : '';
+      return `<option value="${mq.id}" ${mq.id === activeMajor.id ? 'selected' : ''}>${probTag}대문항 ${mq.number}. ${shortTitle} (${pct}%)</option>`;
     })
     .join('');
 
@@ -370,6 +377,7 @@ function renderExamTab() {
     <article class="card focus-card" id="subq-${sq.id}">
       <div class="subq-head">
         <div class="badge-row">
+          ${sq.probLabel ? `<span class="badge ${probBadgeClass(sq.probTier)}">${sq.probLabel}</span>` : ''}
           <span class="badge badge-primary">세부문항 ${sq.label}</span>
           <span class="badge badge-accent">${sq.type}</span>
           <span class="badge badge-warn">${sq.points}점</span>
@@ -552,7 +560,8 @@ function renderExamTab() {
         const opt = byId('major-select')?.querySelector(`option[value="${activeMajor.id}"]`);
         if (opt) {
           const shortTitle = activeMajor.title.replace(/^대문항 \d+\.\s*/, '');
-          opt.textContent = `대문항 ${activeMajor.number}. ${shortTitle} (${majorPct}%)`;
+          const probTag = activeMajor.probLabel ? `[${activeMajor.probLabel}] ` : '';
+          opt.textContent = `${probTag}대문항 ${activeMajor.number}. ${shortTitle} (${majorPct}%)`;
         }
 
         renderSummaryStrip();
@@ -636,7 +645,7 @@ function renderDerivationsTab() {
         <article class="card" id="deriv-card-${d.id}">
           <div class="subq-head">
             <div class="badge-row">
-              <span class="badge badge-primary">${d.priority}</span>
+              <span class="badge ${probBadgeClass(d.probTier)}">${d.priority}</span>
               <h3 style="margin:0;font-size:1.02rem;">${d.title}</h3>
             </div>
             <button type="button" class="btn btn-xs ${isDone ? 'btn-accent' : ''}" data-deriv-done="${d.id}">
@@ -734,7 +743,7 @@ function renderDerivationsTab() {
 function renderGraphsTab() {
   const container = byId('tab-graphs');
   const cats = [
-    { id: 'all', label: '전체 (18)' },
+    { id: 'all', label: '전체 (16)' },
     { id: 'cycle', label: '사이클 P-V' },
     { id: 'diesel', label: '디젤·스월·HRR' },
     { id: 'egr_phit', label: 'ID-ID·EGR·Φ-T' },
@@ -763,7 +772,10 @@ function renderGraphsTab() {
       return `
         <article class="card">
           <div class="subq-head">
-            <span class="badge badge-primary">${g.page}</span>
+            <div class="badge-row">
+              ${g.probLabel ? `<span class="badge ${probBadgeClass(g.probTier)}">${g.probLabel}</span>` : ''}
+              <span class="badge badge-primary">${g.page}</span>
+            </div>
             <button type="button" class="btn btn-xs" data-jump-major="${g.linkedMajorId}">연계 대문항 →</button>
           </div>
           <h3 style="margin:0 0 8px;font-size:0.96rem;">${g.title}</h3>
@@ -835,6 +847,7 @@ function renderReviewTab() {
           <div class="rec-row">
             <div>
               <div class="badge-row" style="margin-bottom:4px;">
+                ${item.sq.probLabel ? `<span class="badge ${probBadgeClass(item.sq.probTier)}">${item.sq.probLabel}</span>` : ''}
                 <span class="badge badge-primary">대문항 ${item.mq.number} · 세부 ${item.sq.label}</span>
                 <span class="badge ${item.missedZeroRisk ? 'badge-danger' : 'badge-warn'}">${item.reasonLabel}</span>
               </div>
@@ -872,6 +885,7 @@ function renderReviewTab() {
               <article class="card">
                 <div class="subq-head">
                   <div class="badge-row">
+                    ${sq.probLabel ? `<span class="badge ${probBadgeClass(sq.probTier)}">${sq.probLabel}</span>` : ''}
                     <span class="badge badge-primary">대문항 ${mq.number} · 세부 ${sq.label}</span>
                     <span class="badge badge-warn">${reasonLabel}</span>
                     ${isBookmarked ? '<span class="badge badge-warn">★ 북마크</span>' : ''}
@@ -983,6 +997,10 @@ async function boot() {
 
   const resp = await fetch('./data/ice-final-exam.json', { cache: 'no-store' });
   examData = await resp.json();
+
+  if (!state.activeSubId && Object.keys(state.rubricChecks || {}).length === 0 && examData.majorQuestions?.[0]) {
+    state.activeMajorId = examData.majorQuestions[0].id;
+  }
 
   byId('app-title').textContent = '내연기관 기말 훈련';
 
