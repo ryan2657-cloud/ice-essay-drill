@@ -1,7 +1,6 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -9,7 +8,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 const HOST = '127.0.0.1';
-const LISTEN_HOST = '0.0.0.0';
 const PREFERRED_PORT = 4183;
 const MAX_PORT_TRIES = 20;
 const RELOAD_ENDPOINT = '/__hot_reload';
@@ -234,26 +232,7 @@ function createHotReloadManager(enableReload) {
   return { start, handleSse, close };
 }
 
-function getLanAddresses() {
-  const nets = os.networkInterfaces();
-  const ips = [];
-  for (const [name, addrs] of Object.entries(nets)) {
-    for (const addr of addrs || []) {
-      if (addr.family === 'IPv4' && !addr.internal) {
-        ips.push({ name, address: addr.address });
-      }
-    }
-  }
-  ips.sort((a, b) => {
-    const aWifi = /wi-?fi|wlan/i.test(a.name) ? 0 : 1;
-    const bWifi = /wi-?fi|wlan/i.test(b.name) ? 0 : 1;
-    if (aWifi !== bWifi) return aWifi - bWifi;
-    return a.address.localeCompare(b.address);
-  });
-  return ips.map((x) => x.address);
-}
-
-function createStaticServer(hotReload, enableReload, getPort) {
+function createStaticServer(hotReload, enableReload) {
   return http.createServer((req, res) => {
     const urlObj = new URL(req.url || '/', `http://${HOST}`);
     let pathname = '/';
@@ -262,17 +241,6 @@ function createStaticServer(hotReload, enableReload, getPort) {
     } catch {
       res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Bad Request');
-      return;
-    }
-
-    if (pathname === '/__server_info') {
-      const port = getPort();
-      const lanUrls = getLanAddresses().map((ip) => `http://${ip}:${port}`);
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-store',
-      });
-      res.end(JSON.stringify({ port, lanUrls }));
       return;
     }
 
@@ -328,8 +296,7 @@ function startServer(port, attempt = 0) {
   const openPath = getOpenPath();
   const appName = readAppName();
   const hotReload = createHotReloadManager(enableReload);
-  let activePort = port;
-  const server = createStaticServer(hotReload, enableReload, () => activePort);
+  const server = createStaticServer(hotReload, enableReload);
 
   server.once('error', (err) => {
     if (err.code === 'EADDRINUSE' && port !== 0 && attempt < MAX_PORT_TRIES) {
@@ -341,7 +308,7 @@ function startServer(port, attempt = 0) {
     process.exit(1);
   });
 
-  server.listen(port, LISTEN_HOST, () => {
+  server.listen(port, HOST, () => {
     hotReload.start();
 
     const shutdown = () => {
@@ -352,17 +319,11 @@ function startServer(port, attempt = 0) {
     process.once('SIGTERM', shutdown);
 
     const addr = server.address();
-    activePort = typeof addr === 'object' && addr ? addr.port : port;
+    const activePort = typeof addr === 'object' && addr ? addr.port : port;
     const url = `http://${HOST}:${activePort}${openPath}`;
-    const lanUrls = getLanAddresses().map((ip) => `http://${ip}:${activePort}${openPath}`);
     console.log('====================================================');
     console.log(`  로컬 개발 서버가 실행 중입니다. (${appName})`);
-    console.log(`  PC 주소: ${url}`);
-    if (lanUrls.length > 0) {
-      for (const lanUrl of lanUrls) {
-        console.log(`  태블릿(같은 Wi-Fi) 주소: ${lanUrl}`);
-      }
-    }
+    console.log(`  주소: ${url}`);
     console.log(`  핫리로드: ${enableReload ? 'ON (파일 저장 시 자동 새로고침)' : 'OFF'}`);
     console.log('  종료하려면 이 창을 닫거나 Ctrl+C를 누르세요.');
     console.log('====================================================');

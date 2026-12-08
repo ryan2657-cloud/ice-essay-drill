@@ -1,6 +1,9 @@
 .env
 .env.*
 node_modules/
+dist/
+build/
+repomix-output*
 *.tmp
 *.log
 .DS_Store
