@@ -119,4 +119,13 @@ assert.deepEqual(withStudy.drawings['graph-g01'].strokes[0].points, [
 ]);
 assert.equal(migrateState({ studyStep: 99 }).studyStep, 1);
 
+// 6. Half-screen viewer preferences (activeSubId, graphPinned)
+const withViewer = migrateState({
+  activeSubId: 'm2-2',
+  graphPinned: false,
+});
+assert.equal(withViewer.activeSubId, 'm2-2');
+assert.equal(withViewer.graphPinned, false);
+assert.equal(migrateState({ activeSubId: 123, graphPinned: 'yes' }).graphPinned, true);
+
 console.log('check-legacy.mjs PASS');

@@ -5,6 +5,8 @@ export function createDefaultState() {
     schemaVersion: 1,
     activeTab: 'exam',
     activeMajorId: 'm1',
+    activeSubId: '',
+    graphPinned: true,
     studyStep: 1,
     splitView: true,
     theme: 'light',
@@ -67,6 +69,12 @@ export function migrateState(raw) {
   }
   if (typeof raw.activeMajorId === 'string' && raw.activeMajorId.trim()) {
     state.activeMajorId = raw.activeMajorId.trim();
+  }
+  if (typeof raw.activeSubId === 'string' && raw.activeSubId.trim()) {
+    state.activeSubId = raw.activeSubId.trim();
+  }
+  if (typeof raw.graphPinned === 'boolean') {
+    state.graphPinned = raw.graphPinned;
   }
   if (raw.studyStep === 1 || raw.studyStep === 2 || raw.studyStep === 3) {
     state.studyStep = raw.studyStep;
