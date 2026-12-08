@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내연기관 기말고사 장문 서술 · 유도 훈련</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">2026-2 기말 실전</span>
+        <div>
+          <h1 id="app-title">내연기관 장문 서술 · 수식 유도 · 그래프 해독</h1>
+          <p id="app-subtitle" class="muted">큰 틀 6대문항 · 세부문항 20개 · 10분 장문 인출 &amp; 교수님 채점 루브릭</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="timer-pill" id="timer-box" title="세부문항 10분 장문 서술 페이싱 타이머">
+          <span class="timer-label">⏱️</span>
+          <span id="timer-display">00:00</span>
+          <button type="button" id="timer-toggle-btn" class="btn btn-xs">시작</button>
+          <button type="button" id="timer-reset-btn" class="btn btn-xs btn-ghost">리셋</button>
+        </div>
+        <button type="button" id="cheatsheet-btn" class="btn btn-danger-outline">⚠️ 0점 방지 치트시트</button>
+        <button type="button" id="theme-toggle-btn" class="btn btn-ghost" aria-label="테마 전환">🌙 다크</button>
+      </div>
+    </div>
+    <nav class="tabs-bar" aria-label="학습 모드">
+      <button type="button" class="tab-btn active" data-tab="exam">📝 실전 시험지 쓰기</button>
+      <button type="button" class="tab-btn" data-tab="derivations">📐 수식 유도 스텝 (8)</button>
+      <button type="button" class="tab-btn" data-tab="graphs">📊 18대 그래프 플래시</button>
+      <button type="button" class="tab-btn" data-tab="review">🎯 약점 · 놓친 루브릭 <span id="review-badge" class="pill-count">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="summary-strip" id="summary-strip"></section>
+    <section id="tab-exam" class="tab-panel active"></section>
+    <section id="tab-derivations" class="tab-panel"></section>
+    <section id="tab-graphs" class="tab-panel"></section>
+    <section id="tab-review" class="tab-panel"></section>
+  </main>
+
+  <!-- 그래프 풀스크린 라이트박스 -->
+  <dialog id="lightbox-modal" class="modal modal-wide">
+    <div class="modal-head">
+      <div>
+        <span id="lightbox-meta" class="badge badge-primary"></span>
+        <h3 id="lightbox-title">그래프 확대 보기</h3>
+      </div>
+      <button type="button" id="lightbox-close" class="btn btn-ghost">닫기 ✕</button>
+    </div>
+    <div id="lightbox-warning" class="alert-warn hidden"></div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="확대 그래프" />
+    </div>
+  </dialog>
+
+  <!-- 교수님 0점 방지 치트시트 모달 -->
+  <dialog id="cheatsheet-modal" class="modal">
+    <div class="modal-head">
+      <h3>⚠️ 이정우 교수님 0점 방지 5계명 &amp; 기말 함정</h3>
+      <button type="button" id="cheatsheet-close" class="btn btn-ghost">닫기 ✕</button>
+    </div>
+    <div id="cheatsheet-body" class="modal-body"></div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

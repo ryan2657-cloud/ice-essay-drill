@@ -1,0 +1,11 @@
+{
+  "name": "ice-essay-drill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Internal Combustion Engine Final Exam Essay, Formula Derivation, and Graph Analysis Drill App.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

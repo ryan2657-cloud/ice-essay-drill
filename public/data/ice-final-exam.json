@@ -1,0 +1,719 @@
+{
+  "schemaVersion": 1,
+  "title": "내연기관 기말고사 실전 장문 서술 · 수식 유도 훈련",
+  "subtitle": "충남대 자율운항시스템공학과 2026-2 이정우 교수님 기말 대비 (그래프 18선 · 6대문항 20세부문항)",
+  "cheatSheet": {
+    "zeroPointRules": [
+      "유도 문제에 말로만 정성 서술하면 무조건 0점: 반드시 지배방정식 선언 → 가정/치환 → 최종식 전개.",
+      "용어 엄격성: '흡기/배기' 단독 표기 시 0점 → '흡기 밸브 / 배기 밸브 / 흡기 포트' 정확히 구분.",
+      "노킹 vs 조기점화 구분: 노킹 = 정상 점화 후 말미 End-gas 자발화 / 조기점화(Pre-ignition) = 점화 전 연료 100% 자발화.",
+      "인과 고리 완결: '국사처럼 인과관계' 서술 (예: 온도차 → 밀도차 → 체적변화율 / 산소희석 → τ_id↑ → 혼합시간↑ → NVH↓).",
+      "지수·분모분자·부호 오기 시 단답 0점: (k-1) vs k, HRR < 0 = 증발 잠열 흡수."
+    ],
+    "commonTraps": [
+      "HRR 초기 음(-)의 구간은 '열손실'이나 '소화'가 아니라 디젤 연료의 '증발 잠열 흡수' 구간이다.",
+      "글로우 플러그는 스파크 점화원이 아니라 냉시동 시 증발을 돕는 '전기 히터(1000~1500 K)'이며 착화는 여전히 자발화다.",
+      "고압축비(동일 압축비)에서는 Otto 효율이 우세하지만, 최고압력(P_max) 제한 시에는 Diesel(정압) 일·효율이 우세하다.",
+      "디젤은 연비·열효율이 높아 가솔린(SI)보다 CO2 배출량이 훨씬 적다(500~600 vs 900 g/kWh).",
+      "수소는 질량당 LHV(120 MJ/kg)는 최고지만, PFI 시 흡기 체적의 약 30%(29.5%)를 점유해 출력이 반감된다.",
+      "10_p202 저압 EGR 슬라이드 하단의 '고압-EGR System' 표기는 교수님 원본 오타이며 그림·내용은 저압(LP-EGR)이다."
+    ]
+  },
+  "graphs": [
+    {
+      "id": "g01",
+      "file": "01_p088_Dual사이클_디젤가시화_AHRR연계.png",
+      "page": "정규 p.88",
+      "category": "cycle",
+      "title": "Dual 사이클 ↔ 디젤 가시화 AHRR 연계",
+      "expectedQuestion": "Dual cycle의 2-3(정적)과 3-4(정압) 구간이 디젤 AHRR 파형의 어느 연소에 대응하는지 설명하고, 예혼합 비율 증가 시 열효율 변화를 서술하시오.",
+      "keyRecallChips": ["2-3 정적 = 예혼합 연소", "3-4 정압 = 확산 화염", "예혼합↑ → Otto 근접 → 열효율↑"],
+      "linkedMajorId": "m2"
+    },
+    {
+      "id": "g02",
+      "file": "02_p089_사이클비교_동일압축비_vs_동일Pmax.png",
+      "page": "정규 p.89",
+      "category": "cycle",
+      "title": "Otto·Diesel·Dual 사이클 비교 (동일 압축비 vs 동일 Pmax)",
+      "expectedQuestion": "좌측(동일 압축비)과 우측(동일 P_max 제한) P-V 선도의 순일(면적) 차이를 비교하고, 왜 대형 선박 DF 엔진이 정압 연소(HPI)를 채택하는지 서술하시오.",
+      "keyRecallChips": ["동일 Rc: η_Otto > η_Dual > η_Diesel", "P_max 고정: W_Diesel > W_Otto", "선박 엔진 파손 방지"],
+      "linkedMajorId": "m1"
+    },
+    {
+      "id": "g03",
+      "file": "03_p289_DualFuel_LogPV선도_IdealOtto근접.png",
+      "page": "정규 p.289",
+      "category": "rcci",
+      "title": "Dual-Fuel PCI Log P-Log V 선도 (Ideal Otto 근접)",
+      "expectedQuestion": "부스트 압력 증가에 따라 θ_10-90 연소기간이 단축되며 Log P-Log V 선도가 Ideal Otto cycle에 근접할 때 열효율이 향상되는 이유를 서술하시오.",
+      "keyRecallChips": ["연소기간 θ_10-90 단축", "등적 연소 근접", "열손실·연소손실 감소"],
+      "linkedMajorId": "m4"
+    },
+    {
+      "id": "g04",
+      "file": "04_p194_액상침투거리_LiquidLength_vs_SprayTip.png",
+      "page": "정규 p.194",
+      "category": "diesel",
+      "title": "액상 침투거리(Liquid Length) vs 기상 분무 선단(Spray Tip)",
+      "expectedQuestion": "Mie scattering(액상, 실선)은 일정 거리에서 포화되는데 Shadowgraphy(기상, 점선)만 계속 전진하는 이유와 증발·착화 위치를 서술하시오.",
+      "keyRecallChips": ["Mie = 액상", "Shadowgraphy = 기상", "액상 앞쪽에 이미 기화 연료 분포"],
+      "linkedMajorId": "m2"
+    },
+    {
+      "id": "g05",
+      "file": "05_p195_피스톤보울_스월강도_크랭크각도그래프.png",
+      "page": "정규 p.195",
+      "category": "diesel",
+      "title": "크랭크 각도별 스월 강도(Swirl Ratio) 및 피스톤 보울 유동",
+      "expectedQuestion": "650~720 deg 부근에서 감소하던 Swirl ratio가 상사점 직전 다시 급상승하는 원인을 각운동량 보존 식으로 유도·설명하시오.",
+      "keyRecallChips": ["L = Iω ∝ mr²ω = const", "보어 → 좁은 보울 진입(r↓)", "각속도 ω 급증"],
+      "linkedMajorId": "m1"
+    },
+    {
+      "id": "g06",
+      "file": "06_p198_JohnDec_정상제트_4단시간그래프_T_HR_Soot_NOx.png",
+      "page": "정규 p.198",
+      "category": "diesel",
+      "title": "John Dec 정상 연소 제트 도식 & 4단 시간 그래프",
+      "expectedQuestion": "John Dec 정상 제트와 우측 4단 그래프(온도/누적열방출·Soot·O2·NOx)를 연계해 농후 예혼합 반응대, Soot 생성·산화, 외곽 확산화염 NOx 생성을 서술하시오.",
+      "keyRecallChips": ["φ≈4 농후 예혼합(PAH)", "플룸 내부 O2=0 → Soot 성장", "외곽 확산화염 고온 → Thermal NOx"],
+      "linkedMajorId": "m2"
+    },
+    {
+      "id": "g07",
+      "file": "07_p200_일반디젤연소_HRR_구간별해석.png",
+      "page": "정규 p.200",
+      "category": "diesel",
+      "title": "일반 디젤 연소 열방출률(HRR) 구간별 종합",
+      "expectedQuestion": "열방출률 공식을 유도하고, 그래프상 점화지연(0~10%)·예혼합 연소·확산 화염·후연소 구간과 초기 음(-)의 HRR 의미를 서술하시오.",
+      "keyRecallChips": ["γ/(γ-1) P dV/dθ + 1/(γ-1) V dP/dθ", "HRR < 0 = 증발 잠열", "SOC = MFB 10%"],
+      "linkedMajorId": "m2"
+    },
+    {
+      "id": "g08",
+      "file": "08_p260_ID_vs_분사기간_엔진맵_고부하_저부하_RoHR.png",
+      "page": "정규 p.260",
+      "category": "egr_phit",
+      "title": "ID vs 분사기간 엔진 운전맵 및 고부하(16 bar)/저부하(4 bar) RoHR",
+      "expectedQuestion": "저부하(4 bar)는 ID > Injection period 구현이 가능하지만 고부하(16 bar)는 ID < Injection period가 되는 물리적 이유를 우측 RoHR 파형과 연결해 서술하시오.",
+      "keyRecallChips": ["고부하 연료량↑ → 분사기간↑", "물리적 시간(~1 ms) 한계", "양산 디젤 8 bar 이하만 ID-ID>0"],
+      "linkedMajorId": "m3"
+    },
+    {
+      "id": "g09",
+      "file": "09_p201_고압EGR_배관구성도.png",
+      "page": "정규 p.201",
+      "category": "egr_phit",
+      "title": "고압 EGR(HP-EGR) 시스템 배관 구성도",
+      "expectedQuestion": "터빈 전단에서 배기를 추출하는 HP-EGR의 배관 경로상 장점(빠른 응답)과 단점(터빈 일 감소, Intake fouling, 실린더 편차, PM 증가)을 서술하시오.",
+      "keyRecallChips": ["터빈 전단 → 쿨러 → 흡기", "터빈 유량·워크 감소", "카본 퇴적(Intake fouling)"],
+      "linkedMajorId": "m3"
+    },
+    {
+      "id": "g10",
+      "file": "10_p202_저압EGR_배관구성도.png",
+      "page": "정규 p.202",
+      "category": "egr_phit",
+      "title": "저압 EGR(LP-EGR) 시스템 배관 구성도",
+      "expectedQuestion": "DPF 후단에서 컴프레서 전단으로 보내는 LP-EGR의 장점(편차↓, 터보효율↑)과 승용차에서 폐기된 이유(배압밸브, 응결 부식, 느린 응답)를 서술하시오.",
+      "keyRecallChips": ["DPF 후단 → 컴프레서 전단", "컴프레서 응결 부식", "배압밸브 필요·복잡성"],
+      "slideWarning": "원본 슬라이드 하단 '고압-EGR System' 문구는 교수님 오타이며 실제 내용은 저압(LP-EGR)입니다.",
+      "linkedMajorId": "m3"
+    },
+    {
+      "id": "g11",
+      "file": "11_p264_PhiT차트_Soot_NOx_신연소영역.png",
+      "page": "정규 p.264",
+      "category": "egr_phit",
+      "title": "Φ-T 차트 상 Soot/NOx 아일랜드 & 신연소 영역 비교",
+      "expectedQuestion": "Φ-T 차트에서 Soot와 NOx 생성 영역의 좌표를 설명하고, 기존 디젤 대비 LTC(MK)·PCCI·HCCI가 각각 어떻게 배기를 회피하는지 서술하시오.",
+      "keyRecallChips": ["Soot: Φ>2, 1600~2400K", "NOx: Φ≈1, T>2200K", "LTC(대량EGR) / PCCI(조기분사) / HCCI(균질희박)"],
+      "linkedMajorId": "m3"
+    },
+    {
+      "id": "g12",
+      "file": "12_p283_RCCI_Mode1_디젤vs듀얼퓨얼_HRR실측비교.png",
+      "page": "정규 p.283",
+      "category": "rcci",
+      "title": "RCCI Mode 1 (6° BTDC) 디젤 vs 듀얼퓨얼 HRR 실측 비교",
+      "expectedQuestion": "같은 상사점 부근 분사 조건에서 왜 Dual-fuel이 디젤 100%보다 착화가 지연되고 1차 피크가 낮으며(-45 J) 후연소가 커지는지(+40 J) 서술하시오.",
+      "keyRecallChips": ["저반응성 가솔린 → ID 연장", "디젤량 30% → 1차 피크↓", "잔존 가솔린 후연소↑"],
+      "linkedMajorId": "m4"
+    },
+    {
+      "id": "g13",
+      "file": "13_p285_RCCI_Mode3_조기분사_디젤vs듀얼퓨얼_HRR실측비교.png",
+      "page": "정규 p.285",
+      "category": "rcci",
+      "title": "RCCI Mode 3 (46° BTDC) 디젤 vs 듀얼퓨얼 HRR 실측 비교",
+      "expectedQuestion": "대폭 조기 분사 시 디젤 100%가 압축 중 일찍 연소(7.5 deg)할 때의 문제와, Dual-fuel이 EGR 없이도 팽창 초기에 단일 피크를 이루는 원리를 서술하시오.",
+      "keyRecallChips": ["디젤 조기연소 → 압축일·열손실", "가솔린 저반응성 → 자발화 지연", "EGR 없이 팽창초 단일피크"],
+      "linkedMajorId": "m4"
+    },
+    {
+      "id": "g14",
+      "file": "14_p293_RCCI_고부하14bar_Single_vs_Split_HRR압력파형.png",
+      "page": "정규 p.293",
+      "category": "rcci",
+      "title": "RCCI 고부하(14 bar) Single vs Split 자발화 HRR·압력 파형",
+      "expectedQuestion": "고부하 14 bar에서 Single auto-ignition의 문제(PRRmax 23.5 bar/deg)와 Split(Mode 2, 6.5 bar/deg)이 중앙 가솔린 2차 자발화로 해결하는 원리를 서술하시오.",
+      "keyRecallChips": ["고부하 폭압(PRRmax 23.5→6.5)", "연소실 중앙 가솔린 벌키 자발화", "부분부하=Single / 고부하=Split"],
+      "linkedMajorId": "m4"
+    },
+    {
+      "id": "g15",
+      "file": "15_논문p05_Fig3_선박HPDF_vs_LPDF_HRR파형비교.png",
+      "page": "논문 p.5",
+      "category": "paper_fuel",
+      "title": "논문 Fig. 3: 선박 HPDF vs LPDF HRR 파형 비교",
+      "expectedQuestion": "HPDF(이중 피크)와 LPDF(단일 피크)의 착화·연소 메커니즘 차이를 설명하고, 왜 대형 선박은 LPDF/RCCI 대신 HPDF를 채택하는지 서술하시오.",
+      "keyRecallChips": ["HPDF = MP 예혼합 + NH3 후분사(열 자발화)", "LPDF = NH3 예혼합 + 반응성 자발화", "대형 선박 P_max 제한"],
+      "linkedMajorId": "m5"
+    },
+    {
+      "id": "g16",
+      "file": "16_논문p11_Fig14_HPDF_vs_LPDF_최적성능_레이더차트.png",
+      "page": "논문 p.11",
+      "category": "paper_fuel",
+      "title": "논문 Fig. 14: HPDF vs LPDF 최적 성능 레이더 차트",
+      "expectedQuestion": "레이더 차트에서 HPDF가 NOx(74.53%↓)와 P_max(LPDF가 53.85%↑)에서 유리한 이유와, 반대로 LPDF가 GWP(20.53%↓)에서 유리한 물리적 원인을 서술하시오.",
+      "keyRecallChips": ["HPDF: 액상 NH3 잠열 냉각 + 연소 지각 → NOx↓", "LPDF: 급격한 예혼합 → P_max↑", "LPDF: 고온 N2O 분해 → GWP↓"],
+      "linkedMajorId": "m5"
+    },
+    {
+      "id": "g17",
+      "file": "17_p351_연료별_층류화염속도_H2_탄화수소_NH3.png",
+      "page": "정규 p.351",
+      "category": "paper_fuel",
+      "title": "당량비(Φ)별 층류 화염속도 비교 (H2 vs 탄화수소 vs NH3)",
+      "expectedQuestion": "수소(~3 m/s)와 암모니아(~7 cm/s)의 극단적인 층류 화염속도 차이가 각각 엔진 비정상 연소(조기점화·역화) 및 운전영역(RPM·실화)에 미치는 영향을 서술하시오.",
+      "keyRecallChips": ["H2: ~3 m/s, MIE 0.02mJ → 조기점화·역화", "NH3: 7 cm/s, MIE 8mJ → 실화·3000RPM 한계", "희박 λ=0.5 시 H2 속도 완화"],
+      "linkedMajorId": "m6"
+    },
+    {
+      "id": "g18",
+      "file": "18_p368_암모니아엔진_수소5퍼센트_첨가_성능배출그래프.png",
+      "page": "정규 p.368",
+      "category": "paper_fuel",
+      "title": "암모니아 엔진 수소 5% 첨가 시 성능·배출·운전영역 확장 결과",
+      "expectedQuestion": "암모니아 단독 연소 대비 소량의 수소(5%) 첨가 시 BTE, CoV, MFB10-90, 미연 NH3 및 BMEP 운전영역이 어떻게 개선되는지 물리적 원인과 함께 서술하시오.",
+      "keyRecallChips": ["토끼(H2) + 거북이(NH3)", "CoV↓ · MFB10-90↓ · NH3↓", "부분 크래킹(2NH3 → N2 + 3H2)"],
+      "linkedMajorId": "m6"
+    }
+  ],
+  "derivations": [
+    {
+      "id": "d1",
+      "title": "1. 열방출률 (HRR / AHRR) 공식 유도",
+      "priority": "S급 (기출·필수)",
+      "assumptions": [
+        "실린더 내 작동 유체는 이상기체(PV = mRT), 비열비 γ = c_p / c_v는 상수로 가정",
+        "압력 P(θ), 온도 T(θ)는 공간 균일(Single-zone) 및 닫힌 계(IVC~EVO, dm = 0)"
+      ],
+      "steps": [
+        { "note": "열역학 제1법칙 (크랭크각 θ 미분형)", "formula": "$$\\frac{dQ_{\\text{net}}}{d\\theta} = \\frac{dU}{d\\theta} + \\frac{dW}{d\\theta}$$" },
+        { "note": "내부에너지(dU = m c_v dT) 및 경계일(dW = P dV) 대입", "formula": "$$\\frac{dQ_{\\text{net}}}{d\\theta} = m c_v \\frac{dT}{d\\theta} + P \\frac{dV}{d\\theta}$$" },
+        { "note": "이상기체 상태방정식 미분으로 m dT 소거", "formula": "$$P dV + V dP = m R dT \\implies m \\frac{dT}{d\\theta} = \\frac{1}{R}\\left(P\\frac{dV}{d\\theta} + V\\frac{dP}{d\\theta}\\right)$$" },
+        { "note": "c_v / R = 1 / (γ - 1) 관계식 대입 후 정리", "formula": "$$\\frac{dQ_{\\text{net}}}{d\\theta} = \\frac{1}{\\gamma - 1}\\left(P\\frac{dV}{d\\theta} + V\\frac{dP}{d\\theta}\\right) + P\\frac{dV}{d\\theta}$$" }
+      ],
+      "finalFormula": "$$\\frac{dQ_{\\text{net}}}{d\\theta} = \\frac{\\gamma}{\\gamma - 1} P \\frac{dV}{d\\theta} + \\frac{1}{\\gamma - 1} V \\frac{dP}{d\\theta} \\quad [\\text{J/deg}]$$",
+      "physicalMeaning": "실린더 내부 압력 P(θ)와 기구학적 체적 V(θ)만 측정하면 연소 열방출률을 계산할 수 있음. 디젤 초기 HRR < 0 구간은 증발 잠열 흡수 때문.",
+      "trapWarning": "정성 서술만 쓰면 0점. 지수/분모 (γ-1) 누락 및 HRR<0을 열손실로 오기하는 실수 주의."
+    },
+    {
+      "id": "d2",
+      "title": "2. Dual / Otto / Diesel 사이클 효율 및 P_max 제한 비교",
+      "priority": "S급 (선박 DF 직결)",
+      "assumptions": [
+        "공기 표준 사이클(Air-standard), 가역 단열 압축·팽창, 정적/정압 가열",
+        "압축비 R_c = V_1 / V_2, 비열비 k = c_p / c_v, 디젤 단절비 β = V_3 / V_2 (> 1)"
+      ],
+      "steps": [
+        { "note": "Otto 사이클 열효율 (정적 가열)", "formula": "$$\\eta_{\\text{Otto}} = 1 - \\frac{Q_{\\text{out}}}{Q_{\\text{in}}} = 1 - \\frac{T_4 - T_1}{T_3 - T_2} = 1 - \\frac{1}{R_c^{k-1}}$$" },
+        { "note": "Diesel 사이클 열효율 (정압 가열, β > 1)", "formula": "$$\\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$$" },
+        { "note": "동일 압축비(R_c) 비교: β > 1일 때 대괄호 항 > 1", "formula": "$$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$$" }
+      ],
+      "finalFormula": "$$P_{\\max}\\text{ 고정 제한 시:}\\quad W_{\\text{Diesel (정압)}} > W_{\\text{Dual}} > W_{\\text{Otto (정적)}}, \\quad \\eta_{\\text{Diesel}} > \\eta_{\\text{Otto}}$$",
+      "physicalMeaning": "내구성 한계로 최고압력 P_max가 고정되면, 피스톤 하강 중 정압(P=P_max)으로 열을 추가 공급하는 Diesel 사이클의 P-V 선도 면적(순일)이 더 큼 → 대형 선박 DF가 HPI(정압)를 쓰는 핵심 이유.",
+      "trapWarning": "지수 (k-1) 대신 k를 쓰면 0점. '동일 압축비' 조건과 '동일 P_max' 조건의 대소가 정반대임을 반드시 구분."
+    },
+    {
+      "id": "d3",
+      "title": "3. 크랭크 앵글(CA) – 물리적 시간 스케일 환산",
+      "priority": "A급 (분무·혼합 근거)",
+      "assumptions": [
+        "엔진 정속 회전수 N = 1500 rpm 기준",
+        "1회전 = 360 deg CA"
+      ],
+      "steps": [
+        { "note": "초당 회전수(rps) 환산", "formula": "$$f = \\frac{1500\\text{ rev}}{60\\text{ s}} = 25\\text{ rev/s}$$" },
+        { "note": "초당 크랭크 각속도 계산", "formula": "$$\\frac{d\\theta}{dt} = 25 \\times 360^\\circ = 9000\\text{ CA/s}$$" }
+      ],
+      "finalFormula": "$$\\Delta\\theta = 10^\\circ\\text{ CA} \\implies \\Delta t = \\frac{10}{9000}\\text{ s} \\approx 1.11\\text{ ms} \\ (\\approx 1\\text{ ms})$$",
+      "physicalMeaning": "약 1 ms 안에 연료 분사·미립화·증발·공기 혼합·자발화가 모두 끝나야 하므로 초고압 분사와 피스톤 보울 스월 증폭이 필수.",
+      "trapWarning": "단위 환산(분→초, 회전→도) 단계를 생략하지 말 것."
+    },
+    {
+      "id": "d4",
+      "title": "4. 고압 분사 베르누이 유속·유량 및 펌프 일 트레이드오프",
+      "priority": "A급 (판서 2·4)",
+      "assumptions": [
+        "비압축성 정상 유동 가정 (노즐 유량계수 C_d, 노즐 면적 A_n)",
+        "분사 압력 차 ΔP = P_inj - P_cyl"
+      ],
+      "steps": [
+        { "note": "베르누이 방정식 기반 분출 속도(U)", "formula": "$$\\Delta P = P_{\\text{inj}} - P_{\\text{cyl}} \\approx \\frac{1}{2}\\rho_f U^2 \\implies U \\propto \\sqrt{\\frac{\\Delta P}{\\rho_f}}$$" },
+        { "note": "연료 질량유량(ṁ_f) 및 미립화 연쇄", "formula": "$$\\dot{m}_f = C_d A_n \\sqrt{2\\rho_f \\Delta P}, \\quad P_{\\text{inj}}\\uparrow \\Rightarrow \\text{Atomization}\\uparrow \\Rightarrow \\text{Area}\\uparrow \\Rightarrow \\dot{Q}\\uparrow \\Rightarrow \\text{Evap}\\uparrow$$" }
+      ],
+      "finalFormula": "$$P_{\\text{inj}} \\uparrow \\implies \\dot{m}_f \\uparrow,\\ \\text{Air entrainment} \\uparrow,\\ \\text{Duration} \\downarrow \\quad (\\text{단, Fuel pump work}\\uparrow \\Rightarrow \\text{BMEP}\\downarrow)$$",
+      "physicalMeaning": "고압 분사는 혼합·증발 및 분사기간 단축에 절대적으로 유리하지만, 크랭크축 동력으로 고압 펌프를 구동하므로 기계 손실(BMEP 감소)이 동반됨.",
+      "trapWarning": "고압 분사의 장점만 쓰지 말고 펌프 일 증가에 따른 BMEP 감소 트레이드오프를 꼭 병기할 것."
+    },
+    {
+      "id": "d5",
+      "title": "5. 피스톤 보울 각운동량 보존 및 스월 증폭 (p.195)",
+      "priority": "A급 (판서 4·그래프)",
+      "assumptions": [
+        "피스톤 상사점 진입 시 공기의 각운동량 L 보존 (벽면 마찰 무시 근사)",
+        "실린더 보어 직경(80~100 mm) → 피스톤 보울 직경(40~50 mm)로 반경 r 약 절반 감소"
+      ],
+      "steps": [
+        { "note": "강체 회전 근사 각운동량 정의", "formula": "$$L = I\\omega \\propto m r^2 \\omega = \\text{const}$$" },
+        { "note": "반경 r 감소에 따른 각속도 ω 변화", "formula": "$$\\omega \\propto \\frac{1}{r^2} \\quad (\\text{선속도 } v = r\\omega \\propto \\frac{1}{r})$$" }
+      ],
+      "finalFormula": "$$r \\downarrow\\ (\\text{보울 진입}) \\implies \\omega \\uparrow\\ (\\text{Swirl ratio 급상승, p.195 } 650\\text{–}720^\\circ)$$",
+      "physicalMeaning": "압축 중 마찰로 감쇠하던 스월 유동이 TDC 직전 좁은 Re-entrant bowl로 몰리면서 각속도가 다시 치솟아 분무 혼합을 극대화함.",
+      "trapWarning": "과도한 스월은 인접 노즐 분무끼리 겹치는 분무 중첩을 유발할 수 있음을 주의."
+    },
+    {
+      "id": "d6",
+      "title": "6. 점화지연(ID) 실험식 & ID-ID Time 관계식",
+      "priority": "S급 (판서 4·p.260)",
+      "assumptions": [
+        "SOC = 연소 시작 시점(MFB 10%), SOI = 분사 시작, EOI = 분사 종료",
+        "아레니우스형 화학 반응 속도 의존성"
+      ],
+      "steps": [
+        { "note": "분사기간 및 점화지연 정의", "formula": "$$\\text{Injection Duration} = \\text{EOI} - \\text{SOI}, \\qquad \\text{ID} = \\text{SOC} - \\text{SOI}$$" },
+        { "note": "ID-ID Time 정의식", "formula": "$$\\text{ID-ID Time} = \\text{ID} - \\text{Injection Duration} = \\text{SOC} - \\text{EOI}$$" }
+      ],
+      "finalFormula": "$$\\tau_{\\text{id}} \\propto P^{-n} \\exp\\left(\\frac{E_a}{RT}\\right), \\qquad \\text{ID-ID} > 0 \\implies \\text{분사 완료 후 착화 (예혼합↑)}$$",
+      "physicalMeaning": "P↑, T↑면 τ_id↓(단축), EGR로 [O2]↓면 τ_id↑(연장). 고부하에서는 연료량 증가로 분사기간이 길어져 ID-ID > 0 유지 불가.",
+      "trapWarning": "SOC-EOI 순서(부호)를 거꾸로 쓰지 말 것."
+    },
+    {
+      "id": "d7",
+      "title": "7. 수소·암모니아 반응식 · AFR · 발열량(LHV) · PFI 체적손실 · 확산비",
+      "priority": "S급 (24 기말 기출 직결)",
+      "assumptions": [
+        "공기 조성: O2 + 3.76 N2 (분자량: H2=2.016, NH3=17.03, CH4=16.04, O2=32, N2=28)",
+        "생성 H2O가 기상일 때 LHV, 액상일 때 HHV"
+      ],
+      "steps": [
+        { "note": "수소 완전연소 & 이론공연비(AFR)", "formula": "$$\\text{H}_2 + 0.5(\\text{O}_2 + 3.76\\text{N}_2) \\to \\text{H}_2\\text{O} + 1.88\\text{N}_2 \\implies \\text{AFR} = \\frac{0.5(32+3.76\\times 28)}{2.016} \\approx 34.2$$" },
+        { "note": "암모니아 완전연소 & 이론공연비(AFR)", "formula": "$$\\text{NH}_3 + 0.75(\\text{O}_2 + 3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O} + 3.32\\text{N}_2 \\implies \\text{AFR} \\approx 6.05$$" },
+        { "note": "수소 PFI 체적분율 (출력 반감 원인)", "formula": "$$y_{\\text{H}_2} = \\frac{1}{1 + 0.5 + 1.88} = \\frac{1}{3.38} \\approx 29.6\\% \\ (\\approx 30\\%)$$" },
+        { "note": "기체 분자 운동론 확산속도비 & 암모니아 크래킹", "formula": "$$\\frac{v_{\\text{H}_2}}{v_{\\text{CH}_4}} = \\sqrt{\\frac{M_{\\text{CH}_4}}{M_{\\text{H}_2}}} = \\sqrt{\\frac{16}{2}} = \\sqrt{8}, \\qquad 2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$$" }
+      ],
+      "finalFormula": "$$Q_{\\text{LHV}} = \\sum_{\\text{반응물}} n_i \\bar{h}_{f,i}^\\circ - \\sum_{\\text{생성물}} n_j \\bar{h}_{f,j}^\\circ \\implies \\text{H}_2\\ 120\\text{ MJ/kg},\\ \\text{NH}_3\\ 18.6\\text{ MJ/kg}$$",
+      "physicalMeaning": "수소는 질량당 발열량은 120 MJ/kg(본딩에너지 240 kJ/mol)으로 최고지만 PFI 시 공기 체적 30%를 밀어내 출력이 반감됨. 암모니아는 18.6 MJ/kg로 낮으나 10 bar 액화 저장이 장점.",
+      "trapWarning": "p.304(H2-air 3758 kJ/kg)와 p.349(NH3-air 2.64 MJ/kg)는 기준 표가 다르므로 섞어 비교하지 말 것."
+    },
+    {
+      "id": "d8",
+      "title": "8. Thermal NOx 생성률 (Extended Zeldovich Mechanism)",
+      "priority": "B급 (EGR·Zone1 이론근거)",
+      "assumptions": [
+        "N 라디칼 농도 정상상태 근사 (d[N]/dt ≈ 0)",
+        "O + N2 ⇌ NO + N 반응이 높은 활성화 에너지로 율속 단계"
+      ],
+      "steps": [
+        { "note": "Zeldovich 3단계 연쇄 반응", "formula": "$$\\text{O} + \\text{N}_2 \\rightleftharpoons \\text{NO} + \\text{N}, \\quad \\text{N} + \\text{O}_2 \\rightleftharpoons \\text{NO} + \\text{O}, \\quad \\text{N} + \\text{OH} \\rightleftharpoons \\text{NO} + \\text{H}$$" }
+      ],
+      "finalFormula": "$$\\frac{d[\\text{NO}]}{dt} = \\frac{A}{T^{1/2}} \\exp\\left(\\frac{-69090}{T}\\right) [\\text{O}_2]_e^{1/2} [\\text{N}_2]_e$$",
+      "physicalMeaning": "온도 T가 지수함수에 들어가 2000~2200 K 이상에서 NOx가 폭발적으로 증가함 → EGR로 T_ad와 [O2]를 동시에 낮추면 NOx가 급감함.",
+      "trapWarning": "암모니아 연소에서는 Thermal NOx 외에 연료 자체 N에 의한 Fuel-bound NOx(8000~9000 ppm)가 지배적임."
+    }
+  ],
+  "majorQuestions": [
+    {
+      "id": "m1",
+      "number": 1,
+      "title": "대문항 1. 손풀기 필수 수식 · 효율 · 정량 유도 종합",
+      "badge": "1번 문제 유형 (공식·유도 손풀기)",
+      "estimatedMinutes": 25,
+      "imageIds": ["g02", "g05", "g07"],
+      "subQuestions": [
+        {
+          "id": "m1-1",
+          "label": "1-1",
+          "type": "수식 유도",
+          "recommendedMinutes": 7,
+          "points": 10,
+          "prompt": "실린더 내부 압력 P(θ)와 체적 V(θ) 데이터를 이용하여 순 열방출률(AHRR, dQ_net/dθ)을 구하는 공식을 전제 가정부터 단계별로 유도하고, 디젤 연소 초기 HRR < 0 구간의 물리적 의미를 서술하시오.",
+          "hintKeywords": ["이상기체 PV=mRT", "닫힌 계(IVC~EVO)", "열역학 제1법칙 dQ=dU+PdV", "c_v/R = 1/(γ-1)", "증발 잠열 흡수"],
+          "hintLogicFlow": "가정(이상기체·단일영역·닫힌계) → dQ_net/dθ = mc_v(dT/dθ) + P(dV/dθ) → 이상기체 상태방정식 미분 대입 → γ/(γ-1) P dV/dθ + 1/(γ-1) V dP/dθ 도출 → 초기 음(-)의 구간 = 증발 잠열",
+          "modelAnswer": "[전제 가정] ① 실린더 내 가스는 비열비 γ=c_p/c_v가 일정한 이상기체(PV=mRT)이며, ② 압력·온도는 공간 균일(Single-zone)이고, ③ 밸브가 닫힌 구간(IVC~EVO)에서 질량 누설이 없는 닫힌 계(dm=0)라 가정한다.\n\n[단계별 유도]\n1) 열역학 제1법칙 미분형: $$\\frac{dQ_{\\text{net}}}{d\\theta} = \\frac{dU}{d\\theta} + \\frac{dW}{d\\theta} = m c_v \\frac{dT}{d\\theta} + P \\frac{dV}{d\\theta}$$\n2) 이상기체 상태방정식 PV=mRT를 θ에 대해 미분하면 $$P\\frac{dV}{d\\theta} + V\\frac{dP}{d\\theta} = mR\\frac{dT}{d\\theta}$$ 이므로 $$m\\frac{dT}{d\\theta} = \\frac{1}{R}\\left(P\\frac{dV}{d\\theta} + V\\frac{dP}{d\\theta}\\right)$$ 를 대입한다.\n3) $R = c_p - c_v$ 에서 $\\frac{c_v}{R} = \\frac{1}{\\gamma - 1}$ 을 적용하면:\n$$\\frac{dQ_{\\text{net}}}{d\\theta} = \\frac{1}{\\gamma-1}\\left(P\\frac{dV}{d\\theta} + V\\frac{dP}{d\\theta}\\right) + P\\frac{dV}{d\\theta} = \\frac{\\gamma}{\\gamma-1}P\\frac{dV}{d\\theta} + \\frac{1}{\\gamma-1}V\\frac{dP}{d\\theta}$$\n\n[물리적 의미] 실험에서 크랭크각별 압력 P(θ)와 기구학적 체적 V(θ)만 측정하면 열방출률을 산출할 수 있다. 디젤 분사(SOI) 직후 점화지연 중 나타나는 HRR < 0 구간은 연소 소화나 단순 열손실이 아니라, 액상 연료가 주변 고온 공기(~1000 K)로부터 열을 빼앗아 증발하는 '증발 잠열(Latent heat)' 흡수 때문이다.",
+          "rubric": [
+            { "id": "r1-1-1", "text": "전제 가정 3가지(이상기체, 공간 균일, 닫힌 계 dm=0) 명시", "isZeroRisk": false },
+            { "id": "r1-1-2", "text": "열역학 제1법칙과 이상기체 미분 대입 과정을 생략 없이 전개 (말로만 서술 시 0점)", "isZeroRisk": true },
+            { "id": "r1-1-3", "text": "최종식의 계수 γ/(γ-1)과 1/(γ-1) 정확히 표기", "isZeroRisk": true },
+            { "id": "r1-1-4", "text": "HRR < 0 구간을 '증발 잠열 흡수'로 정확히 해석", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m1-2",
+          "label": "1-2",
+          "type": "수식 유도",
+          "recommendedMinutes": 6,
+          "points": 10,
+          "prompt": "상단 사이클 선도(p.89)를 참조하여 Otto 및 Diesel 사이클의 이상 열효율 식을 제시하고, ① 동일 압축비(R_c) 조건과 ② 최고 압력(P_max) 제한 조건에서 각각 어느 사이클의 효율·일(Work)이 우세한지 P-V 선도 면적과 연결해 서술하시오.",
+          "hintKeywords": ["η_Otto = 1 - 1/R_c^(k-1)", "단절비 β=V3/V2", "동일 R_c: Otto 우세", "동일 P_max: Diesel 정압 가열 면적 더 큼"],
+          "hintLogicFlow": "두 효율식 제시(지수 k-1 정확히) → 동일 R_c에서는 β>1로 인해 Otto>Dual>Diesel → P_max 고정 시 Otto는 정적 상승으로 즉시 상한 도달, Diesel은 피스톤 하강 중 정압 열공급으로 P-V 면적(순일) 극대화",
+          "modelAnswer": "1) 이상 열효율 식 (압축비 $R_c=V_1/V_2$, 비열비 $k=c_p/c_v$, 단절비 $\\beta=V_3/V_2>1$):\n$$\\eta_{\\text{Otto}} = 1 - \\frac{1}{R_c^{k-1}}, \\qquad \\eta_{\\text{Diesel}} = 1 - \\frac{1}{R_c^{k-1}}\\left[\\frac{\\beta^k - 1}{k(\\beta - 1)}\\right]$$\n2) **동일 압축비($R_c$) 조건:** $\\beta > 1$일 때 $\\frac{\\beta^k-1}{k(\\beta-1)} > 1$이므로 정적 연소인 **$\\eta_{\\text{Otto}} > \\eta_{\\text{Dual}} > \\eta_{\\text{Diesel}}$** 순으로 열효율이 높다. (CI에서 예혼합 비율이 높을수록 Otto에 근접해 효율이 상승한다.)\n3) **최고 압력($P_{\\max}$) 제한 조건 (우측 선도):** 기계적 내구성 한계로 실린더 최대 허용 압력 $P_{\\max}$가 고정되면, Otto 사이클은 정적 가열($V=\\text{const}$)로 수직 상승하다 즉시 $P_{\\max}$에 부딪혀 공급 열량과 압축비에 제약을 받는다. 반면 Diesel 사이클은 $P_{\\max}$에 도달한 뒤 피스톤이 하강하며 부피가 커지는 동안 **정압 가열($P=P_{\\max}$)**로 추가 열을 공급하므로 $P\\text{-}V$ 선도 내부 면적(순일 $W_{\\text{net}}$)과 열효율이 **$W_{\\text{Diesel}} > W_{\\text{Dual}} > W_{\\text{Otto}}$**가 된다.",
+          "rubric": [
+            { "id": "r1-2-1", "text": "Otto 및 Diesel 효율식의 지수를 (k-1)로 정확히 표기 (k로 쓰면 0점)", "isZeroRisk": true },
+            { "id": "r1-2-2", "text": "동일 압축비 조건에서 Otto 우세 이유(β>1 정적 연소) 설명", "isZeroRisk": false },
+            { "id": "r1-2-3", "text": "P_max 제한 조건에서 Diesel 정압 가열에 의한 P-V 면적(순일) 우위 정확히 서술", "isZeroRisk": true }
+          ]
+        },
+        {
+          "id": "m1-3",
+          "label": "1-3",
+          "type": "수식 유도",
+          "recommendedMinutes": 5,
+          "points": 8,
+          "prompt": "1500 rpm 운전 조건에서 10° CA가 물리적으로 몇 ms에 해당하는지 계산하고, 상단 Swirl ratio 그래프(p.195)에서 650~720° 부근 스월 강도가 급상승하는 이유를 각운동량 보존 식으로 설명하시오.",
+          "hintKeywords": ["25 rev/s", "9000 CA/s", "~1.11 ms", "L = Iω ∝ mr²ω = const", "보울 진입 r↓ → ω↑"],
+          "hintLogicFlow": "1500/60=25 rev/s → ×360=9000 CA/s → 10/9000 ≈ 1.11 ms → L=Iω∝mr²ω 보존 → TDC 직전 좁은 피스톤 보울로 진입해 r 절반 감소 → ω 급증",
+          "modelAnswer": "1) **시간 스케일 환산:** $1500\\text{ rpm} = \\frac{1500}{60} = 25\\text{ rev/s}$이며, 1회전은 $360^\\circ\\text{ CA}$이므로 초당 크랭크 각속도는 $25 \\times 360 = 9000\\text{ CA/s}$이다. 따라서 $\\Delta\\theta = 10^\\circ\\text{ CA}$는 $\\Delta t = \\frac{10}{9000} \\approx 1.11\\text{ ms}$에 불과하다. 이 1 ms 남짓한 시간 안에 분사·미립화·증발·혼합·자발화가 완결되어야 한다.\n2) **스월 급상승 원인(p.195):** 마찰을 무시하면 각운동량 보존 법칙 $L = I\\omega \\propto m r^2 \\omega = \\text{const}$가 성립한다. 압축 중 벽면 마찰로 감쇠하던 공기가 상사점(TDC) 직전 직경이 약 절반인 **피스톤 보울(Re-entrant bowl)** 내부로 진입하면 회전 반경 $r$이 급감하여 각속도 $\\omega \\propto 1/r^2$가 급격히 증폭된다. (단, 과도한 스월은 인접 분무 중첩을 유발할 수 있다.)",
+          "rubric": [
+            { "id": "r1-3-1", "text": "9000 CA/s 및 10° CA ≈ 1.11 ms (~1 ms) 단계별 계산 제시", "isZeroRisk": false },
+            { "id": "r1-3-2", "text": "각운동량 보존 식 L = Iω ∝ mr²ω = const 명시 및 r↓ → ω↑ 연결", "isZeroRisk": true }
+          ]
+        },
+        {
+          "id": "m1-4",
+          "label": "1-4",
+          "type": "수식 유도",
+          "recommendedMinutes": 7,
+          "points": 12,
+          "prompt": "수소(H2)와 암모니아(NH3)의 완전연소 화학양론 반응식을 작성해 이론공연비(AFR)를 구하고, 두 연료의 저위발열량(LHV)과 수소 포트분사(PFI) 시 체적효율 저하(~30% 점유) 및 확산속도비(√8)를 정량적으로 설명하시오.",
+          "hintKeywords": ["H2+0.5(O2+3.76N2)", "AFR 34.2 vs 6.05", "LHV 120 vs 18.6 MJ/kg", "몰분율 1/3.38 ≈ 29.6%", "√(16/2)=√8"],
+          "hintLogicFlow": "완전연소 반응식 2개 → 분자량 대입 AFR(34.2, 6.05) → LHV 정의(생성엔탈피 차, H2O 기상) 및 수치(120, 18.6) → 수소 몰분율 29.6% 공기 체적 잠식 → 운동에너지 동일 시 속도비 √(M_CH4/M_H2)=√8",
+          "modelAnswer": "1) **화학양론 반응식 및 이론공연비(AFR):**\n- 수소: $$\\text{H}_2 + 0.5(\\text{O}_2 + 3.76\\text{N}_2) \\to \\text{H}_2\\text{O} + 1.88\\text{N}_2 \\implies \\text{AFR}_{\\text{H}_2} = \\frac{0.5(32+3.76\\times 28)}{2.016} \\approx 34.2$$\n- 암모니아: $$\\text{NH}_3 + 0.75(\\text{O}_2 + 3.76\\text{N}_2) \\to 1.5\\text{H}_2\\text{O} + 3.32\\text{N}_2 \\implies \\text{AFR}_{\\text{NH}_3} = \\frac{0.75(32+3.76\\times 28)}{17.03} \\approx 6.05$$\n2) **발열량(LHV):** 생성물 중 $\\text{H}_2\\text{O}$가 기상일 때 반응물과 생성물의 생성엔탈피 차이로 계산($Q_{\\text{LHV}} = \\sum n_i \\bar{h}_{f,i}^\\circ - \\sum n_j \\bar{h}_{f,j}^\\circ$)하며, 수소는 **120 MJ/kg**(H-H 본딩에너지 240 kJ/mol 기반, 질량당 최고), 암모니아는 **18.6 MJ/kg**(알코올계보다도 낮음)이다.\n3) **수소 PFI 체적효율 저하 & 확산비:** 수소의 이론공연비 혼합기 총 몰수(1+0.5+1.88=3.38) 중 수소가 차지하는 체적분율은 $1/3.38 \\approx 29.6\\%$로, 포트분사 시 흡기 체적의 약 30%를 밀어내어 공기 흡입량 감소 및 출력 반감을 초래한다. 또한 기체 분자 운동론($E_k \\propto T$)에 의해 $\\frac{v_{\\text{H}_2}}{v_{\\text{CH}_4}} = \\sqrt{\\frac{16}{2}} = \\sqrt{8}$배($\\sim 1300$ vs $500\\text{ m/s}$) 빠르게 확산하여 직분 인젝터 누설(Leakage) 제어가 까다롭다.",
+          "rubric": [
+            { "id": "r1-4-1", "text": "H2(0.5 O2) 및 NH3(0.75 O2) 반응식과 AFR(34.2, 6.05) 정확히 도출", "isZeroRisk": true },
+            { "id": "r1-4-2", "text": "LHV 정의(H2O 기상) 및 수치(H2 120, NH3 18.6 MJ/kg) 정확히 제시", "isZeroRisk": false },
+            { "id": "r1-4-3", "text": "수소 PFI 체적분율 1/3.38 ≈ 30% 점유에 따른 출력 저하 및 확산속도비 √8 도출", "isZeroRisk": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "number": 2,
+      "title": "대문항 2. 디젤 연소 종합 (John Dec ↔ HRR ↔ Dual Cycle)",
+      "badge": "기출 1순위 (3종 선도 통합)",
+      "estimatedMinutes": 25,
+      "imageIds": ["g01", "g04", "g06", "g07"],
+      "subQuestions": [
+        {
+          "id": "m2-1",
+          "label": "2-1",
+          "type": "그래프 해석",
+          "recommendedMinutes": 6,
+          "points": 8,
+          "prompt": "상단 분무 증발 그래프(p.194)에서 Mie scattering(액상)과 Shadowgraphy(기상)가 포착하는 물리량의 차이를 설명하고, 왜 액상 침투거리(실선)는 일정 거리에서 포화되는지(증발·열전달 관점) 서술하시오.",
+          "hintKeywords": ["Mie scattering = 액적(Liquid)", "Shadowgraphy = 기체 굴절(Vapor)", "고압분사→미립화↑→표면적↑→열전달↑→증발↑", "가시화 하얀부분=액체"],
+          "hintLogicFlow": "Mie(액상 산란) vs Shadowgraphy(밀도차 굴절 기상) → 고온 압축공기(~1000 K) 열 흡수로 액상 끝단은 일정 거리에서 모두 기화 포화 → 그 앞쪽 기상 선단이 계속 전진하며 외곽 가연범위 도달 시 착화",
+          "modelAnswer": "1) **계측 기법 차이:** **Mie scattering**은 액적(Liquid)이 빛을 반사·산란시키는 원리로 **액상 침투거리(Liquid length)**를 측정하고, **Shadowgraphy(및 Random dot)**는 기체 통과 시 밀도 차이에 의한 빛의 굴절을 이용해 **기상(Vapor) 분포와 Spray tip penetration**을 관측한다.\n2) **액상 포화 원인:** 디젤은 자발화는 잘 되나 휘발성(증발)이 낮아 압축 말미 고온·고압 공기(~1000 K)에 초고압으로 분사한다. 분사압 상승으로 미립화가 촉진되면 표면적이 넓어져 단위시간당 열전달 및 증발이 급증한다. 따라서 분사 후 일정 거리에 도달하면 공급되는 액적이 주변 공기의 열을 흡수해 완전히 기화하므로 **액상 길이는 평형 포화(약 25~35 mm)**에 도달하고, 기화된 연료만 계속 전진하며 바깥쪽 가연범위에서 착화가 시작된다.",
+          "rubric": [
+            { "id": "r2-1-1", "text": "Mie scattering(액상) vs Shadowgraphy(기상) 명확히 구분", "isZeroRisk": false },
+            { "id": "r2-1-2", "text": "고온 공기 열흡수·미립화·표면적 증가에 따른 액상 길이 포화 원리 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m2-2",
+          "label": "2-2",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 11,
+          "points": 14,
+          "prompt": "John Dec의 정상 연소 제트 도식과 4단 시간 그래프(p.198) 및 HRR 선도(p.200)를 하나로 연결하여, ① Lift-off length, ② 농후 예혼합 반응대와 PAH→Soot 생성, ③ 가연범위가 위반된 확산 화염(Zone 2)과 외곽 Thermal NOx(Zone 1)의 발생 메커니즘을 장문으로 서술하시오.",
+          "hintKeywords": ["Lift-off length (φ>4~8, 인젝터 보호)", "PAH(C4~C5) → Soot(플룸 내 O2=0)", "Zone 1(φ=1~2, 고온 NOx)", "Zone 2(φ=2~4, 가연범위 위반 확산화염)", "Zone 3(후기산화)"],
+          "hintLogicFlow": "노즐 근방 Lift-off(가연범위 초과·혼합공간·인젝터 보호) → Rich premixed(φ≈4, T~1600K, PAH 형성) → 플룸 내부 O2=0 고온에서 PAH 응집 Soot 성장 → 외곽 정적/확산 경계(φ≈1, ~2400~2700K)에서 Zeldovich NOx 생성 → 후단 산화",
+          "modelAnswer": "1) **Lift-off length (노즐~화염 시작점):** 노즐 직후에는 연료 농도가 $\\phi > 4\\text{–}8$ 이상으로 가연 범위(Flammability limit)를 벗어나 착화되지 않는 빈 공간이 형성된다. 이 구간은 연료와 공기가 섞이는 **Air entrainment 혼합 공간**을 제공하고 인젝터 팁 열손상을 방지한다.\n2) **초기 예혼합 및 PAH → Soot 성장 (`p.198` 상·중단 그래프):** 혼합이 진행되어 선단 외곽이 가연 범위에 진입하면 `SOC`(MFB 10%) 시점에 **Zone 1(예혼합 연소)**이 급격히 타며 HRR 1차 피크를 만든다. 한편 제트 중심부의 $\\phi \\approx 4$ **농후 예혼합 반응대(Rich premixed zone, ~1600 K)**에서는 고분자 디젤($\\text{C}_{12}\\text{–C}_{17}$)이 열분해되어 $\\text{C}_4\\text{–C}_5$ 수준의 **PAH 전구체**가 형성된다. 이 전구체들은 플룸 내부에 산소($\\text{O}_2=0$)가 고갈된 상태에서 서로 응집·성장하여 다량의 **Soot(PM)**로 자란다.\n3) **가연범위 위반 확산 화염(Zone 2)과 외곽 $\\text{NO}_x$ (`p.198` 하단 그래프):** `SOC` 이후 계속 분사되는 연료는 $\\phi \\approx 2\\text{–}4$로 **정상 예혼합 가연 범위가 위반된 농후 상태임에도** 주변 고온 공기와 섞여 들어가며 **혼합 제어 확산 화염(Zone 2)**으로 연소한다(HRR 2차 완만한 구간). 이 확산 화염의 얇은 외곽 경계는 국부 당량비 $\\phi \\approx 1$에 가깝고 온도가 **2400~2700 K**까지 치솟아 Zeldovich 메커니즘에 의한 **Thermal $\\text{NO}_x$**가 집중 생성되며, 이후 **Zone 3(후기 산화)**에서 잔존 Soot가 일부 산화된다.",
+          "rubric": [
+            { "id": "r2-2-1", "text": "Lift-off length의 가연범위 초과·혼합공간·인젝터 보호 역할 서술", "isZeroRisk": false },
+            { "id": "r2-2-2", "text": "농후 예혼합(φ≈4) → PAH 열분해 → 산소 고갈(O2=0) 플룸 내 Soot 성장 인과 서술", "isZeroRisk": true },
+            { "id": "r2-2-3", "text": "SOC 이후 연료가 '가연범위 위반(φ=2~4)' 상태에서도 섞여 들어가며 확산 화염으로 연소함을 명시", "isZeroRisk": false },
+            { "id": "r2-2-4", "text": "외곽 확산 화염 경계(φ≈1, 초고온)에서 Thermal NOx 집중 생성 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m2-3",
+          "label": "2-3",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 8,
+          "points": 8,
+          "prompt": "위 John Dec 모델·HRR 구간이 Dual Cycle(p.88)의 정적·정압 과정과 어떻게 매핑되는지 설명하고, 실제 피스톤 보울(Re-entrant bowl) 적용 시의 분포 보정 및 SI 대비 CI 엔진의 부하 제어·글로우 플러그·재질 차이를 서술하시오.",
+          "hintKeywords": ["2-3 정적=예혼합(1차피크)", "3-4 정압=확산화염(2차구간)", "Re-entrant bowl 관성으로 안쪽 농후", "CI Unthrottled·m_f·분사자유도", "글로우플러그=전기히터", "강철/주철 블록"],
+          "hintLogicFlow": "Dual cycle(2-3 정적=예혼합, 3-4 정압=확산화염) → Re-entrant bowl 벽충돌·관성으로 내부 농후화 → SI(λ=1·스로틀·MBT·알루미늄) vs CI(Unthrottled·연료량/분사시기/압력/횟수·글로우플러그 히터·강철블록)",
+          "modelAnswer": "1) **Dual Cycle과 HRR 매핑 (`p.88`):** `SOC` 기점으로 수직 상승하는 **2-3 정적 가열** 구간은 점화지연 중 섞인 연료가 한 번에 타는 **예혼합 연소(HRR 1차 피크)**에, 수평 유지되는 **3-4 정압 가열** 구간은 분사되면서 타는 **확산 화염(HRR 2차 구간)**에 대응한다.\n2) **실제 피스톤 보울 보정:** 실제 **Re-entrant bowl**에서는 분무가 벽면에 부딪힌 뒤 미증발 액적이 관성에 의해 보울 안쪽에 몰려 오히려 안쪽이 진하고 바깥쪽이 연해지는 등 유동·형상에 따라 공간 분포가 변형된다.\n3) **SI vs CI 핵심 차이:**\n- **부하 제어:** SI는 $\\lambda=1$ 고정 및 스로틀 밸브로 공기량($m_a$)을 줄여 펌핑 손실이 크지만, CI는 **Unthrottled(펌핑 손실 없음)** 상태에서 희박 연소하며 **연료 분사량($m_f$)**과 다중 자유도(`# of Inj.`, `Inj. timing`, `Inj. pressure`)로 토크를 직접 제어한다.\n- **냉시동 & 블록 재질:** **글로우 플러그**는 스파크 점화원이 아니라 냉간 시 증발을 돕는 **전기 히터(1000~1500 K, 12V 배터리)**이며 착화는 여전히 자발화다. 또한 CI는 고압축비와 높은 $P_{\\max}$를 견뎌야 하므로 알루미늄이 아닌 **강철/주철 블록**을 사용한다.",
+          "rubric": [
+            { "id": "r2-3-1", "text": "Dual cycle 2-3(정적=예혼합)과 3-4(정압=확산) 정확히 매핑", "isZeroRisk": false },
+            { "id": "r2-3-2", "text": "CI Unthrottled(펌핑손실 없음) + 연료량·분사 자유도 제어 대비 SI λ=1·스로틀 비교", "isZeroRisk": false },
+            { "id": "r2-3-3", "text": "글로우 플러그 = 점화원 X, 증발 보조 전기 히터로 정확히 명시", "isZeroRisk": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "number": 3,
+      "title": "대문항 3. ID-ID 운전맵 · EGR 배관도 · Φ-T 차트 신연소",
+      "badge": "교수님 직접 강조 (인과 체인)",
+      "estimatedMinutes": 28,
+      "imageIds": ["g08", "g09", "g10", "g11"],
+      "subQuestions": [
+        {
+          "id": "m3-1",
+          "label": "3-1",
+          "type": "그래프 해석",
+          "recommendedMinutes": 7,
+          "points": 9,
+          "prompt": "상단 운전맵 및 RoHR 비교 그래프(p.260)를 보고, ID-ID Time > 0을 구현하기 위한 2대 기술적 경로(부작용 포함)와 왜 고부하(16 bar)에서는 ID < Injection period로 전환될 수밖에 없는지(양산 한계 및 RDE 전환 배경 포함) 서술하시오.",
+          "hintKeywords": ["ID-ID = SOC - EOI > 0", "ID↑: EGR·조기분사(Wall wetting)·PFI", "Duration↓: 고압(펌프일↑→BMEP↓)·분할분사", "고부하 연료량↑·1ms 시간한계(8 bar 이하)", "디젤게이트→RDE→후처리"],
+          "hintLogicFlow": "ID-ID>0 정의 → 경로1(ID 연장: [O2]↓, 조기분사→Wall wetting/Pool fire, PFI+점화원) & 경로2(분사기간 단축: P_inj↑→펌프일↑→BMEP↓, 분할분사) → 고부하 연료량 증가로 분사기간 길어져 물리시간 한계(8 bar 이하만 가능) → RDE 도입으로 후처리 전환",
+          "modelAnswer": "1) **$\text{ID-ID Time} = \\text{SOC} - \\text{EOI} > 0$ 구현 2대 경로:**\n- **① 점화지연(ID) 연장:** EGR 투입($[\\text{O}_2]\\downarrow$), **조기 분사(Early Inj.)** — 단 실린더 압력이 낮아 분무가 벽면에 닿는 **Wall wetting / Pool fire** 부작용 발생, **PFI(저반응성 연료)** — 단 자발화가 안 되므로 소량 디젤 **점화원(Ignition source)** 필요.\n- **② 분사기간(Duration) 단축:** **초고압 분사($P_{\\text{inj}}\\uparrow$)** — 단 크랭크축 구동 펌프 일 증가로 **BMEP 감소**, **분할 분사(Split Inj.)**.\n2) **고부하 한계(`p.260`) 및 RDE 전환:** 저부하(4 bar)는 요구 연료량이 적어 분사가 끝난 뒤 착화(붉은 영역, 예혼합 피크)가 가능하지만, 고부하(16 bar)에서는 대량 연료를 넣어야 해 분사기간이 길어지는 반면 크랭크각당 물리적 시간(~1 ms)은 고정되어 있어 **ID < Injection period(파란 영역, 확산 화염 지배)**가 불가피하다(양산 U2 디젤 기준 8 bar 이하만 ID-ID>0 가능). 이후 2015 디젤게이트와 **RDE(실도로 배기시험)** 도입으로 고부하·전영역 규제가 강화되면서 연소 제어 단독에서 **후처리 촉매(DPF·LNT·SCR)** 의존으로 전환되었다.",
+          "rubric": [
+            { "id": "r3-1-1", "text": "ID 연장 3가지([O2]↓, 조기분사+Wall wetting, PFI) 및 분사기간 단축 2가지(고압+BMEP↓, 분할) 서술", "isZeroRisk": false },
+            { "id": "r3-1-2", "text": "고부하(16 bar) 연료량 증가 + 고정 시간 한계로 ID < Injection period 전환 설명", "isZeroRisk": false },
+            { "id": "r3-1-3", "text": "RDE 도입에 따른 후처리 의존 전환 배경 포함", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m3-2",
+          "label": "3-2",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 6,
+          "points": 8,
+          "prompt": "EGR(배기 재순환)이 흡기 산소 농도([O2]_int)를 낮춘 뒤 ① 연소·NVH에 미치는 경로와 ② 단열화염온도·NOx에 미치는 경로를 인과관계가 끊기지 않게 서술하시오.",
+          "hintKeywords": ["Inert gas(비반응성 기체)", "[O2]_int ↓ (21% vs 10%)", "경로1: τ_id↑ → Premixed↑ → 부드러운 연소 → NVH↓", "경로2: T_ad↓ → Zeldovich NOx↓"],
+          "hintLogicFlow": "EGR(비반응성 기체) 투입 → 흡기 O2 농도 희석 → 경로1(점화지연 τ_id 연장 → 혼합시간 확보 → 거친 확산착화 억제·부드러운 연소 → NVH 저감) / 경로2(열용량 증가·희석 → 단열화염온도 T_ad 하강 → Zeldovich NOx 급감)",
+          "modelAnswer": "EGR은 배기가스 일부를 냉각해 흡기로 되돌려 **비반응성 기체(Inert gas)**로 작동하게 함으로써 흡기 중 **산소 농도($[\\text{O}_2]_{\\text{int}}$)**를 희석(신기 21% + 배기 ~10%)시킨다.\n1) **경로 1 (연소 안정화 및 NVH 저감):** 산소 농도가 낮아지면 산화 반응이 지연되어 **점화지연($\\tau_{\\text{id}}$)이 길어지고**, 연료와 공기가 섞일 시간이 늘어나 **예혼합 연소 비율(Premixed)이 증가**한다. EGR 없이 거친 확산 착화가 일어나면 '딱딱딱' 못 박는 듯한 소음·진동이 발생하지만, 적정 EGR 희석으로 충분한 혼합 시간을 확보하면 연소가 부드럽게 진행되어 **NVH(소음·진동·불쾌감)가 저감**된다. *(※ 단, 예혼합이 과도해져 동시다발 폭압이 일어나면 압력상승률 증가로 소음이 커질 수 있음).* \n2) **경로 2 ($\text{NO}_x$ 저감):** 산소 희석 및 배기가스 열용량 증가로 연소 시 **단열화염온도($T_{\\text{ad}}$)가 하강**하며, Zeldovich 식의 지수항 $\\exp(-69090/T)$가 급감하여 **Thermal $\\text{NO}_x$가 대폭 저감**된다.",
+          "rubric": [
+            { "id": "r3-2-1", "text": "Inert gas(비반응성 기체) 및 흡기 산소 농도([O2]_int) 희석 명시", "isZeroRisk": false },
+            { "id": "r3-2-2", "text": "경로1: τ_id↑ → 혼합시간 확보/예혼합↑ → 부드러운 연소 → NVH↓ 인과 완결", "isZeroRisk": true },
+            { "id": "r3-2-3", "text": "경로2: T_ad↓ → Zeldovich NOx↓ 인과 완결", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m3-3",
+          "label": "3-3",
+          "type": "그래프 해석",
+          "recommendedMinutes": 6,
+          "points": 8,
+          "prompt": "고압 EGR(p.201)과 저압 EGR(p.202) 배관 구성도를 비교하여 각각의 장단점을 서술하고, 왜 저압 EGR이 승용차에서는 폐기되었으나 선박에서는 적용 가능성을 가지는지 설명하시오.",
+          "hintKeywords": ["HP: 터빈 전단(응답빠름, HC/CO↓ / 터빈워크↓, Intake fouling, 편차↑)", "LP: DPF 후단→컴프레서 전단(편차↓, 터보효율↑ / 배압밸브, 응결부식, 응답느림)", "선박 공간여유"],
+          "hintLogicFlow": "HP 경로(터빈 전단→흡기) → 터빈 유량 뺏겨 터빈 일↓ & 매연 유입 Intake fouling → LP 경로(DPF 후단→컴프 전단) → 깨끗하고 균일 혼합되나 배압밸브·수증기 응결 부식·느린 응답으로 승용 폐기(선박은 여유공간으로 가능)",
+          "modelAnswer": "1) **HP-EGR (`p.201`):** **터빈 전단**에서 고온·고압 배기를 뽑아 EGR 쿨러를 거쳐 흡기 매니폴드로 보낸다. 경로가 짧아 **응답성이 빠르고 HC/CO 배출이 적다**는 장점이 있으나, 터빈으로 갈 배기 유량을 뺏어 **터빈 워크(일)가 감소**하며, 필터링 전 매연 가스가 흡기로 들어가 **흡기 카본 퇴적(Intake fouling)**, 실린더 간 EGR 편차 증가, PM 증가를 유발한다.\n2) **LP-EGR (`p.202`):** **DPF 후단**의 깨끗하고 식은 배기를 **컴프레서 전단**으로 보내 신기와 함께 압축한다. 컴프레서를 거치며 완전 혼합되므로 **실린더 간 편차가 작고 유동관 Smoke 흡착이 없으며 터보 효율이 높다**. 그러나 배압이 낮아 **배압 밸브 추가 및 시스템 복잡성**, 쿨러 후단 **수증기 응결에 의한 컴프레서 부식**, 긴 경로로 인한 **느린 응답성 및 HC/CO 증가** 때문에 승용차에서는 사실상 폐기되었다. 반면 대형 선박 엔진은 설치 공간과 부가 장비 탑재 여유가 있어 적용 가능성이 남아 있다.",
+          "rubric": [
+            { "id": "r3-3-1", "text": "HP-EGR 추출/합류 위치 및 터빈 워크 감소·Intake fouling 단점 서술", "isZeroRisk": false },
+            { "id": "r3-3-2", "text": "LP-EGR 추출/합류 위치 및 편차 감소·Smoke 억제 장점 서술", "isZeroRisk": false },
+            { "id": "r3-3-3", "text": "LP-EGR 승용 폐기 이유(배압밸브·응결 부식·느린 응답) 및 선박 가능성 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m3-4",
+          "label": "3-4",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 8,
+          "points": 10,
+          "prompt": "Φ-T 차트(p.264) 위에서 Soot와 NOx 생성 영역의 특성을 정의하고, 기존 디젤의 Trade-off를 극복하기 위한 4대 신연소 전략(LTC/MK · PCCI · HCCI · RCCI)의 제어 수단·회피 원리·치명적 한계(대응책 포함)를 비교 서술하시오.",
+          "hintKeywords": ["Soot(Φ>2, 1600~2400K) / NOx(Φ≈1, >2200K)", "LTC(대량EGR→CO/HC·부하1/4)", "PCCI(조기분사→Wall wetting→NADI 60°)", "HCCI(균질희박→유니콘, 제어불가)", "RCCI(이중연료 반응성제어→부하확장)"],
+          "hintLogicFlow": "Φ-T 축과 두 아일랜드 위치 → 기존 디젤 양쪽 관통 → LTC(T 낮춰 NOx 회피, 스월로 Soot 회피) → PCCI(Φ 낮춰 회피, NADI·분할 대응) → HCCI(최고효율이나 제어불가) → RCCI(PFI+디젤로 착화제어·부하확장)",
+          "modelAnswer": "**$\\Phi\\text{-}T$ 차트 (`p.264`)**는 가로축 단열화염온도($T_{\\text{ad}}$, 1000~3000 K), 세로축 국소 당량비($\\Phi$, 0~6)로 **Soot 아일랜드($\\Phi > 2$, $1600\\text{–}2400\\text{ K}$)**와 **$\\text{NO}_x$ 아일랜드($\\Phi \\approx 0.5\\text{–}1.5$, $T > 2200\\text{ K}$)**를 보여준다. 기존 디젤은 두 영역을 모두 관통해 Trade-off를 겪는다.\n\n1) **LTC (닛산 MK):** 대량 EGR로 산소 농도를 낮춰(질식) $T_{\\text{ad}}$를 2000 K 이하로 내려 $\\text{NO}_x$를 회피하고, 고스월·장점화지연으로 Soot를 억제한다. 단, 산소 부족으로 **CO/HC 급증 및 부하 한계(1/3~1/4)**가 뚜렷하다.\n2) **PCCI:** 조기 분사(Early Inj.)로 혼합 시간을 벌어 국소 $\\Phi$를 희박하게 내려 회피한다. 낮은 압축압력 때문에 **Wall wetting / Pool fire**가 발생하므로 **협각 분사(NADI, ~60°)**나 분할 분사로 대응하나 여전히 고부하에 한계가 있다.\n3) **HCCI:** 연소실 전체를 균질·희박 예혼합해 동시다발 자발화(~10 CA)를 일으켜 효율이 최고이고 배기가 극소화되지만, 착화시기 제어가 불가능하고 고부하 폭압이 심해('유니콘 연소') 실용화가 어렵다.\n4) **RCCI:** 저반응성 연료(가솔린 등)를 예혼합하고 고반응성 디젤을 직분사(In-cylinder blending)하여 반응성 차이와 분사시기로 착화·연소속도를 제어한다. **부하 확장(Load extension)이 용이**하고 효율이 극대화되나, 승용 적용 시 2탱크·편중 소모 한계가 있다.",
+          "rubric": [
+            { "id": "r3-4-1", "text": "Φ-T 차트 축 정의 및 Soot(고농후·중고온)/NOx(이론부근·초고온) 아일랜드 위치 명시", "isZeroRisk": false },
+            { "id": "r3-4-2", "text": "LTC(대량EGR→CO/HC·부하한계), PCCI(조기분사→Wall wetting→NADI 60°) 정확히 서술", "isZeroRisk": false },
+            { "id": "r3-4-3", "text": "HCCI(제어불가·고부하 폭압) 대비 RCCI의 반응성 제어·부하확장 장점 서술", "isZeroRisk": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "number": 4,
+      "title": "대문항 4. RCCI 3모드 실측 HRR & 고부하 분할연소 전략",
+      "badge": "실측 파형 해석",
+      "estimatedMinutes": 20,
+      "imageIds": ["g12", "g13", "g03", "g14"],
+      "subQuestions": [
+        {
+          "id": "m4-1",
+          "label": "4-1",
+          "type": "그래프 해석",
+          "recommendedMinutes": 6,
+          "points": 8,
+          "prompt": "RCCI Mode 1 그래프(p.283)에서 동일 분사 시기 조건임에도 Dual-fuel(D30:G70)이 Neat Diesel 대비 ① SOC가 지연되고, ② 1차 피크가 낮아지며(-45 J), ③ 후연소가 증가하는(+40 J) 원인을 서술하시오.",
+          "hintKeywords": ["저반응성 가솔린 혼입 → 반응성↓ → ID↑", "디젤량 30% 감소 → 선행 피크↓", "잔존 가솔린 팽창 중 후연소↑"],
+          "hintLogicFlow": "가솔린(저반응성) 혼합 → 전체 반응성 하락으로 SOC 지연(ID↑) → 착화를 주도하는 디젤 절대량이 30%뿐이므로 1차 피크 감소(-45 J) → 초반에 덜 탄 나머지 가솔린이 뒤에서 길게 타며 후연소 증가(+40 J)",
+          "modelAnswer": "1) **SOC 지연 (점화지연 증가):** 전체 당량비와 분사 시기가 같더라도, 스스로 자발화가 잘 안 되는 **저반응성 연료(가솔린)가 70% 혼입**되어 혼합기 전체의 화학적 반응성이 떨어지므로 디젤 100%보다 착화가 늦어진다.\n2) **1차 피크 감소 (`-45 J`):** 예혼합 구간에서 먼저 불을 붙이며 선두 연소를 주도하는 연료는 고반응성 **디젤**인데, 듀얼 퓨얼에서는 디젤 공급량이 100% 대비 **30%**로 줄어 선행 열방출 피크가 낮아진다.\n3) **후연소 증가 (`+40 J`):** 초반에 적게 탄 대신 잔존 가솔린이 연소실에 많이 남아 팽창 행정 후반까지 길게 연소하므로 후연소 열방출이 오히려 커져 연소기간이 늘어진다.",
+          "rubric": [
+            { "id": "r4-1-1", "text": "저반응성 연료 혼입에 따른 반응성 저하 → SOC 지연(ID 연장) 서술", "isZeroRisk": false },
+            { "id": "r4-1-2", "text": "선두 디젤량 감소(30%) → 1차 피크 저하(-45 J) 및 잔존 가솔린 후연소(+40 J) 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m4-2",
+          "label": "4-2",
+          "type": "그래프 해석",
+          "recommendedMinutes": 7,
+          "points": 9,
+          "prompt": "RCCI Mode 3 그래프(p.285)와 Log P-Log V 선도(p.289)를 근거로, 대폭 조기 분사 시 디젤 100% 연소의 치명적 결함을 지적하고, Dual-fuel이 EGR 없이도 팽창 초기에 이상 오토 사이클에 근접해 열효율(42→47%)을 높이는 원리를 서술하시오.",
+          "hintKeywords": ["디젤 조기분사→압축 중 타버림(7.5 deg, 열손실)", "Dual-fuel 저반응성→EGR 없이도 팽창초까지 지연", "HCCI형 단일 샤프 피크", "θ_10-90 단축 → Ideal Otto 근접"],
+          "hintLogicFlow": "디젤 100% 46° BTDC 분사 → 압축 행정 중 조기 연소 → 피스톤 상승 저항(음의 일) & 벽면 열손실 → Dual-fuel은 가솔린 저반응성 덕분에 EGR 없이도 팽창 초기로 밀려 단일 샤프 피크 → Log P-V상 Ideal Otto 근접(열·연소손실 감소)",
+          "modelAnswer": "1) **디젤 100% 조기 분사의 결함 (`p.285`):** 디젤만 대폭 조기 분사하면 예혼합 연소기간(`7.5 deg`)은 짧아지지만, 고반응성 때문에 피스톤이 아직 올라가고 있는 **압축 행정 중에 연소가 끝나 버린다**. 이는 피스톤 상승을 방해하고 연소열 대부분을 벽면 열손실('보온병 터짐')로 버리는 비정상 연소다.\n2) **Dual-fuel의 해결 원리 (`p.285, 289`):** 통상 신연소(PCCI)는 조기 연소를 팽창 초기로 밀어내기 위해 다량의 EGR을 써야 하지만, RCCI Mode 3에서는 **저반응성 가솔린 덕분에 EGR 없이도 자발화가 지연**되어 최적 시점인 **팽창 초기에 단일 샤프 피크(Single auto-ignition)**로 연소된다. 그 결과 `p.289` Log $P$-Log $V$ 선도처럼 연소기간($\\theta_{10\\text{-}90}$)이 짧아지며 **Ideal Otto 사이클에 근접**해 열손실·연소손실이 줄고 효율이 극대화(42%→47%)된다.",
+          "rubric": [
+            { "id": "r4-2-1", "text": "디젤 100% 조기 분사 시 압축 중 연소 → 일 손실·열손실 지적", "isZeroRisk": false },
+            { "id": "r4-2-2", "text": "가솔린 저반응성으로 인해 EGR 없이도 팽창 초기 단일 피크 및 Ideal Otto 근접(효율↑) 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m4-3",
+          "label": "4-3",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 7,
+          "points": 9,
+          "prompt": "고부하 14 bar 그래프(p.293)에서 Single auto-ignition의 문제점과 Split auto-ignition(Mode 2)이 이를 해결하는 연소 메커니즘(2차 자발화 위치 포함)을 서술하고, 부분부하/고부하 RCCI 전략 및 승용 적용 한계를 쓰시오.",
+          "hintKeywords": ["고부하 Single → 급격한 압력상승(PRRmax 23.5)", "Split → 6.5 bar/deg 저감", "외곽 디젤 후 중앙(Center) 가솔린 벌키 2차 자발화", "부분부하=Single / 고부하=Split", "승용 2탱크 한계"],
+          "hintLogicFlow": "고부하 14 bar Single → 동시다발 연소로 PRRmax 23.5 bar/deg 폭압 → Split(Mode 2)로 전환: 외곽 디젤 1차 연소 → 연소실 중앙(Center) 가솔린-공기 혼합기가 열·압력으로 벌키하게 2차 자발화 → PRRmax 6.5 bar/deg로 완화 → 부분부하(효율)=Single, 고부하(압력제어)=Split",
+          "modelAnswer": "1) **고부하 Single 모드의 문제 & Split 해법 (`p.293`):** 부분부하(11.5 bar 이하)에서는 Single auto-ignition이 최고 효율을 주지만, 고부하(14 bar)에서 연료를 한 번에 태우면 최대 압력상승률($\\text{PRR}_{\\max}$)이 **23.5 bar/deg**까지 치솟아 심한 진동과 엔진 파손 위험이 발생한다. 이를 해결하기 위해 디젤 분사 시기를 조절해 연소를 두 번으로 나누는 **Split auto-ignition(Mode 2)**을 적용하면 **$\\text{PRR}_{\\max}$를 6.5 bar/deg까지 낮출 수 있다**.\n2) **Mode 2 2차 자발화 메커니즘:** 외곽에 퍼진 디젤이 먼저 1차 자발화하면, 그 연소열과 압력 상승으로 인해 (SI 노킹이 끝단에서 나는 것과 달리) **연소실 중앙(Center)에 모여 있던 가솔린-공기 혼합기가 팽창 초기에 벌키(Bulky)하게 2차 자발화**하며 부드럽게 높은 출력을 낸다.\n3) **종합 전략 & 한계:** **부분부하 = Single(효율 극대화), 고부하 = Split(최고압력·PRR 억제)**으로 운전 영역을 설계한다. 단, 승용차에서는 연료 탱크 2개 탑재 및 소모 비율 불균형 문제로 상용화 한계가 있다.",
+          "rubric": [
+            { "id": "r4-3-1", "text": "고부하 Single 시 압력상승률 과다(PRRmax 23.5 → 6.5 bar/deg) 문제 지적", "isZeroRisk": false },
+            { "id": "r4-3-2", "text": "Mode 2의 2차 피크가 '연소실 중앙(Center) 가솔린의 벌키 자발화'임을 명시", "isZeroRisk": true },
+            { "id": "r4-3-3", "text": "부분부하(Single) vs 고부하(Split) 전략 구분 및 승용 2탱크 한계 언급", "isZeroRisk": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m5",
+      "number": 5,
+      "title": "대문항 5. 선박 DF 논문(ATE 2026): HPDF vs LPDF(RCCI)",
+      "badge": "기출 1순위 (선박 vs 승용 DF)",
+      "estimatedMinutes": 25,
+      "imageIds": ["g02", "g15", "g16"],
+      "subQuestions": [
+        {
+          "id": "m5-1",
+          "label": "5-1",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 10,
+          "points": 12,
+          "prompt": "[24 기말 기출 직결] 왜 메가와트(MW)급 대형 선박용 이중연료(DF) 엔진에서는 열효율이 더 우수한 RCCI(LPDF/예혼합) 방식을 쓰지 않고, 마이크로 파일럿(MP) 연소 후 저반응성 연료를 고압 후분사(HPDF/HPI)하는 방식을 쓰는지 사이클 역학(P_max 제한)과 엔진 특성 관점에서 서술하시오.",
+          "hintKeywords": ["P_max 고정 시 W_Diesel > W_Otto", "동시다발 정적연소 시 엔진 파손", "Mixing-controlled 정압연소", "MP 연료(1~5%, 실제 선박 HFO)", "LNG BOG 재활용"],
+          "hintLogicFlow": "RCCI/LPDF(예혼합 정적연소)는 동일 압축비 효율은 좋으나 MW급 대량 연료 동시다발 연소 시 P_max 급등(엔진 파손) → 내구성 위해 P_max 제한 필수 → P_max 고정 시 정압연소(Diesel)가 정적(Otto)보다 일(Work) 우세 → 따라서 MP(1~5% HFO) 선분사 후 열로 HPI 정압 후분사 연소 채택",
+          "modelAnswer": "1) **기계적 내구성 한계 ($P_{\\max}$ 제한):** RCCI(LPDF) 방식은 저반응성 메인 연료를 미리 예혼합해 두었다가 동시다발(정적 연소형)로 태우므로 열효율은 높지만 피크 압력($P_{\\max}$)이 급격히 치솟는다(논문 실측상 LPDF가 HPDF보다 $P_{\\max}$ **53.85% 높음**). 메가와트(MW)급 대량 연료를 태우는 대형 선박 엔진에 이 방식을 쓰면 기계적 허용 압력을 초과해 **엔진이 파손**된다.\n2) **사이클 역학적 근거 (`p.89`):** 엔진 내구성 유지를 위해 $P_{\\max}$를 제한하면, 정적 가열(Otto)보다 **정압 가열(Diesel) 사이클의 $P\\text{-}V$ 선도 면적(일 $W$)과 부하 확장성이 더 크다($W_{\\text{Diesel}} > W_{\\text{Otto}}$)**.\n3) **선박 DF(HPDF) 구현 원리:** 따라서 선박에서는 착화·예열용 **마이크로 파일럿(MP, 실제 선박 기준 전체 에너지의 1~5%, 단가상 중유 HFO 사용)**을 먼저 태워 고온 열원(수천 K)을 만든 뒤, TDC 이후 저반응성 메인 연료(LNG 운반선의 **보일오프 가스 BOG** 또는 암모니아)를 **고압 직분(HPI, 수업 기준 ~1000 bar)**해 **열(Thermal energy)에 의한 자발화 및 Mixing-controlled 정압 연소**로 압력을 제어하며 운전한다.",
+          "rubric": [
+            { "id": "r5-1-1", "text": "MW급 대형 엔진에서 RCCI 동시다발 연소 시 P_max 초과 파손 위험 명시", "isZeroRisk": false },
+            { "id": "r5-1-2", "text": "P_max 제한 조건에서 W_Diesel(정압) > W_Otto(정적) 사이클 역학 근거 연결", "isZeroRisk": true },
+            { "id": "r5-1-3", "text": "MP(1~5%, HFO) 선분사 → 열 자발화 → HPI Mixing-controlled 정압 연소 구조 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m5-2",
+          "label": "5-2",
+          "type": "그래프 해석",
+          "recommendedMinutes": 7,
+          "points": 8,
+          "prompt": "논문 Fig. 3(논문 p.5)의 HRR 파형 비교를 바탕으로, HPDF(이중 피크)와 LPDF(단일 피크)의 착화·연소 구조 차이 및 본 논문 단기통 실험 조건(MP 비율, ID 민감도)을 서술하시오.",
+          "hintKeywords": ["HPDF: MP 디젤 예혼합(1차) + NH3 확산/주연소(2차)", "LPDF: 포트 예혼합 단일 피크", "논문 조건: 900rpm, 50%, AER 80.4~84.4% (디젤 15.6~19.6%)", "HPDF는 ID에 민감(COV 최대 7.7%)"],
+          "hintLogicFlow": "LPDF = 흡기포트 NH3 예혼합 + MP 착화 → 단일 피크(Single-peak), COV ~2% 안정 / HPDF = MP 먼저 탄 뒤(1차 피크) 액상 NH3 직분사(잠열 냉각 구간) 후 열 자발화 주연소(2차 피크) → 이중 피크(Double-peak), MP 연소와 NH3 분사 시간 중첩(ID)에 매우 민감",
+          "modelAnswer": "1) **HRR 파형 및 메커니즘 차이 (`Fig. 3`):**\n- **LPDF (노란색, 단일 피크):** 기체 암모니아를 흡기 포트에 저압 분사해 균질 예혼합기를 만든 뒤 MP 디젤로 착화하므로, MP 급격 연소 후 암모니아 예혼합 연소로 이어지는 **단일 피크(Single-peak)**를 보인다.\n- **HPDF (파란색, 이중 피크):** MP 디젤이 먼저 예혼합 연소(**1차 피크**)하고, 뒤이어 직분사된 액상 암모니아가 증발 잠열을 흡수해 일시적으로 열방출이 0 또는 음수가 된 뒤, 디젤 연소의 고온 반응영역 열로 자발화하여 확산 기반 주연소(**2차 피크**)가 일어난다.\n2) **논문 실험 조건 & ID 민감도:** KIMM 단기통 마린 발전 엔진(`900 rpm, 50% load`, MP 디젤 `100 MPa`, `AER 80.40~84.43%` 즉 디젤 약 `15.6~19.6%`)에서 MP 분사시기로 ID를 바꾼 결과, LPDF는 전역에서 `COV ~2%`로 안정적이었으나 **HPDF는 MP 연소와 암모니아 분사의 시공간적 중첩도에 크게 의존하여 ID 변화에 매우 민감**(너무 짧거나 길면 `COV 7.7%`까지 불안정)했다.",
+          "rubric": [
+            { "id": "r5-2-1", "text": "HPDF 이중 피크(MP 1차 + NH3 2차) vs LPDF 단일 피크(예혼합) 구조 비교", "isZeroRisk": false },
+            { "id": "r5-2-2", "text": "논문 실험 디젤 비율(15.6~19.6%)과 선박 일반 MP(1~5%)를 혼동하지 않고 정확히 기술", "isZeroRisk": false },
+            { "id": "r5-2-3", "text": "HPDF가 MP-NH3 중첩도 때문에 ID 변화에 더 민감(COV↑)함을 서술", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m5-3",
+          "label": "5-3",
+          "type": "그래프 해석",
+          "recommendedMinutes": 8,
+          "points": 10,
+          "prompt": "논문 Fig. 14 레이더 차트(논문 p.11)에서 HPDF와 LPDF의 최적 성능(ITE, P_max, NOx, GWP) 트레이드오프를 비교하고, 왜 HPDF는 NOx가 크게 낮지만 GWP는 오히려 LPDF보다 높은지 물리·화학적 원인을 서술하시오.",
+          "hintKeywords": ["ITE 유사(1.16 vs 1.15)", "HPDF: P_max 낮음(LPDF 53.85%↑), NOx 74.53%↓", "액상 NH3 증발잠열 냉각 + 연소 지각", "LPDF: GWP 20.53%↓ (고온에서 온실가스 N2O 분해)"],
+          "hintLogicFlow": "ITE는 유사 → LPDF는 급격한 예혼합으로 P_max(53.85%↑)와 연소온도 높음 → HPDF는 액상 NH3 증발잠열(1371 kJ/kg) 냉각 + TDC 이후 지각 연소로 평균온도↓ → NOx 74.53%↓ → 반면 저온 때문에 강력한 온실가스 N2O 분해가 덜 되어 GWP는 LPDF가 20.53% 더 유리",
+          "modelAnswer": "1) **성능 종합 (`Fig. 14`):** 두 전략의 도시열효율(ITE)은 유사(`1.16` vs `1.15`)하나 배출과 압력에서 뚜렷한 트레이드오프가 나타난다. **LPDF**는 급격한 예혼합 연소로 **$P_{\\max}$가 HPDF보다 53.85% 높아** 고부하 확장에 불리한 반면, **HPDF**는 $P_{\\max}$가 낮아 대형 선박 고부하 운전에 유리하다.\n2) **$\text{NO}_x$ vs GWP 역전 원인:**\n- **$\text{NO}_x$ (HPDF 74.53% 저감):** HPDF에서는 직분사된 **액상 암모니아의 높은 증발 잠열(`1371 kJ/kg`)에 의한 실린더 내 냉각 효과**와 TDC 이후로 **지각된 연소 위상** 때문에 평균 연소 온도가 낮게 유지되어 $\\text{NO}_x$가 대폭 감소한다.\n- **GWP (LPDF 20.53% 저감):** 암모니아 엔진의 총 지구온난화지수(GWP)는 $\\text{CO}_2$보다 온난화 지수가 매우 큰 **아산화질소($\\text{N}_2\\text{O}$)**가 지배한다. LPDF는 상대적으로 연소 온도가 높아 **생성된 $\\text{N}_2\\text{O}$의 열적 분해가 촉진**되므로 $\\text{N}_2\\text{O}$ 및 전체 GWP가 HPDF보다 낮아진다.",
+          "rubric": [
+            { "id": "r5-3-1", "text": "ITE 유사, LPDF의 P_max 상승(53.85%)으로 인한 고부하 제약 서술", "isZeroRisk": false },
+            { "id": "r5-3-2", "text": "HPDF NOx 저감(74.53%↓) 원인: 액상 NH3 증발잠열 냉각 + 연소 지각", "isZeroRisk": true },
+            { "id": "r5-3-3", "text": "LPDF GWP 우위(20.53%↓) 원인: 고온 연소에 의한 N2O 분해 촉진 명시", "isZeroRisk": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m6",
+      "number": 6,
+      "title": "대문항 6. 무탄소 대체연료 (수소 · 암모니아 · e-fuel) + 세미나",
+      "badge": "기출 1순위 (연료 비교·해법)",
+      "estimatedMinutes": 27,
+      "imageIds": ["g17", "g18"],
+      "subQuestions": [
+        {
+          "id": "m6-1",
+          "label": "6-1",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 10,
+          "points": 12,
+          "prompt": "층류 화염속도 그래프(p.351)와 수소 물성을 바탕으로, 왜 수소가 '연소 측면에서는 이상적이지만 저장·운반 및 실제 엔진 적용에서는 4대 난제에 부딪히는지' 역설적 특성을 장문으로 서술하시오.",
+          "hintKeywords": ["강점: MIE 0.02mJ, ~3m/s, λ≤4 초희박, 소염거리 0.64mm(H+벽부착), ITE 48~50%", "저장: 무극성(-253°C/700bar, 체적 1/10000)", "4대난제: PFI 30% 출력반감, DI 누설(√8), 조기점화(300bar)·역화, 고온 NOx(4000~5000ppm)"],
+          "hintLogicFlow": "연소 강점(초희박·고압축비→ITE 48~50%) ↔ 저장 한계(무극성 H-H 가압액화 불가, -253°C, 체적밀도 1/10000) ↔ 엔진 4대 난제(① PFI 체적 30% 점유 출력반감 ② DI 초소형분자 누설 ③ MIE 0.02mJ·소염거리 0.64mm로 Pre-ignition 300bar·Backfire ④ 고부하 이론공연비 시 NOx 4000~5000ppm)",
+          "modelAnswer": "1) **연소 측면의 강점:** 수소는 최소점화에너지(**MIE 0.02 mJ**)가 극히 작고 층류 화염속도가 매우 빠르며(`~3 m/s`, 단 $\\lambda=2$ 부근 초희박 시 `70~80 cm/s`로 완화), 가연범위가 **4~75 vol% (엔진 $\\lambda \\le 4$)**로 넓어 초희박 연소가 가능하다. 또한 $\\text{H}^+$ 양성자의 금속 벽면 친화성 등으로 소염거리가 **0.64 mm**로 짧아 연소효율이 99% 이상이며, 옥탄가(`110~120`)가 높아 고압축비 운전 시 **ITE 48~50%**를 달성한다.\n2) **저장·운반의 역설:** 질량당 LHV(`120 MJ/kg`)는 최고이나 상온 기체 체적에너지 밀도가 가솔린의 **1/10000**에 불과하다. 특히 $\\text{H-H}$ 대칭 **무극성 분자**이므로 가압만으로는 액화되지 않아(`700 bar` 기체 압축 또는 **-253°C 극저온 진공 단열 탱크**) 막대한 냉각·저장 손실이 발생한다.\n3) **실제 엔진 4대 난제:**\n- **① PFI 체적효율 저하:** 이론공연비 `34.2:1`에서 수소가 흡입 체적의 약 **30%(29.5%)**를 점유해 출력이 가솔린의 절반으로 떨어진다(DI로 극복 필요).\n- **② DI 인젝터 누설:** 분자 크기가 작고 확산속도가 메탄의 $\\sqrt{8}$배(`~1300 m/s`)라 밀봉·내구성 확보가 어렵다.\n- **③ 비정상 연소(조기점화 & 역화):** MIE `0.02 mJ`과 짧은 소염거리로 인해 `500~600°C` 고온 표면 접촉 시 점화 **전** 연료 **100% 자발화(Pre-ignition, ~300 bar 파손)** 및 흡기 매니폴드 역화(Backfire/Flashback)가 발생한다.\n- **④ 고부하 $\\text{NO}_x$:** 공기 중 질소와 높은 연소온도 때문에 고출력 이론공연비 운전 시 $\\text{NO}_x$가 **4000~5000 ppm**까지 배출된다.",
+          "rubric": [
+            { "id": "r6-1-1", "text": "연소 장점(MIE 0.02mJ, 3m/s, 초희박 λ≤4, 소염거리 0.64mm, ITE 48~50%) 서술", "isZeroRisk": false },
+            { "id": "r6-1-2", "text": "무극성 분자 → 가압 액화 불가(-253°C 극저온/700bar) 및 체적밀도 1/10000 한계 서술", "isZeroRisk": false },
+            { "id": "r6-1-3", "text": "엔진 4대 난제(PFI 30% 출력반감, DI 누설, Pre-ignition 300bar·역화, NOx 4000~5000ppm) 빠짐없이 서술", "isZeroRisk": true }
+          ]
+        },
+        {
+          "id": "m6-2",
+          "label": "6-2",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 11,
+          "points": 14,
+          "prompt": "[25 기말 기출 직결] 암모니아(NH3)가 '연소 측면에서는 최악임에도 차세대 선박·발전용 무탄소 연료로 각광받는 이유'를 물성 대비로 설명하고, p.368 그래프(수소 5% 첨가)와 세미나 내용을 연계해 공학적 해법(크래킹·안전·배기후처리)을 장문으로 서술하시오.",
+          "hintKeywords": ["최악: MIE 8mJ(400배), 7cm/s, LHV 18.6, Fuel-bound NOx 8000~9000ppm, 독성 5000ppm", "최강: 극성(10bar/-33°C, HFO 2.7배), 벙커링", "해법: 크래킹(2NH3→N2+3H2) + H2 5%(BTE↑, CoV↓, NH3↓, BMEP 확장)", "세미나: 3000RPM→발전용, 이중관·워터커튼(물 99.9% 용해), SCR 요소수 불필요"],
+          "hintLogicFlow": "연소 4대 결함(MIE 8mJ·7cm/s·18.6MJ/kg·Fuel-bound NOx·독성) ↔ 저장·운반 압도적 우위(극성분자 10bar/-33°C 액화, 비료 벙커링 인프라, HFO 대비 2.7배 부피) ↔ 해법(① 부분 크래킹·H2 5% 혼소로 거북이에 토끼 결합 → p.368 전영역 운전 확장 ② 안전: 내식성·이중관·물99.9% 용해 워터커튼 ③ 후처리: 미연 NH3가 SCR 환원제 역할해 요소수 불필요)",
+          "modelAnswer": "1) **연소 최악의 물성:** 암모니아는 최소점화에너지가 **8 mJ**(수소의 400배, 일반 SI 스파크 1~2 mJ로 착화 곤란), 층류 화염속도 **7 cm/s(0.07 m/s)**(고RPM 운전 불가 → 세미나상 **3,000 RPM 한계로 발전·선박용 적합**), 저위발열량 **18.6 MJ/kg**으로 연소성이 매우 나쁘다. 또한 분자 내 질소(N)로 인해 **Fuel-bound $\\text{NO}_x$가 8000~9000 ppm**에 달하고 $\\text{N}_2\\text{O}$가 생성되며, 실화 시 **독성(`5000 ppm` 치사)** 위험이 크다.\n2) **그럼에도 쓰는 이유 (저장·운반 최강):** 비공유전자쌍을 가진 **극성 분자**이므로 LPG와 유사하게 상온 **10 bar 또는 -33°C**에서 쉽게 액화되며, 중유(HFO) 대비 부피 증가가 `2.7배`(수소 `4000/1000=4배`)에 그쳐 기존 비료 벙커링 인프라를 그대로 활용할 수 있는 **최적의 수소 운반체(Hydrogen carrier)**다.\n3) **공학적 해법 (`p.368` + 세미나):**\n- **부분 개질(크래킹) & 수소 5% 첨가:** $2\\text{NH}_3 \\to \\text{N}_2 + 3\\text{H}_2$ 반응을 통해 느린 암모니아(거북이)에 빠른 수소(토끼)를 **5% 수준만 첨가**해도 `p.368`처럼 **BTE 상승(35.9→37.6%), CoV 감소(2.59→1.33%), MFB10-90 단축(42.2→37.4 deg), 미연 $\\text{NH}_3$ 급감**이 일어나며, BMEP `8~10 bar`에 갇혀 있던 운전 영역이 **전 구간으로 확장**된다.\n- **독성·안전 및 후처리 연계:** 연료 라인에 **내식성 소재·이중관**을 적용하고, 물에 **99.9% 녹는 극성 성질**을 이용해 누설 시 **워터 커튼(Water curtain)**으로 가라앉힌다. 또한 배기 중 **미연 암모니아($\\text{NH}_3$ 슬립)는 디젤 SCR 촉매의 환원제 역할을 그대로 수행**하므로, 추가 요소수(Urea) 분사 없이 $\\text{NO}_x$와 함께 $\\text{N}_2$로 정화할 수 있다.",
+          "rubric": [
+            { "id": "r6-2-1", "text": "연소 4대 난제(MIE 8mJ, 7cm/s, LHV 18.6, Fuel-bound NOx 8000~9000ppm, 독성) 서술", "isZeroRisk": false },
+            { "id": "r6-2-2", "text": "극성 분자(10 bar/-33°C 액화) 및 벙커링·수소운반체 채택 이유 서술", "isZeroRisk": false },
+            { "id": "r6-2-3", "text": "크래킹 + H2 5% 혼소 시 p.368 성능(BTE↑·CoV↓·NH3↓·운전영역 확장) 서술", "isZeroRisk": true },
+            { "id": "r6-2-4", "text": "안전·후처리(이중관·워터커튼 99.9% 용해·SCR 요소수 불필요 원리) 포함", "isZeroRisk": false }
+          ]
+        },
+        {
+          "id": "m6-3",
+          "label": "6-3",
+          "type": "인과 장문 서술",
+          "recommendedMinutes": 6,
+          "points": 6,
+          "prompt": "e-fuel(및 항공용 SAF)의 제조 원리를 설명하고, 기존 내연기관·항공기에는 의미가 있으나 대량 연료가 필요한 대형 선박에서는 비현실적인 이유를 에너지 손실과 수율 관점에서 서술하시오.",
+          "hintKeywords": ["수전해 H2 + DAC CO2(0.05%) → 피셔-트롭시 합성", "기존 액상 탄화수소 인프라 호환", "항공 SAF 5% 법제화", "3중 에너지 손실·저수율·초고비용 → 톤단위 선박 부적합"],
+          "hintLogicFlow": "재생전기 수전해 H2 + 공기직접포집 CO2(0.05%) + 피셔-트롭시 합성 → 액상 탄화수소('콩고기 연료') → 기존 인프라·항공기(SAF) 즉시 투입 가능 ↔ 물분해→CO2포집→합성까지 3단계 비가역 에너지 손실·극저수율·고가격 → 톤 단위 소모 선박에는 부적합",
+          "modelAnswer": "1) **제조 원리:** **e-fuel**(항공에서는 **SAF**)은 재생에너지 전기로 물을 **수전해**해 얻은 수소와 공기 중 직접 포집(**DAC**)한 $\\text{CO}_2$를 **피셔-트롭시(Fischer-Tropsch)** 합성·메탄올 합성 등으로 결합해, 기존 내연기관 차량이나 항공기가 개조 없이 그대로 태울 수 있는 **탄소중립 액상 탄화수소 연료**를 만드는 기술이다.\n2) **적용 분야와 선박 한계:** 날개 공간과 무게 제약 때문에 액상 연료가 필수인 **항공 분야(SAF 5% 혼합 법제화)** 등에는 유효하지만, ① 물 분해 → ② 대기 중 0.05%에 불과한 $\\text{CO}_2$ 포집 → ③ 화학 합성까지 **에너지가 3번 투입되며 열역학적 비가역 손실이 누적**되어 제조 단가가 매우 비싸고 수율이 극히 낮다. 따라서 톤 단위의 막대한 연료를 소모하는 **대형 선박에서는 경제성과 공급량 측면에서 의미가 없다**.",
+          "rubric": [
+            { "id": "r6-3-1", "text": "수전해 H2 + DAC CO2 + 피셔-트롭시 합성으로 기존 액상 탄화수소 대체 설명", "isZeroRisk": false },
+            { "id": "r6-3-2", "text": "3중 에너지 투입 손실·낮은 수율·고비용으로 인한 대량 선박 부적합(항공 SAF 대조) 서술", "isZeroRisk": false }
+          ]
+        }
+      ]
+    }
+  ]
+}
