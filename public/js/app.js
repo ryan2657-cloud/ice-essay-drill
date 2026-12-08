@@ -782,11 +782,44 @@ function initModals() {
   byId('cheatsheet-close')?.addEventListener('click', () => byId('cheatsheet-modal').close());
   byId('cheatsheet-btn')?.addEventListener('click', () => {
     const cs = examData.cheatSheet;
+    byId('cheatsheet-title').textContent = '⚠️ 이정우 교수님 0점 방지 5계명 & 기말 함정';
     byId('cheatsheet-body').innerHTML = `
       <h4>🚨 절대 0점 방지 5계명 (중간 채점 비고 29명분 기반)</h4>
       <ul>${(cs.zeroPointRules || []).map((x) => `<li>${x}</li>`).join('')}</ul>
       <h4>🔥 기말고사 단골 함정 6선</h4>
       <ul>${(cs.commonTraps || []).map((x) => `<li>${x}</li>`).join('')}</ul>
+    `;
+    byId('cheatsheet-modal').showModal();
+  });
+  byId('tablet-btn')?.addEventListener('click', async () => {
+    byId('cheatsheet-title').textContent = '📱 태블릿(아이패드 · 갤럭시탭) 연결 안내';
+    let urlsHtml = '<p class="muted">같은 Wi-Fi에 연결된 PC 주소 확인 중...</p>';
+    try {
+      const resp = await fetch('/__server_info', { cache: 'no-store' });
+      const info = await resp.json();
+      if (Array.isArray(info.lanUrls) && info.lanUrls.length > 0) {
+        urlsHtml = `
+          <div class="hint-box">
+            <strong>태블릿 브라우저(Safari / Chrome) 주소창에 아래 주소를 입력하세요:</strong>
+            <ul style="margin:8px 0 0 18px;">
+              ${info.lanUrls.map((u) => `<li><code style="font-size:1.05rem;font-weight:700;">${u}</code></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      } else {
+        urlsHtml = '<div class="alert-warn">Wi-Fi/네트워크 IP를 찾지 못했습니다. PC가 Wi-Fi에 연결되어 있는지 확인하세요.</div>';
+      }
+    } catch {
+      urlsHtml = '<div class="alert-warn">서버 정보를 불러오지 못했습니다.</div>';
+    }
+    byId('cheatsheet-body').innerHTML = `
+      <ol style="margin-top:0;padding-left:20px;">
+        <li>PC와 태블릿이 <strong>같은 Wi-Fi</strong>에 연결되어 있어야 합니다.</li>
+        <li>PC에서 <strong>앱실행.bat</strong> 창을 닫지 말고 켜둔 상태로 둡니다.</li>
+        <li>태블릿에서 아래 주소를 열어 <strong>펜 필기</strong>를 시작하세요.</li>
+      </ol>
+      ${urlsHtml}
+      <p class="muted" style="margin-top:12px;">※ 만약 태블릿에서 접속이 안 되면 Windows 방화벽 팝업에서 '액세스 허용'을 눌러주세요. 필기 내용은 각 기기 브라우저에 자동 저장됩니다.</p>
     `;
     byId('cheatsheet-modal').showModal();
   });
